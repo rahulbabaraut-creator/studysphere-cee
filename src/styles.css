@@ -1126,3 +1126,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .study-app.lesson-mode .lesson-heading{flex-wrap:wrap!important;align-items:flex-start!important}
   .study-app.lesson-mode .lesson-heading>div:first-child{width:100%!important}
 }
+
+/* Lesson word finder */
+.study-app.lesson-mode .word-finder-panel{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:1px solid #d8cbb9;border-radius:12px;background:#f8f2e8;color:#302b25;box-shadow:0 2px 8px rgba(62,45,28,.05)}
+.study-app.lesson-mode .word-finder-panel>svg{flex:0 0 auto;color:#986044}
+.study-app.lesson-mode .word-finder-panel input{flex:1 1 220px;min-width:120px;border:1px solid #d4c6b3;border-radius:8px;background:#fffdf8;color:#29251f;padding:10px 12px;font:inherit;outline:none}
+.study-app.lesson-mode .word-finder-panel input:focus{border-color:#a76549;box-shadow:0 0 0 3px rgba(167,101,73,.14)}
+.study-app.lesson-mode .word-finder-count{font-size:12px;color:#6b5d50;white-space:nowrap}
+.study-app.lesson-mode .word-finder-panel button{border:1px solid #d4c6b3;border-radius:8px;background:#fffdf8;color:#44372e;min-width:34px;min-height:34px;padding:6px 9px;cursor:pointer}
+.study-app.lesson-mode .word-finder-panel button:disabled{opacity:.4;cursor:not-allowed}
+.study-app.lesson-mode mark.word-finder-hit{background:#f5d77b;color:#302315;border-radius:3px;padding:0 1px}
+.study-app.lesson-mode mark.word-finder-hit.active-word-hit{background:#e99a42;outline:2px solid rgba(173,91,36,.35);outline-offset:1px}
+.study-app.lesson-mode .word-finder-toggle{white-space:nowrap}
+@media(max-width:640px){.study-app.lesson-mode .word-finder-panel{gap:7px}.study-app.lesson-mode .word-finder-panel input{flex-basis:100%;order:2}.study-app.lesson-mode .word-finder-count{margin-left:auto}}
