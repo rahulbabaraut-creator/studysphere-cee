@@ -74,6 +74,7 @@ const [isOnline,setIsOnline]=useState<boolean>(()=>navigator.onLine)
 useEffect(()=>{const online=()=>setIsOnline(true),offline=()=>setIsOnline(false);window.addEventListener('online',online);window.addEventListener('offline',offline);return()=>{window.removeEventListener('online',online);window.removeEventListener('offline',offline)}},[])
  const skipHistoryPush=useRef(true)
 const [wordFinderOpen,setWordFinderOpen]=useState(false),[wordQuery,setWordQuery]=useState(''),[wordMatchCount,setWordMatchCount]=useState(0),[wordMatchIndex,setWordMatchIndex]=useState(0)
+const wordRangesRef=useRef<Range[]>([])
 const [globalSearchOpen,setGlobalSearchOpen]=useState(false),[globalSearchQuery,setGlobalSearchQuery]=useState('')
 const [checked,setChecked]=useState<string[]>(()=>strings(read('ss-checks',[]))),[notesSaveStatus,setNotesSaveStatus]=useState<'saving'|'saved'|'error'>('saved')
 const [notes,setNotes]=useState<Record<string,string>>(()=>{const n=read<Record<string,unknown>>('ss-notes',{});return Object.fromEntries(Object.entries(n).filter(([,v])=>typeof v==='string')) as Record<string,string>}),[later,setLater]=useState<string[]>(()=>strings(read('ss-later',[])).map(value=>{const item=decodeLaterKey(value);return item?laterKey(item.subject,item.chapter,item.topic):value}))
@@ -124,26 +125,52 @@ useEffect(()=>{
  return()=>window.removeEventListener('popstate',onPopState)
 },[])
 useEffect(()=>{
-const root=document.querySelector('.lesson-notes-content')
-if(!root)return
-root.querySelectorAll('mark.word-finder-hit').forEach(mark=>{const parent=mark.parentNode;if(parent){parent.replaceChild(document.createTextNode(mark.textContent||''),mark);parent.normalize()}})
-const term=wordQuery.trim()
-if(!term){setWordMatchCount(0);setWordMatchIndex(0);return}
-const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
-const nodes:Text[]=[]
-while(walker.nextNode()){const node=walker.currentNode as Text;if(node.nodeValue&&node.nodeValue.toLocaleLowerCase().includes(term.toLocaleLowerCase())&&!node.parentElement?.closest('button,input,textarea,script,style'))nodes.push(node)}
-let count=0
-for(const node of nodes){const value=node.nodeValue||'',lower=value.toLocaleLowerCase(),needle=term.toLocaleLowerCase(),fragment=document.createDocumentFragment();let cursor=0,found=lower.indexOf(needle)
-while(found!==-1){if(found>cursor)fragment.appendChild(document.createTextNode(value.slice(cursor,found)));const mark=document.createElement('mark');mark.className='word-finder-hit';mark.dataset.match=String(count++);mark.textContent=value.slice(found,found+term.length);fragment.appendChild(mark);cursor=found+term.length;found=lower.indexOf(needle,cursor)}
-if(cursor===0)continue
-if(cursor<value.length)fragment.appendChild(document.createTextNode(value.slice(cursor)))
-node.parentNode?.replaceChild(fragment,node)}
-setWordMatchCount(count);setWordMatchIndex(0)
+ const root=document.querySelector('.lesson-notes-content')
+ const term=wordQuery.trim().toLocaleLowerCase()
+ wordRangesRef.current=[]
+ const highlightApi=(CSS as unknown as {highlights?:{set:(name:string,value:unknown)=>void;delete:(name:string)=>void}}).highlights
+ highlightApi?.delete('word-finder-hit')
+ highlightApi?.delete('word-finder-active')
+ if(!root||!term){setWordMatchCount(0);setWordMatchIndex(0);return}
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ const ranges:Range[]=[]
+ while(walker.nextNode()){
+  const node=walker.currentNode as Text
+  const value=node.nodeValue||''
+  if(!value||node.parentElement?.closest('button,input,textarea,script,style,svg'))continue
+  const lower=value.toLocaleLowerCase()
+  let cursor=0,found=lower.indexOf(term)
+  while(found!==-1){
+   const range=document.createRange()
+   range.setStart(node,found)
+   range.setEnd(node,found+term.length)
+   ranges.push(range)
+   cursor=found+term.length
+   found=lower.indexOf(term,cursor)
+  }
+ }
+ wordRangesRef.current=ranges
+ setWordMatchCount(ranges.length)
+ setWordMatchIndex(0)
 },[wordQuery,topic,chapter.title,subject,page])
 useEffect(()=>{
-const hits=document.querySelectorAll<HTMLElement>('.lesson-notes-content mark.word-finder-hit')
-hits.forEach((hit,index)=>hit.classList.toggle('active-word-hit',index===wordMatchIndex))
-if(hits.length&&wordFinderOpen&&wordQuery.trim())hits[Math.min(wordMatchIndex,hits.length-1)]?.scrollIntoView({behavior:'smooth',block:'center'})
+ const highlightApi=(CSS as unknown as {highlights?:{set:(name:string,value:unknown)=>void;delete:(name:string)=>void}}).highlights
+ const HighlightConstructor=(window as unknown as {Highlight?:new (...ranges:Range[])=>unknown}).Highlight
+ highlightApi?.delete('word-finder-hit')
+ highlightApi?.delete('word-finder-active')
+ const ranges=wordRangesRef.current
+ if(highlightApi&&HighlightConstructor&&ranges.length){
+  highlightApi.set('word-finder-hit',new HighlightConstructor(...ranges))
+  const active=ranges[Math.min(wordMatchIndex,ranges.length-1)]
+  if(active){
+   highlightApi.set('word-finder-active',new HighlightConstructor(active))
+   if(wordFinderOpen&&wordQuery.trim()){
+    const rect=active.getBoundingClientRect()
+    window.scrollBy({top:rect.top-window.innerHeight/2,behavior:'smooth'})
+   }
+  }
+ }
+ return()=>{highlightApi?.delete('word-finder-hit');highlightApi?.delete('word-finder-active')}
 },[wordMatchIndex,wordFinderOpen,wordQuery,wordMatchCount])
 
 const openChapter=(s:Subject,c:Chapter,t?:string)=>{setSubject(s);setChapter(c);setTopic(t||c.topics[0]);setPage('chapter');setExpanded(v=>[...new Set([...v,s,c.title])]);setMobileNav(false)}
