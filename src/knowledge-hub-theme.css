@@ -2636,3 +2636,64 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
  #root .study-app .reading-page .teacher-lesson-copy h3,
  #root .study-app .reading-page .origin-stage h3{font-size:19px!important}
 }
+
+/* Course Content: keep every subject in one reliably scrollable list.
+   The sidebar is the fixed viewport; only the syllabus list scrolls. */
+#root .study-app.lesson-mode .syllabus-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  height:calc(100dvh - 32px)!important;
+  max-height:calc(100dvh - 32px)!important;
+  overflow:hidden!important;
+}
+#root .study-app.lesson-mode .syllabus-course-tree{
+  display:flex!important;
+  flex:1 1 0!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  scrollbar-gutter:stable;
+}
+#root .study-app.lesson-mode .course-subject-group{
+  display:block!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+#root .study-app.lesson-mode .course-subject-group .syllabus-subject{
+  display:flex!important;
+  visibility:visible!important;
+  width:100%!important;
+}
+@media(max-width:760px){
+  #root .study-app.lesson-mode .syllabus-panel{
+    position:relative!important;
+    width:100%!important;
+    height:52dvh!important;
+    min-height:300px!important;
+    max-height:460px!important;
+    padding:14px!important;
+    overflow:hidden!important;
+    display:flex!important;
+    flex-direction:column!important;
+  }
+  #root .study-app.lesson-mode .syllabus-course-tree{
+    display:flex!important;
+    flex:1 1 0!important;
+    width:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;
+  }
+}
