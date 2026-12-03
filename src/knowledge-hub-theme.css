@@ -2304,3 +2304,82 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 #root .study-app.dark .reading-revision-note{background:#29372b;border-color:#435743;color:#dce9d5}
 #root .study-app.dark .reading-progress-top strong{color:#a7bd9e}
 @media(max-width:760px){#root .study-app .reading-page-header{display:flex!important;flex-direction:column!important;padding:24px 20px 20px!important;gap:18px!important}#root .study-app .reading-actions{justify-content:flex-start;max-width:none}#root .study-app .reading-page-content{padding:22px 20px 48px!important}#root .study-app .reading-meta{gap:10px 14px}#root .study-app .reading-section-heading h2{font-size:25px!important}}
+
+
+/* Lesson reader: one unified surface, with lesson sub-panels kept flat.
+   Scoped to the reading page so dashboard, practice and other app cards stay unchanged. */
+#root .study-app .reading-page{
+  margin:22px auto!important;
+  width:min(100% - 44px,1240px)!important;
+  overflow:hidden;
+  border:1px solid var(--hub-line)!important;
+  border-radius:18px!important;
+  background:var(--hub-panel)!important;
+  box-shadow:0 12px 34px rgba(30,42,32,.055)!important;
+}
+#root .study-app .reading-page-header{
+  padding:30px 38px 24px!important;
+  border:0!important;
+  border-bottom:1px solid var(--hub-line)!important;
+  background:transparent!important;
+}
+#root .study-app .reading-page-content{
+  max-width:none!important;
+  width:100%!important;
+  padding:26px 38px 48px!important;
+  background:transparent!important;
+}
+#root .study-app .reading-progress-card,
+#root .study-app .topic-class,
+#root .study-app .topic-diagram,
+#root .study-app .teacher-lesson,
+#root .study-app .teacher-opening,
+#root .study-app .teacher-lesson-section,
+#root .study-app .teacher-board,
+#root .study-app .teacher-worked-example,
+#root .study-app .teacher-pause,
+#root .study-app .teacher-common-mistake,
+#root .study-app .teacher-memory-line,
+#root .study-app .topic-learning-grid>article,
+#root .study-app .topic-example,
+#root .study-app .topic-check,
+#root .study-app .teaching-step,
+#root .study-app .key-concept,
+#root .study-app .teacher-intro,
+#root .study-app .cee-important-box{
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+#root .study-app .reading-progress-card{
+  padding:0 0 18px!important;
+  margin:0 0 22px!important;
+  border-bottom:1px solid var(--hub-line)!important;
+}
+#root .study-app .topic-class{padding:0!important;margin:24px 0!important}
+#root .study-app .topic-class-head{padding:0 0 12px!important}
+#root .study-app .topic-diagram{padding:18px 0!important;margin:18px 0!important;border-top:1px solid var(--hub-line)!important;border-bottom:1px solid var(--hub-line)!important}
+#root .study-app .teacher-lesson{padding:0!important;margin:22px 0!important}
+#root .study-app .teacher-lesson-section,
+#root .study-app .teaching-step{padding:18px 0!important;margin:0!important;border-bottom:1px solid var(--hub-line)!important}
+#root .study-app .teacher-opening,
+#root .study-app .teacher-board,
+#root .study-app .teacher-common-mistake,
+#root .study-app .teacher-memory-line,
+#root .study-app .topic-example,
+#root .study-app .topic-check,
+#root .study-app .key-concept,
+#root .study-app .teacher-intro,
+#root .study-app .cee-important-box{padding:16px 0!important;margin:16px 0!important;border-top:1px solid var(--hub-line)!important}
+#root .study-app .topic-learning-grid{gap:24px!important}
+#root .study-app .topic-learning-grid>article{padding:16px 0!important;border-top:1px solid var(--hub-line)!important}
+#root .study-app .teacher-worked-example,
+#root .study-app .teacher-pause{padding:10px 0!important;margin:10px 0!important;border-left:2px solid var(--hub-line)!important;padding-left:14px!important}
+#root .study-app .reading-revision-note{border:0!important;border-left:3px solid #81977b!important;border-radius:0!important;background:transparent!important;padding:10px 14px!important}
+#root .study-app .reading-section-heading{display:none!important}
+@media(max-width:760px){
+ #root .study-app .reading-page{width:calc(100% - 20px)!important;margin:10px auto!important;border-radius:14px!important}
+ #root .study-app .reading-page-header{padding:22px 20px 18px!important}
+ #root .study-app .reading-page-content{padding:20px!important}
+}
