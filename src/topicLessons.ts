@@ -247,6 +247,103 @@ why:'The axon conducts action potentials away from the soma toward terminals and
 }
 
 
+,'Cell wall and cell membrane: composition, structure and functions':{
+title:'Cell boundary — wall and membrane',
+hook:'Every cell needs a boundary. The plasma membrane controls exchange with the surroundings, while a cell wall gives additional support in organisms that possess one.',
+explanation:[
+'The plasma membrane is a selectively permeable boundary found in all cells. It consists mainly of a phospholipid bilayer with proteins, cholesterol in many animal cells, and carbohydrate groups attached to some lipids and proteins.',
+'Each phospholipid has a hydrophilic phosphate head and hydrophobic fatty-acid tails. In water, the heads face the watery environments and the tails point inward, forming a bilayer. This arrangement creates a flexible barrier.',
+'The fluid-mosaic model describes proteins embedded in or associated with a dynamic lipid bilayer. Some proteins act as channels or carriers, some act as receptors, and others function as enzymes or anchors.',
+'Substances cross membranes by different routes. Simple diffusion moves substances down a concentration gradient; facilitated diffusion uses membrane proteins but does not directly require cellular energy; active transport moves substances against a gradient and requires energy directly or indirectly.',
+'Plant, fungal and bacterial cells have cell walls outside the plasma membrane, but their wall chemistry differs. Plant cell walls are mainly cellulose, fungal walls contain chitin, and most bacterial walls contain peptidoglycan.',
+'A plant cell wall provides shape, mechanical support and resistance to excessive swelling. It is generally porous to water and many small solutes, so it is not the same selectively controlling barrier as the plasma membrane.'
+],
+comparison:[
+{label:'Plasma membrane',value:'Phospholipid bilayer with proteins; selectively permeable; present in all cells'},
+{label:'Plant cell wall',value:'Mainly cellulose; support and protection outside the membrane'},
+{label:'Fungal cell wall',value:'Contains chitin'},
+{label:'Bacterial cell wall',value:'Usually contains peptidoglycan'},
+{label:'Fluid-mosaic model',value:'Dynamic lipid bilayer with mobile and embedded proteins'}
+],
+analogy:'Think of the cell wall as the supportive outer fence and the plasma membrane as the guarded gate that regulates what enters and leaves.',
+examFocus:'All cells have a plasma membrane. Plant walls contain cellulose, fungal walls contain chitin and bacterial walls usually contain peptidoglycan. The fluid-mosaic model was proposed by Singer and Nicolson in 1972.',
+check:'Which structure is selectively permeable and present in every cell?',
+options:['Cellulose wall','Plasma membrane','Middle lamella','Chitin wall'],answer:1,
+why:'The plasma membrane is universal to cells and regulates movement between the cell and its surroundings.'
+}
+,'Avogadro’s law and mole concept':{
+title:'The mole concept — counting particles in chemistry',
+hook:'Atoms and molecules are far too small to count one by one in a laboratory. Chemists solve this by using the mole, a counting unit that connects microscopic particles to measurable mass.',
+explanation:[
+'One mole contains exactly 6.02214076 × 10²³ specified entities. This number is the Avogadro constant. The entities may be atoms, molecules, ions, electrons or formula units, so always state what is being counted.',
+'Molar mass is the mass of one mole of a substance, expressed in g mol⁻¹ in common school calculations. For example, the molar mass of water is approximately 18 g mol⁻¹, so 18 g of water contains about one mole of water molecules.',
+'The key relationship is n = m/M, where n is amount in moles, m is sample mass in grams and M is molar mass in g mol⁻¹. Rearranging gives m = nM.',
+'The number of particles is N = nNₐ. If a sample contains 0.5 mol of oxygen molecules, it contains 0.5 × 6.022 × 10²³ molecules. Each O₂ molecule has two oxygen atoms, so the number of oxygen atoms is twice the number of molecules.',
+'Avogadro’s law states that equal volumes of all gases, at the same temperature and pressure, contain equal numbers of molecules. Therefore, at fixed temperature and pressure, gas volume is proportional to the amount of gas: V ∝ n.',
+'At standard school-level conditions, use the molar gas volume specified by the question. Do not assume a particular STP convention unless it is stated, because textbooks may use different reference temperatures and pressures.'
+],
+comparison:[
+{label:'Avogadro constant',value:'6.02214076 × 10²³ entities per mole'},
+{label:'Moles from mass',value:'n = m / M'},
+{label:'Particles from moles',value:'N = n × Nₐ'},
+{label:'Avogadro’s law',value:'At fixed temperature and pressure, V ∝ n'},
+{label:'Molar mass',value:'Mass of one mole; commonly expressed in g mol⁻¹'}
+],
+analogy:'A dozen means 12 objects regardless of whether you count eggs or pencils. A mole is the same idea on an enormous scale: it counts a fixed number of specified particles.',
+examFocus:'Never confuse molar mass with molecular mass: molar mass is mass per mole. Track whether the question asks for molecules, atoms or ions. For O₂, one molecule contains two oxygen atoms.',
+check:'How many moles are present in 36 g of water? (Molar mass = 18 g mol⁻¹)',
+options:['0.5 mol','1 mol','2 mol','18 mol'],answer:2,
+why:'n = m/M = 36/18 = 2 mol.'
+}
+,'Newton’s laws and equilibrium':{
+title:'Newton’s laws — connect force to motion',
+hook:'When a bus starts, brakes or turns, your body responds because motion changes only when there is a net external force. Newton’s laws give us a systematic way to analyse this.',
+explanation:[
+'Newton’s first law says that an object remains at rest or continues moving with constant velocity in a straight line unless acted on by a non-zero net external force. This tendency to resist changes in motion is inertia.',
+'Newton’s second law states that the net force equals the rate of change of momentum. For constant mass, this becomes ΣF = ma. Acceleration points in the direction of the net force, not necessarily in the direction of motion.',
+'Newton’s third law says that when body A exerts a force on body B, body B simultaneously exerts an equal-magnitude, opposite-direction force on body A. The pair acts on two different bodies, so the forces do not cancel on a single free-body diagram.',
+'To solve a force problem, isolate one object and draw a free-body diagram. Show only forces acting on that object: weight, normal reaction, tension, friction and any applied force. Resolve angled forces into components when needed.',
+'An object is in translational equilibrium when the vector sum of all external forces is zero. In two dimensions, this means ΣFx = 0 and ΣFy = 0. The object may be at rest or move with constant velocity.',
+'For rotational equilibrium, the net torque about a suitable axis must also be zero. A rigid body in complete static equilibrium therefore has both zero resultant force and zero resultant torque.'
+],
+comparison:[
+{label:'First law',value:'Inertia; zero net force means constant velocity'},
+{label:'Second law',value:'ΣF = ma for constant mass'},
+{label:'Third law',value:'Equal and opposite interaction forces act on different bodies'},
+{label:'Translational equilibrium',value:'ΣFx = 0 and ΣFy = 0'},
+{label:'Rotational equilibrium',value:'Net torque Στ = 0'}
+],
+analogy:'A book resting on a table has weight downward and a normal force upward. These balance, so the net force is zero. The forces are not an action–reaction pair because both act on the book.',
+examFocus:'Draw a separate free-body diagram for each object. Normal force is not always equal to weight; it depends on the situation. Third-law forces act on different bodies and therefore never cancel on one body’s diagram.',
+check:'A body moves in a straight line at constant velocity. What is its net force?',
+options:['Equal to its weight','Zero','Increasing with time','Opposite to its velocity'],answer:1,
+why:'Constant velocity means zero acceleration, so the net force is zero by Newton’s second law.'
+}
+,'Number series and missing terms':{
+title:'Number series — discover the rule, not just the next number',
+hook:'A number series is a sequence built by a rule. In MAT, the challenge is to identify the simplest consistent pattern quickly and verify it against every term.',
+explanation:[
+'Begin by calculating the difference between consecutive terms. If the first differences are constant, the series is arithmetic. For example, 4, 7, 10, 13 increases by 3 each time.',
+'If the first differences are not constant, calculate the differences again. Constant second differences often indicate a quadratic pattern. For example, 1, 4, 9, 16 has first differences 3, 5, 7 and second differences 2, 2.',
+'If differences do not reveal the rule, test multiplication or division. A sequence such as 3, 6, 12, 24 multiplies by 2 each time. Mixed operations may alternate, so compare odd-position and even-position terms separately.',
+'Look for familiar number families: squares (1, 4, 9, 16), cubes (1, 8, 27, 64), primes (2, 3, 5, 7, 11), triangular numbers (1, 3, 6, 10) and Fibonacci-type addition (1, 1, 2, 3, 5, 8).',
+'Some questions combine position and arithmetic, such as adding consecutive integers: +2, +3, +4, +5. Others alternate two rules, such as ×2 then +1. Write the operation between each pair rather than guessing from the first two terms.',
+'Finally, test the proposed rule on all given terms and the answer options. Prefer the simplest rule that explains the complete sequence; do not invent a complicated rule that fits only the last pair.'
+],
+comparison:[
+{label:'Constant first difference',value:'Arithmetic sequence; add or subtract the same number'},
+{label:'Constant ratio',value:'Geometric sequence; multiply or divide by the same number'},
+{label:'Second differences',value:'May indicate a quadratic pattern'},
+{label:'Alternating pattern',value:'Check odd-position and even-position terms separately'},
+{label:'Special sequences',value:'Squares, cubes, primes, triangular and Fibonacci-type numbers'}
+],
+analogy:'Treat the sequence like a small detective puzzle. First inspect the gaps, then ratios, then familiar number patterns, and only then test alternating or mixed rules.',
+examFocus:'Check differences before trying complicated operations. If first differences are 3, 5, 7, the second differences are 2, 2. For alternating sequences, split odd and even positions into two mini-series.',
+check:'Find the next term: 2, 6, 12, 20, 30, __',
+options:['36','40','42','44'],answer:2,
+why:'The differences are +4, +6, +8, +10; the next difference is +12, so 30 + 12 = 42.'
+}
+
 }
 
 
@@ -336,4 +433,49 @@ sections:[
 commonMistake:'Do not say modern humans descended from living apes or that Ramapithecus is a proven direct ancestor. Human evolution is a branching history.',
 memoryLine:'Lucy = Australopithecus afarensis; habilis = early tools; erectus = wider dispersal; sapiens = our species, African origin.'
 }
+,'Cell wall and cell membrane: composition, structure and functions':{
+sections:[
+{heading:'Start with the two boundaries',body:'A cell membrane and a cell wall are not the same thing. Every cell has a plasma membrane. Some cells also have a wall outside it. The membrane regulates exchange; the wall mainly provides support and protection.',pause:'Which of these two structures is found in every cell?'},
+{heading:'Understand the phospholipid bilayer',body:'A phospholipid has a water-attracting head and water-repelling tails. In a watery environment, the heads face outward and the tails turn inward. This creates a bilayer that forms the basic framework of the plasma membrane.'},
+{heading:'Why is it called fluid mosaic?',body:'The lipid molecules and many membrane proteins can move within the plane of the membrane, making it fluid. Different proteins are distributed through this lipid background, making a mosaic. Proteins help transport substances, receive signals and anchor the cell.'},
+{heading:'Transport across the membrane',body:'Diffusion moves particles down a concentration gradient. Facilitated diffusion uses a channel or carrier but does not directly use ATP. Active transport moves a substance against its electrochemical gradient and requires energy. Osmosis is the net movement of water across a selectively permeable membrane.'},
+{heading:'Compare cell walls',body:'Plant walls are mainly cellulose, fungal walls contain chitin, and most bacterial walls contain peptidoglycan. These are useful CEE distinctions. A cell wall does not replace the plasma membrane; a plant cell has both.'}
+],
+commonMistake:'Do not say the cell wall is selectively permeable in the same way as the plasma membrane. Do not say all cell walls are made of cellulose.',
+memoryLine:'Membrane = selective gate; wall = support. Plant cellulose, fungal chitin, bacterial peptidoglycan.'
+}
+,'Avogadro’s law and mole concept':{
+sections:[
+{heading:'Why chemists invented the mole',body:'Atoms and molecules are too small to count individually in ordinary laboratory work. The mole is a counting unit, just as a dozen means twelve. One mole always contains 6.02214076 × 10²³ specified particles.'},
+{heading:'Connect mass to moles',body:'Use n = m/M. Here n is the amount in moles, m is the mass in grams and M is molar mass in grams per mole. For water, M is approximately 18 g mol⁻¹. A sample of 36 g therefore contains 36/18 = 2 mol.' ,example:'If 9 g of water is given, n = 9/18 = 0.5 mol.'},
+{heading:'Connect moles to particles',body:'Use N = nNₐ. If there are 2 mol of molecules, there are 2 × 6.022 × 10²³ molecules. Read the wording carefully: a molecule of O₂ contains two oxygen atoms, so the number of atoms is double the number of molecules.'},
+{heading:'Understand Avogadro’s law',body:'Equal volumes of gases at the same temperature and pressure contain equal numbers of molecules. This means gas volume is directly proportional to amount of gas when temperature and pressure are held constant. In calculations, use the molar volume or reference conditions specified in the question.'},
+{heading:'A reliable exam method',body:'Write the entity first (atoms, molecules or ions), write the known mass or volume with units, choose the correct relationship, and check whether the question asks for molecules or individual atoms.'}
+],
+commonMistake:'Do not multiply by two unless the question asks for atoms in a diatomic molecule such as O₂. Molecules and atoms are different counting units.',
+memoryLine:'Mass → moles: divide by molar mass. Moles → particles: multiply by Avogadro constant.'
+}
+,'Newton’s laws and equilibrium':{
+sections:[
+{heading:'First ask: what object are we analysing?',body:'Newton’s laws become much easier when you isolate one object. Draw a free-body diagram and include only the external forces acting on that object. Never place the force it exerts on another object on its own diagram.'},
+{heading:'First law — inertia',body:'If the net external force is zero, velocity does not change. An object at rest remains at rest, and a moving object continues with constant velocity in a straight line. Inertia is resistance to a change in motion.'},
+{heading:'Second law — the force equation',body:'The net force equals the rate of change of momentum. For constant mass, ΣF = ma. Add forces as vectors. If the net force points right, acceleration points right, even if the object is currently moving left.' ,example:'A 2 kg object has a net force of 6 N to the right. Its acceleration is a = F/m = 6/2 = 3 m s⁻² to the right.'},
+{heading:'Third law — paired interactions',body:'Forces always occur in interactions. If your hand pushes a wall, the wall pushes your hand with equal magnitude in the opposite direction. These forces act on different objects, which is why they do not cancel on one free-body diagram.'},
+{heading:'Equilibrium — balance of force and torque',body:'Translational equilibrium requires the vector sum of forces to be zero. In two dimensions, horizontal and vertical components each sum to zero. A rigid body also needs zero net torque to be in rotational equilibrium.'}
+],
+commonMistake:'An object moving at constant velocity has zero net force, not necessarily zero forces. Several forces may act and balance one another.',
+memoryLine:'First: inertia. Second: ΣF = ma. Third: equal-opposite forces on different bodies. Equilibrium: ΣF = 0 and Στ = 0.'
+}
+,'Number series and missing terms':{
+sections:[
+{heading:'Start with the gaps',body:'Subtract each term from the next. If the same difference repeats, you have an arithmetic pattern. Example: 5, 8, 11, 14 has a constant difference of +3.'},
+{heading:'If gaps change, inspect the gaps again',body:'Calculate second differences. In 1, 4, 9, 16, the first differences are 3, 5, 7 and the second differences are 2, 2. This reveals a square-number pattern.'},
+{heading:'Try multiplication and division',body:'If differences are not useful, compare ratios. In 3, 6, 12, 24, every term is multiplied by 2. Also check alternating operations such as ×2, +1, ×2, +1.'},
+{heading:'Recognise common number families',body:'Squares, cubes, primes, triangular numbers and Fibonacci-type sequences appear frequently. Memorise a short list of squares and cubes, but always verify the pattern against the terms shown.'},
+{heading:'Use a disciplined final check',body:'Write the operation between every pair and test it across the entire sequence. For 2, 6, 12, 20, 30, the gaps are +4, +6, +8, +10, so the next gap is +12 and the next term is 42.',pause:'Why is checking every gap safer than guessing from the final two terms?'}
+],
+commonMistake:'Do not assume every series uses a constant difference. If the gaps change, check second differences, ratios, alternating patterns and familiar sequences.',
+memoryLine:'Differences → second differences → ratios → alternating rules → familiar number families.'
+}
+
 };
