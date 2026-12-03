@@ -34,7 +34,7 @@ const routeFromHash=():{p:Page;s:(typeof subjects)[number];c:Chapter;t:string}|n
  const validPages:Page[]=['dashboard','chapter','practice','notes','progress','settings']
  if(!parts.length||!validPages.includes(parts[0] as Page))return null
  const p=parts[0] as Page
- if(parts.length>=4&&/^\\d+$/.test(parts[1])&&/^\\d+$/.test(parts[2])&&/^\\d+$/.test(parts[3])){
+ if(parts.length>=4&&/^\d+$/.test(parts[1])&&/^\d+$/.test(parts[2])&&/^\d+$/.test(parts[3])){
   const s=subjects[Number(parts[1])],c=s?.chapters[Number(parts[2])],t=c?.topics[Number(parts[3])]
   if(s&&c&&t)return{p,s,c,t}
  }
