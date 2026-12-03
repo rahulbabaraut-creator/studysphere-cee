@@ -4,7 +4,6 @@ const PORT = Number(process.env.PORT || 10000)
 const API_KEY = process.env.GROQ_API_KEY
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b'
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://studysphere-cee.onrender.com'
-const LOCAL_ORIGIN = 'http://localhost:5173'
 
 const BODY_LIMIT = 16_000
 const MESSAGE_LIMIT = 10
@@ -42,7 +41,7 @@ const send = (res, status, data, origin) => {
   securityHeaders(res)
   res.setHeader('Content-Type', 'application/json; charset=utf-8')
   res.setHeader('Vary', 'Origin')
-  if (origin === ALLOWED_ORIGIN || origin === LOCAL_ORIGIN) {
+  if (origin === ALLOWED_ORIGIN) {
     res.setHeader('Access-Control-Allow-Origin', origin)
   }
   res.writeHead(status)
@@ -122,9 +121,11 @@ const readJsonBody = async (req) => {
 
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || ''
-  const allowed = origin === ALLOWED_ORIGIN || origin === LOCAL_ORIGIN
 
-  if (!allowed) return send(res, 403, { error: 'Origin not allowed.' }, '')
+  // Render's health checker does not send an Origin header, so keep this
+  // lightweight health endpoint public and outside the AI route's CORS gate.
+
+  if (origin !== ALLOWED_ORIGIN) return send(res, 403, { error: 'Origin not allowed.' }, '')
   if (req.method === 'OPTIONS') {
     securityHeaders(res)
     res.setHeader('Access-Control-Allow-Origin', origin)
