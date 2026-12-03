@@ -1157,3 +1157,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .study-app.dark.lesson-mode .cee-important-box p,.study-app.dark.lesson-mode .cee-trap-line{color:#f4e7c7!important}
 .study-app.dark.lesson-mode .cee-trap-line{border-top-color:#766443!important}
 @media(max-width:640px){.study-app.lesson-mode .lesson-reader-tools{align-items:flex-start!important}.study-app.lesson-mode .word-finder-main{width:100%!important}.study-app.lesson-mode .cee-important-box{padding:14px!important}}
+
+
+/* Subtle inline highlights for key terms inside lesson explanations */
+.study-app.lesson-mode .lesson-key-highlight{
+  display:inline;
+  padding:1px 4px 2px;
+  border-radius:4px;
+  background:#f6e5ad!important;
+  color:#69471d!important;
+  font-weight:750!important;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+.study-app.dark.lesson-mode .lesson-key-highlight{
+  background:#55472b!important;
+  color:#ffe1a0!important;
+}
