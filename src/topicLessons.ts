@@ -603,6 +603,26 @@ sections:[
 ],
 commonMistake:'Do not confuse genetic drift with natural selection: drift is random with respect to fitness, while selection is associated with differences in reproductive success.',
 memoryLine:'Modern synthesis = Mendelian genetics + natural selection + population-level mechanisms.'
+},
+'Lamarckism':{
+sections:[
+{heading:'Understand the historical proposal',body:'Jean-Baptiste Lamarck proposed that organisms change in response to their environment and that some acquired characteristics could be passed to offspring.'},
+{heading:'Use and disuse',body:'In Lamarck’s explanation, frequently used organs were thought to become more developed, while unused organs were thought to become reduced.'},
+{heading:'Inheritance of acquired characters',body:'Lamarck proposed that changes acquired during an organism’s lifetime could be inherited. This is historically important, but it is not the general mechanism used by modern evolutionary biology to explain adaptation.'},
+{heading:'Compare with natural selection',body:'Modern evolutionary theory explains adaptation mainly through heritable genetic variation and differences in reproductive success across generations. Do not confuse an individual changing during life with a population evolving.'}
+],
+commonMistake:'Lamarckism is a historical theory. Do not present use and disuse or inheritance of acquired traits as the accepted general explanation for evolution.',
+memoryLine:'Lamarck: use/disuse + inheritance of acquired characteristics (historical proposal).'
+},
+'Human evolution: Ramapithecus to modern man':{
+sections:[
+{heading:'Avoid the ladder model',body:'Human evolution is a branching history of populations, not a straight line in which one named fossil species must turn directly into the next.'},
+{heading:'Place the major groups broadly',body:'Australopithecines were early bipedal hominins. Early members of the genus Homo include Homo habilis and Homo erectus. Homo sapiens originated in Africa and is the only living human species.'},
+{heading:'Understand the fossil evidence',body:'Fossils, archaeological evidence and genetic studies contribute to our understanding of hominin evolution. Different hominin groups overlapped in time, and some interbred.'},
+{heading:'Treat older textbook names critically',body:'Ramapithecus was once proposed as a human ancestor, but it is not regarded as a proven direct ancestor of modern humans. Modern classifications place it close to Sivapithecus, an extinct ape.'}
+],
+commonMistake:'Do not write a single unbranched sequence from Ramapithecus to modern humans. Human evolution is branching, and Ramapithecus is not a confirmed direct human ancestor.',
+memoryLine:'Bipedal hominins → diverse Homo lineages → Homo sapiens; think branching tree, not ladder.'
 }
 
 };
