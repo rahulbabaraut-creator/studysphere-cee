@@ -873,21 +873,21 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
   --hub-panel-2:#202127!important;
   --hub-line:#303138!important;
   --hub-muted:#9698a1!important;
-  --hub-text:#b8b9c0!important;
+  --hub-text:#92939a!important;
   --hub-cyan:#aaaab2!important;
   --hub-violet:#aaaab2!important;
   --hub-green:#aaaab2!important;
   background:#101114!important;
-  color:#b8b9c0!important;
+  color:#92939a!important;
 }
 .study-app.dark.dashboard-mode,.study-app.dark.lesson-mode,
 .study-app.dark .app-shell,.study-app.dark .main-content,
 .study-app.dark .dashboard,.study-app.dark .lesson-content{
-  background:#101114!important;color:#b8b9c0!important;
+  background:#101114!important;color:#92939a!important;
 }
 .study-app.dark .rail,.study-app.dark .dash-top,.study-app.dark .lesson-top,
 .study-app.dark .syllabus-panel{
-  background:#141519!important;border-color:#292a30!important;color:#b8b9c0!important;
+  background:#141519!important;border-color:#292a30!important;color:#92939a!important;
 }
 .study-app.dark .course-card,.study-app.dark .chapters-card,.study-app.dark .review-card,
 .study-app.dark .ai-card,.study-app.dark .progress-row,.study-app.dark .page-panel,
@@ -902,7 +902,7 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .concept-flow article,.study-app.dark .formula-strip,
 .study-app.dark .series-method article,.study-app.dark .series-terms b,
 .study-app.dark .cell-theory-diagram>div,.study-app.dark .chat-bubble{
-  background:#191a1f!important;border-color:#303138!important;color:#b8b9c0!important;
+  background:#191a1f!important;border-color:#303138!important;color:#92939a!important;
   box-shadow:none!important;
 }
 .study-app.dark .hub-welcome,.study-app.dark .hub-ai-panel,
@@ -910,16 +910,16 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .flash-actions button,.study-app.dark .lesson-save,
 .study-app.dark .word-finder-main,.study-app.dark .global-search-trigger{
   background:#202127!important;border:1px solid #35363e!important;
-  color:#dedee4!important;box-shadow:none!important;
+  color:#96979e!important;box-shadow:none!important;
 }
 .study-app.dark .hub-primary,.study-app.dark .primary-action,.study-app.dark .play-button,
 .study-app.dark .chat-compose button{
   background:#393a42!important;border:1px solid #4a4b54!important;
-  color:#f0f0f3!important;box-shadow:none!important;
+  color:#a5a6ad!important;box-shadow:none!important;
 }
 .study-app.dark button:hover,.study-app.dark .lesson-save:hover,
 .study-app.dark .secondary-action:hover,.study-app.dark .primary-action:hover{
-  background:#292a31!important;color:#f0f0f3!important;
+  background:#292a31!important;color:#a5a6ad!important;
   border-color:#50515a!important;box-shadow:none!important;
 }
 .study-app.dark .course-card h2,.study-app.dark .panel-title,.study-app.dark .mentor-mini b,
@@ -932,7 +932,7 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .topic-class-head h2,.study-app.dark .topic-diagram-heading,
 .study-app.dark .topic-learning-grid h3,.study-app.dark .teacher-board h3,
 .study-app.dark .lesson-heading h1{
-  color:#f0f0f3!important;
+  color:#a5a6ad!important;
 }
 .study-app.dark .overline,.study-app.dark .mentor-mini small,.study-app.dark .course-card p,
 .study-app.dark .course-meta,.study-app.dark .progress-heading small,.study-app.dark .progress-name small,
@@ -951,17 +951,17 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .dash-links,.study-app.dark .dash-user,.study-app.dark .lesson-top nav button,
 .study-app.dark .lesson-brand,.study-app.dark .subject-menu,.study-app.dark .syllabus-subject,
 .study-app.dark .subchapter,.study-app.dark .syllabus-chapter,.study-app.dark .check-item{
-  color:#85868e!important;
+  color:#707178!important;
 }
 .study-app.dark .hub-eyebrow,.study-app.dark .hub-text-link,.study-app.dark .hub-subject-foot button,
 .study-app.dark .step-label,.study-app.dark .exam-link,.study-app.dark .topic-compare-row b,
 .study-app.dark .dash-links .dash-active,.study-app.dark .lesson-top nav .lesson-nav-active{
-  color:#c0c0c7!important;border-color:#666770!important;
+  color:#85868c!important;border-color:#666770!important;
 }
 .study-app.dark .rail-btn,.study-app.dark .rail-btn.selected,.study-app.dark .rail-btn:hover,
 .study-app.dark .subchapter.active-subchapter,.study-app.dark .syllabus-chapter.current,
 .study-app.dark .syllabus-topic.current-topic{
-  background:#24252b!important;color:#e0e0e5!important;border-color:#3a3b43!important;
+  background:#24252b!important;color:#92939a!important;border-color:#3a3b43!important;
   box-shadow:none!important;
 }
 .study-app.dark .progress-track,.study-app.dark .review-bar,.study-app.dark .check-progress,
@@ -972,39 +972,39 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .search-input,.study-app.dark .practice-controls select,
 .study-app.dark .note-entry textarea,.study-app.dark .global-search-dialog,
 .study-app.dark .global-search-input{
-  background:#141519!important;color:#b8b9c0!important;border-color:#36373f!important;
+  background:#141519!important;color:#92939a!important;border-color:#36373f!important;
 }
 .study-app.dark input::placeholder,.study-app.dark textarea::placeholder{color:#777982!important;}
 .study-app.dark .cee-important-box,.study-app.dark .teacher-common-mistake,
 .study-app.dark .teacher-memory-line,.study-app.dark .key-concept,
 .study-app.dark .lesson-key-highlight{
-  background:#222329!important;border-color:#393a42!important;color:#e5e5e9!important;
+  background:#222329!important;border-color:#393a42!important;color:#9b9ca3!important;
 }
 .study-app.dark .cee-important-label,.study-app.dark .cee-important-box p,
 .study-app.dark .cee-trap-line,.study-app.dark .lesson-key-highlight{
-  color:#d0d0d6!important;
+  color:#888991!important;
 }
 .study-app.dark .cee-trap-line{border-top-color:#41424a!important;}
 .study-app.dark .brand-symbol,.study-app.dark .mobile-brand-mark,
 .study-app.dark .hub-subject-icon,.study-app.dark .subject-chemistry .hub-subject-icon,
 .study-app.dark .subject-physics .hub-subject-icon,.study-app.dark .subject-mat .hub-subject-icon{
-  background:#25262c!important;color:#d0d0d6!important;border-color:#3a3b43!important;
+  background:#25262c!important;color:#888991!important;border-color:#3a3b43!important;
   box-shadow:none!important;
 }
 .study-app.dark .hub-art-core{border-color:#303138!important;box-shadow:none!important;}
-.study-app.dark .hub-art-sparkle{color:#b9bac1!important;}
+.study-app.dark .hub-art-sparkle{color:#777880!important;}
 .study-app.dark .feature-image{border-color:#303138!important;}
-.study-app.dark .lesson-heading .lesson-breadcrumb{color:#85868e!important;}
+.study-app.dark .lesson-heading .lesson-breadcrumb{color:#707178!important;}
 .study-app.dark .lesson-heading .lesson-save,
 .study-app.dark .lesson-heading .word-finder-icon,
 .study-app.dark .lesson-heading .focus-toggle{
-  background:#202127!important;color:#e0e0e5!important;border-color:#383941!important;
+  background:#202127!important;color:#92939a!important;border-color:#383941!important;
 }
-.study-app.dark .global-search-dialog{background:#191a1f!important;border-color:#303138!important;color:#b8b9c0!important;}
-.study-app.dark .global-search-result{background:transparent!important;color:#b8b9c0!important;border-color:#303138!important;}
+.study-app.dark .global-search-dialog{background:#191a1f!important;border-color:#303138!important;color:#92939a!important;}
+.study-app.dark .global-search-result{background:transparent!important;color:#92939a!important;border-color:#303138!important;}
 .study-app.dark .global-search-result:hover{background:#24252b!important;}
-.study-app.dark .global-result-icon{background:#25262c!important;color:#c5c5cc!important;}
+.study-app.dark .global-result-icon{background:#25262c!important;color:#85868c!important;}
 .study-app.dark .global-search-heading span,.study-app.dark .global-search-heading p,
 .study-app.dark .global-search-result small,.study-app.dark .global-search-footer,
-.study-app.dark .global-search-empty{color:#85868e!important;}
-.study-app.dark .global-search-heading>button{background:#24252b!important;color:#e0e0e5!important;}
+.study-app.dark .global-search-empty{color:#707178!important;}
+.study-app.dark .global-search-heading>button{background:#24252b!important;color:#92939a!important;}
