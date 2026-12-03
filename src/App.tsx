@@ -30,7 +30,7 @@ const highlightLessonText=(value:string,topic:string)=>{
 
 const routeFromHash=()=>{try{const parts=window.location.hash.slice(1).split('/').filter(Boolean).map(part=>decodeURIComponent(part)),validPages:Page[]=['dashboard','chapter','practice','notes','progress','settings'],p=validPages.includes(parts[0] as Page)?parts[0] as Page:'dashboard',s=subjects.find(x=>x.name===parts[1]),c=s?.chapters.find(x=>x.title===parts[2]),chosenSubject=s??subjects[0],chosenChapter=c??chosenSubject.chapters[0],t=chosenChapter.topics.includes(parts.slice(3).join('/'))?parts.slice(3).join('/'):chosenChapter.topics[0];return{p,s:chosenSubject,c:chosenChapter,t}}catch{return null}};
 const routeToHash=(p:Page,s:Subject,c:Chapter,t:string)=>'#/'+[p,s,c.title,t].map(x=>encodeURIComponent(x)).join('/')
-const start=(()=>{const route=routeFromHash(),l=read<{page?:Page;s?:string;c?:string;t?:string}>('ss-location',read<{s?:string;c?:string}|null>('ss-last',null)??{}),s=subjects.find(x=>x.name===l.s),c=s?.chapters.find(x=>x.title===l.c),chosenSubject=route?.s??s??subjects[0],chosenChapter=route?.c??c??chosenSubject.chapters[0],validPages:Page[]=['dashboard','chapter','practice','notes','progress','settings'];return{s:chosenSubject,c:chosenChapter,t:route?.t??(chosenChapter.topics.includes(l.t??'')?l.t!:chosenChapter.topics[0]),p:route?.p??(validPages.includes(l.page as Page)?l.page as Page:'dashboard')}})()
+const start=(()=>{const route=routeFromHash(),l=read<{page?:Page;s?:string;c?:string;t?:string}>('ss-location',read<{s?:string;c?:string}|null>('ss-last',null)??{}),s=subjects.find(x=>x.name===l.s),c=s?.chapters.find(x=>x.title===l.c),chosenSubject=route?.s??s??subjects[0],chosenChapter=route?.c??c??chosenSubject.chapters[0],validPages:Page[]=['dashboard','chapter','practice','notes','progress','settings'];return{s:chosenSubject,c:chosenChapter,t:route?.t??(chosenChapter.topics.includes(l.t??'')?l.t!:chosenChapter.topics[0]),p:route?.p==='dashboard'&&validPages.includes(l.page as Page)&&l.page!=='dashboard'?l.page as Page:route?.p??(validPages.includes(l.page as Page)?l.page as Page:'dashboard')}})()
 export default function App(){
 const [page,setPage]=useState<Page>(start.p),[focusMode,setFocusMode]=useState(false),[subject,setSubject]=useState<Subject>(start.s.name),[chapter,setChapter]=useState<Chapter>(start.c),[topic,setTopic]=useState(start.t)
  const skipHistoryPush=useRef(true)
@@ -40,7 +40,7 @@ const [checked,setChecked]=useState<string[]>(()=>strings(read('ss-checks',[])))
 const [notes,setNotes]=useState<Record<string,string>>(()=>{const n=read<Record<string,unknown>>('ss-notes',{});return Object.fromEntries(Object.entries(n).filter(([,v])=>typeof v==='string')) as Record<string,string>}),[later,setLater]=useState<string[]>(()=>strings(read('ss-later',[])))
 const [query,setQuery]=useState(''),[mobileNav,setMobileNav]=useState(false),[dark,setDark]=useState<boolean>(()=>read('ss-dark',true)),[expanded,setExpanded]=useState<string[]>([start.s.name,start.c.title])
 const [flashIndex,setFlashIndex]=useState(0),[revealed,setRevealed]=useState(false),[quizAnswers,setQuizAnswers]=useState<Record<string,number>>({})
-const [chatOpen,setChatOpen]=useState(false),[chat,setChat]=useState(''),[chatLoading,setChatLoading]=useState(false),[messages,setMessages]=useState<ChatMessage[]>([{role:'assistant',content:'Hi! I’m your StudySphere AI tutor. Ask me to explain a concept, solve a CEE-style question, or make a quick revision quiz.'}])
+const [chatOpen,setChatOpen]=useState(false),[chat,setChat]=useState(''),[chatLoading,setChatLoading]=useState(false),[messages,setMessages]=useState<ChatMessage[]>(()=>{const saved=read<ChatMessage[]>('ss-ai-messages',[]);return saved.length?saved:[{role:'assistant',content:'Hi! I’m your StudySphere AI tutor. Ask me to explain a concept, solve a CEE-style question, or make a quick revision quiz.'}]})
 const current=subjects.find(s=>s.name===subject)!,all=subjects.flatMap(s=>s.chapters.map(c=>({...c,subject:s.name}))),total=all.reduce((n,c)=>n+c.topics.length,0),completed=checked.length
 const key=subject+':'+chapter.title,topicKey=key+':'+topic
 const topicSearchResults=globalSearchQuery.trim()?subjects.flatMap(s=>s.chapters.flatMap(ch=>ch.topics.filter(t=>(t+' '+ch.title+' '+s.name).toLowerCase().includes(globalSearchQuery.trim().toLowerCase())).map(t=>({subject:s.name,chapter:ch,topic:t})))).slice(0,30):[]
@@ -50,6 +50,7 @@ useEffect(()=>write('ss-later',later),[later])
 useEffect(()=>write('ss-dark',dark),[dark])
 useEffect(()=>write('ss-last',{s:subject,c:chapter.title}),[subject,chapter])
 useEffect(()=>write('ss-location',{page,s:subject,c:chapter.title,t:topic}),[page,subject,chapter,topic])
+useEffect(()=>write('ss-ai-messages',messages.slice(-50)),[messages])
 useEffect(()=>{
  const route=routeToHash(page,subject,chapter,topic)
  if(window.location.hash!==route){
