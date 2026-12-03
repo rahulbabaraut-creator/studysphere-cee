@@ -2086,3 +2086,60 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
   #root .study-app.lesson-mode .topic-learning-grid>article h3,
   #root .study-app.lesson-mode .lesson-section-title h2{font-size:17px!important}
 }
+
+
+/* Final compact typography pass for the lesson reader and course-content names.
+   Keep the hierarchy readable while preventing oversized topic/chapter labels. */
+#root .study-app.lesson-mode .lesson-heading h1{
+  font-size:20px!important;
+  line-height:1.3!important;
+  letter-spacing:-.25px!important;
+}
+#root .study-app.lesson-mode .subject-title{
+  font-size:18px!important;
+  line-height:1.3!important;
+  letter-spacing:-.25px!important;
+}
+#root .study-app.lesson-mode .syllabus-subject{
+  font-size:12px!important;
+  line-height:1.35!important;
+}
+#root .study-app.lesson-mode .syllabus-chapter{
+  font-size:12px!important;
+  line-height:1.4!important;
+}
+#root .study-app.lesson-mode .syllabus-topic{
+  font-size:11px!important;
+  line-height:1.45!important;
+}
+#root .study-app.lesson-mode .lesson-notes-content>h1{
+  font-size:21px!important;
+  line-height:1.3!important;
+}
+#root .study-app.lesson-mode .lesson-notes-content>h2,
+#root .study-app.lesson-mode .topic-class-head h2,
+#root .study-app.lesson-mode .teacher-intro h2,
+#root .study-app.lesson-mode .lesson-section-title h2{
+  font-size:18px!important;
+  line-height:1.35!important;
+  letter-spacing:-.15px!important;
+}
+#root .study-app.lesson-mode .lesson-notes-content>h3,
+#root .study-app.lesson-mode .topic-learning-grid>article h3{
+  font-size:16px!important;
+  line-height:1.4!important;
+}
+@media(max-width:760px){
+  #root .study-app.lesson-mode .lesson-heading h1{font-size:19px!important}
+  #root .study-app.lesson-mode .subject-title{font-size:17px!important}
+  #root .study-app.lesson-mode .syllabus-subject,
+  #root .study-app.lesson-mode .syllabus-chapter{font-size:12px!important}
+  #root .study-app.lesson-mode .syllabus-topic{font-size:11px!important}
+  #root .study-app.lesson-mode .lesson-notes-content>h1{font-size:20px!important}
+  #root .study-app.lesson-mode .lesson-notes-content>h2,
+  #root .study-app.lesson-mode .topic-class-head h2,
+  #root .study-app.lesson-mode .teacher-intro h2,
+  #root .study-app.lesson-mode .lesson-section-title h2{font-size:17px!important}
+  #root .study-app.lesson-mode .lesson-notes-content>h3,
+  #root .study-app.lesson-mode .topic-learning-grid>article h3{font-size:15px!important}
+}
