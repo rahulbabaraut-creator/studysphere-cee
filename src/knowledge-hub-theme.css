@@ -2407,3 +2407,75 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
     justify-content:flex-end!important;
   }
 }
+
+
+/* Conversational lesson rhythm: short teacher prompts, calm message-like blocks. */
+#root .study-app .chat-class-intro{
+  padding:0 0 18px!important;
+  margin:0 0 18px!important;
+  border:0!important;
+  border-bottom:1px solid var(--hub-line)!important;
+  background:transparent!important;
+}
+#root .study-app .chat-class-intro h2{margin:0 0 8px!important;font-size:clamp(22px,2.4vw,29px)!important}
+#root .study-app .chat-class-intro p{max-width:760px;margin:0!important;line-height:1.7!important}
+#root .study-app .chat-teacher-note{
+  display:inline-block;
+  margin-top:10px;
+  color:var(--hub-muted);
+  font-size:12px;
+}
+#root .study-app .chat-teaching-step{
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr)!important;
+  gap:14px!important;
+  padding:17px 0!important;
+  margin:0!important;
+  border:0!important;
+  border-bottom:1px solid var(--hub-line)!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#root .study-app .chat-teaching-step .teacher-lesson-index,
+#root .study-app .chat-teaching-step .teaching-step-number{
+  width:30px!important;height:30px!important;
+  display:grid!important;place-items:center!important;
+  border-radius:50%!important;
+  background:var(--hub-soft)!important;
+  color:var(--hub-accent)!important;
+  font-size:12px!important;font-weight:700!important;
+}
+#root .study-app .chat-teaching-step .step-label{
+  font-size:9px!important;letter-spacing:.12em!important;
+  color:var(--hub-muted)!important;
+}
+#root .study-app .chat-teaching-step h3{margin:5px 0 8px!important;font-size:19px!important;line-height:1.3!important}
+#root .study-app .chat-teaching-step p{max-width:780px!important;margin:0!important;font-size:14px!important;line-height:1.75!important}
+#root .study-app .lesson-more,
+#root .study-app .lesson-reference{
+  margin:10px 0 0!important;
+  padding:9px 12px!important;
+  border:1px solid var(--hub-line)!important;
+  border-radius:10px!important;
+  background:var(--hub-soft)!important;
+}
+#root .study-app .lesson-more summary,
+#root .study-app .lesson-reference summary{
+  cursor:pointer;color:var(--hub-accent)!important;
+  font-size:12px!important;font-weight:700!important;
+  list-style-position:inside;
+}
+#root .study-app .lesson-more p{margin:9px 0 2px!important}
+#root .study-app .lesson-reference>p{margin:12px 0 0!important;font-size:13px!important;line-height:1.65!important}
+#root .study-app .chat-teaching-step .teacher-worked-example,
+#root .study-app .chat-teaching-step .teacher-pause{
+  margin:12px 0 0!important;padding:11px 13px!important;
+  border:0!important;border-radius:10px!important;
+  background:var(--hub-soft)!important;
+}
+#root .study-app .chat-teaching-step .teacher-worked-example b,
+#root .study-app .chat-teaching-step .teacher-pause b{
+  display:block;margin-bottom:5px;font-size:12px!important;color:var(--hub-accent)!important;
+}
+#root .study-app .chat-teaching-step .teacher-worked-example p,
+#root .study-app .chat-teaching-step .teacher-pause p{font-size:13px!important}
