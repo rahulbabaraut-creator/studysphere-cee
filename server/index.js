@@ -213,7 +213,7 @@ const server = http.createServer(async (req, res) => {
         body: JSON.stringify({
           model: MODEL,
           messages: [{ role: 'system', content: instructions }, ...messages],
-          max_completion_tokens: 900
+          max_completion_tokens: 1800
         })
       })
       let data
@@ -224,7 +224,7 @@ const server = http.createServer(async (req, res) => {
       }
       if (!upstream.ok) {
         const message = upstream.status === 401 || upstream.status === 403
-          ? 'The Groq API key was rejected. Check GROQ_API_KEY in Render.'
+          ? 'The AI tutor is temporarily unavailable. Please try again later.'
           : upstream.status === 429
             ? 'Groq is busy or its free-tier limits have been reached. Please try again later.'
             : 'Groq could not answer right now. Please try again.'
@@ -232,6 +232,7 @@ const server = http.createServer(async (req, res) => {
       }
       const content = data.choices?.[0]?.message?.content
       const answer = (typeof content === 'string' ? content : Array.isArray(content) ? content.map(part => part.text || '').join('\n') : '').trim()
+      if (data.choices?.[0]?.finish_reason === 'length') return send(res, 502, { error: 'The answer was cut short. Try asking a more focused question.' }, origin)
       if (!answer) return send(res, 502, { error: 'The AI returned an empty response. Please try again.' }, origin)
       return send(res, 200, { answer }, origin)
     } catch (error) {
