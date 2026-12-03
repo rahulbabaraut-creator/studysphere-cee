@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { syllabusSubjects } from './syllabus'
 import { lessonContent } from './lessonContent'
 import { topicLessons, teacherLessons } from './topicLessons'
@@ -20,9 +20,11 @@ const highlightLessonText=(value:string,topic:string)=>{
  return value.split(pattern).map((part,index)=>terms.some(term=>term.toLowerCase()===part.toLowerCase())?<mark className="lesson-key-highlight" key={index}>{part}</mark>:part);
 };
 
-const start=(()=>{const l=read<{page?:Page;s?:string;c?:string;t?:string}>('ss-location',read<{s?:string;c?:string}|null>('ss-last',null)??{}),s=subjects.find(x=>x.name===l.s),c=s?.chapters.find(x=>x.title===l.c),chosenSubject=s??subjects[0],chosenChapter=c??chosenSubject.chapters[0],validPages:Page[]=['dashboard','chapter','practice','notes','progress','settings'];return{s:chosenSubject,c:chosenChapter,t:chosenChapter.topics.includes(l.t??'')?l.t!:chosenChapter.topics[0],p:validPages.includes(l.page as Page)?l.page as Page:'dashboard'}})()
+const routeFromHash=()=>{try{const parts=decodeURIComponent(window.location.hash.replace(/^#\\/?/, '')).split('/'),validPages:Page[]=['dashboard','chapter','practice','notes','progress','settings'],p=validPages.includes(parts[0] as Page)?parts[0] as Page:'dashboard',s=subjects.find(x=>x.name===parts[1]),c=s?.chapters.find(x=>x.title===parts[2]),chosenSubject=s??subjects[0],chosenChapter=c??chosenSubject.chapters[0],t=chosenChapter.topics.includes(parts.slice(3).join('/'))?parts.slice(3).join('/'):chosenChapter.topics[0];return{p,s:chosenSubject,c:chosenChapter,t}}catch{return null}};
+const routeToHash=(p:Page,s:Subject,c:Chapter,t:string)=>'#/'+[p,s,c.title,t].map(x=>encodeURIComponent(x)).join('/')
+const start=(()=>{const route=routeFromHash(),l=read<{page?:Page;s?:string;c?:string;t?:string}>('ss-location',read<{s?:string;c?:string}|null>('ss-last',null)??{}),s=subjects.find(x=>x.name===l.s),c=s?.chapters.find(x=>x.title===l.c),chosenSubject=route?.s??s??subjects[0],chosenChapter=route?.c??c??chosenSubject.chapters[0],validPages:Page[]=['dashboard','chapter','practice','notes','progress','settings'];return{s:chosenSubject,c:chosenChapter,t:route?.t??(chosenChapter.topics.includes(l.t??'')?l.t!:chosenChapter.topics[0]),p:route?.p??(validPages.includes(l.page as Page)?l.page as Page:'dashboard')}})()
 export default function App(){
-const [page,setPage]=useState<Page>(start.p),[focusMode,setFocusMode]=useState(false),[subject,setSubject]=useState<Subject>(start.s.name),[chapter,setChapter]=useState<Chapter>(start.c),[topic,setTopic]=useState(start.c.topics[0])
+const [page,setPage]=useState<Page>(start.p),[focusMode,setFocusMode]=useState(false),[subject,setSubject]=useState<Subject>(start.s.name),[chapter,setChapter]=useState<Chapter>(start.c),[topic,setTopic]=useState(start.t)\nconst skipHistoryPush=useRef(false)
 const [wordFinderOpen,setWordFinderOpen]=useState(false),[wordQuery,setWordQuery]=useState(''),[wordMatchCount,setWordMatchCount]=useState(0),[wordMatchIndex,setWordMatchIndex]=useState(0)
 const [checked,setChecked]=useState<string[]>(()=>strings(read('ss-checks',[])))
 const [notes,setNotes]=useState<Record<string,string>>(()=>{const n=read<Record<string,unknown>>('ss-notes',{});return Object.fromEntries(Object.entries(n).filter(([,v])=>typeof v==='string')) as Record<string,string>}),[later,setLater]=useState<string[]>(()=>strings(read('ss-later',[])))
@@ -36,6 +38,25 @@ useEffect(()=>write('ss-later',later),[later])
 useEffect(()=>write('ss-dark',dark),[dark])
 useEffect(()=>write('ss-last',{s:subject,c:chapter.title}),[subject,chapter])
 useEffect(()=>write('ss-location',{page,s:subject,c:chapter.title,t:topic}),[page,subject,chapter,topic])
+useEffect(()=>{
+ const route=routeToHash(page,subject,chapter,topic)
+ if(window.location.hash!==route){
+  if(skipHistoryPush.current){skipHistoryPush.current=false;window.history.replaceState({studySphere:true},'',route)}
+  else window.history.pushState({studySphere:true},'',route)
+ }else if(skipHistoryPush.current)skipHistoryPush.current=false
+},[page,subject,chapter,topic])
+useEffect(()=>{
+ const onPopState=()=>{
+  const route=routeFromHash()
+  if(!route)return
+  skipHistoryPush.current=true
+  setPage(route.p);setSubject(route.s.name);setChapter(route.c);setTopic(route.t)
+  setWordFinderOpen(false);setWordQuery('');setFocusMode(false);setMobileNav(false)
+ }
+ window.addEventListener('popstate',onPopState)
+ if(!window.location.hash)window.history.replaceState({studySphere:true},'',routeToHash(start.p,start.s.name,start.c,start.t))
+ return()=>window.removeEventListener('popstate',onPopState)
+},[])
 useEffect(()=>{
 const root=document.querySelector('.lesson-notes-content')
 if(!root)return
