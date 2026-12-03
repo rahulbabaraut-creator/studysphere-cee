@@ -129,3 +129,67 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .primary-action{background:linear-gradient(110deg,#43c9c1,#7b72e9)!important;color:#07131c!important;border:0!important;font-weight:800}
 @media(max-width:1100px){.dashboard-grid{grid-template-columns:minmax(220px,.8fr) minmax(320px,1.4fr)!important}.dash-right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.review-card{display:none}.lesson-grid{grid-template-columns:210px minmax(300px,1fr)!important}.lesson-tools{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.lesson-content{max-height:none!important}}
 @media(max-width:760px){.dashboard-mode{display:block!important}.rail{position:fixed!important;left:-85px!important;top:10px!important;bottom:10px!important;border-radius:16px!important;box-shadow:0 12px 35px #0008!important;transition:left .2s}.rail.open{left:10px!important}.workspace{width:100%!important}.dash-top{height:64px!important;padding:0 14px!important}.mobile-brand{display:flex!important;color:#f2f7ff!important}.mobile-toggle{display:grid!important}.dash-links{display:none!important}.dash-user{font-size:10px!important}.dashboard-grid{display:flex!important;flex-direction:column!important;padding:13px!important;min-height:0!important}.dash-left{display:contents!important}.course-card{order:0}.chapters-card{order:3;max-height:380px}.dash-centre{display:contents!important}.feature-card{order:1}.progress-heading{order:2}.progress-list{order:2;max-height:360px}.dash-right{order:5;display:flex!important}.review-card{display:block!important}.feature-image{height:280px!important}.course-card h2{font-size:21px!important}.lesson-mode{padding:0!important}.lesson-top{height:62px!important}.lesson-grid{display:flex!important;flex-direction:column!important;padding:12px!important}.syllabus-panel{order:0;max-height:260px!important;min-height:0!important}.syllabus-scroll{max-height:140px!important}.lesson-content{order:1;max-height:none!important;overflow:visible!important}.lesson-tools{order:2;display:flex!important}.lesson-heading{align-items:flex-start!important}.lesson-heading h1{font-size:24px!important}.video-frame{height:230px!important}.page-panel{margin:12px!important;padding:18px!important}.page-title h1{font-size:25px!important}}
+
+
+/* Follow-up: enforce the redesign on the actual app root and legacy shells */
+.study-app.dark.dashboard-mode,
+.study-app.dark.lesson-mode{
+  color-scheme:dark!important;
+  color:#edf4ff!important;
+  background:#080d18!important;
+  background-image:radial-gradient(ellipse at 78% -12%,#1c3555 0,transparent 42%),radial-gradient(ellipse at 5% 90%,#102b32 0,transparent 35%)!important;
+}
+.study-app.dark.dashboard-mode{display:flex!important;min-height:100vh!important;padding:0!important;gap:0!important}
+.study-app.dark.lesson-mode{padding:0!important;min-height:100vh!important}
+.study-app.dark .workspace{width:calc(100% - 78px)!important;min-height:100vh!important;display:flex!important;flex-direction:column!important;background:transparent!important}
+.study-app.dark .dash-top{background:#0b1220!important;border-bottom:1px solid #26364c!important}
+.study-app.dark .dashboard-grid{background:transparent!important}
+.study-app.dark .rail{background:#0b1220!important;border-right:1px solid #26364c!important;border-radius:0!important}
+.study-app.dark .course-card,
+.study-app.dark .chapters-card,
+.study-app.dark .review-card,
+.study-app.dark .ai-card,
+.study-app.dark .progress-row,
+.study-app.dark .syllabus-panel,
+.study-app.dark .checklist-panel,
+.study-app.dark .notes-panel,
+.study-app.dark .lesson-help,
+.study-app.dark .page-panel{background:#111c2c!important;border:1px solid #293b53!important;color:#edf4ff!important;box-shadow:0 16px 42px #0005!important}
+.study-app.dark .feature-image{background:linear-gradient(110deg,#071321e8,#0b1c2bd0 52%,#102d35a8),url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1600&q=85') center/cover!important;border-radius:20px!important}
+.study-app.dark .lesson-shell{max-width:none!important;width:100%!important;padding:0 clamp(14px,2.4vw,36px) 28px!important;margin:0!important}
+.study-app.dark .lesson-top{background:#0b1220!important;border-bottom:1px solid #26364c!important}
+.study-app.dark .lesson-grid{background:transparent!important}
+.study-app.dark .video-frame{background:radial-gradient(ellipse at 50% 45%,#214d61,#102337 55%,#091321)!important;border:1px solid #2b5065!important;border-radius:18px!important}
+.study-app.dark .video-frame:before,
+.study-app.dark .video-frame:after{opacity:.08!important}
+.study-app.dark .video-label{background:#122b3b!important;color:#9be7e0!important}
+.study-app.dark .video-caption{background:linear-gradient(0deg,#07111eee,transparent)!important;color:#c5d6e7!important}
+.study-app.dark .video-play{background:#5bd7cf!important;color:#07131c!important}
+.study-app.dark .key-concept{background:#142c35!important;border-left-color:#5bd7cf!important}
+.study-app.dark .exam-link{color:#65d9d0!important}
+.study-app.dark .syllabus-chapter.current{color:#65d9d0!important}
+.study-app.dark .subject-title{color:#f2f7ff!important}
+.study-app.dark .topic-class-head,
+.study-app.dark .topic-diagram,
+.study-app.dark .topic-learning-grid article,
+.study-app.dark .topic-example,
+.study-app.dark .topic-check,
+.study-app.dark .teaching-step,
+.study-app.dark .teacher-intro{background:#111f30!important;border:1px solid #2b4058!important;color:#edf4ff!important;border-radius:16px!important}
+.study-app.dark .topic-class-head h2,
+.study-app.dark .topic-diagram-heading,
+.study-app.dark .lesson-notes-content h2,
+.study-app.dark .lesson-notes-content h3{color:#f2f7ff!important}
+.study-app.dark .topic-class-head p,
+.study-app.dark .topic-learning-grid p,
+.study-app.dark .topic-example p,
+.study-app.dark .topic-check p{color:#b9c9dc!important}
+.study-app.dark .page-title h1{color:#f2f7ff!important}
+.study-app.dark input,
+.study-app.dark textarea,
+.study-app.dark select{color:#edf4ff!important;background:#0b1523!important;border-color:#2a4059!important}
+@media(max-width:760px){
+ .study-app.dark.dashboard-mode{display:block!important;padding:0!important}
+ .study-app.dark .workspace{width:100%!important}
+ .study-app.dark .lesson-shell{padding:0 12px 20px!important}
+}
