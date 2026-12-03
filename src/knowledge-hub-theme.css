@@ -1010,305 +1010,6 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .global-search-heading>button{background:#24252b!important;color:#92939a!important;}
 
 
-/* Final override: keep the entire lesson title/header muted in dark mode */
-.study-app.dark.lesson-mode .lesson-heading,
-.study-app.dark.lesson-mode .lesson-heading>div,
-.study-app.dark.lesson-mode .lesson-heading .lesson-breadcrumb,
-.study-app.dark.lesson-mode .lesson-heading h1,
-.study-app.dark.lesson-mode .lesson-heading h2,
-.study-app.dark.lesson-mode .lesson-heading span,
-.study-app.dark.lesson-mode .lesson-heading p{
-  background:transparent!important;
-  color:#85868c!important;
-  text-shadow:none!important;
-  box-shadow:none!important;
-}
-.study-app.dark.lesson-mode .lesson-heading{
-  background:#191a1f!important;
-  border-color:#303138!important;
-}
-.study-app.dark.lesson-mode .lesson-heading h1{
-  color:#a0a1a8!important;
-  font-weight:600!important;
-}
-.study-app.dark.lesson-mode .lesson-heading .lesson-save,
-.study-app.dark.lesson-mode .lesson-heading .word-finder-icon,
-.study-app.dark.lesson-mode .lesson-heading .focus-toggle,
-.study-app.dark.lesson-mode .lesson-heading button{
-  background:#202127!important;
-  color:#85868c!important;
-  border:1px solid #35363e!important;
-  box-shadow:none!important;
-}
-.study-app.dark.lesson-mode .lesson-heading button:hover{
-  background:#25262c!important;
-  color:#92939a!important;
-  border-color:#41424a!important;
-}
-.study-app.dark.lesson-mode .lesson-heading svg{
-  color:#85868c!important;
-  filter:none!important;
-}
-
-
-/* Strongly dim the exact lesson breadcrumb and title that remain too bright */
-.study-app.dark.lesson-mode .lesson-content .lesson-heading .lesson-breadcrumb,
-.study-app.dark.lesson-mode .lesson-content .lesson-heading .lesson-breadcrumb *,
-.study-app.dark.lesson-mode .lesson-content .lesson-heading .lesson-breadcrumb svg {
-  color:#55565d!important;
-  fill:none!important;
-  stroke:#55565d!important;
-  opacity:1!important;
-  text-shadow:none!important;
-}
-.study-app.dark.lesson-mode .lesson-content .lesson-heading h1 {
-  color:#85868c!important;
-  -webkit-text-fill-color:#85868c!important;
-  background:none!important;
-  text-shadow:none!important;
-}
-.study-app.dark.lesson-mode .lesson-content .lesson-heading .lesson-save,
-.study-app.dark.lesson-mode .lesson-content .lesson-heading .lesson-save * {
-  color:#66676e!important;
-  -webkit-text-fill-color:#66676e!important;
-  background:#191a1f!important;
-  border-color:#303138!important;
-  box-shadow:none!important;
-  text-shadow:none!important;
-}
-.study-app.dark.lesson-mode .lesson-content .lesson-heading {
-  background:#191a1f!important;
-  border-color:#303138!important;
-  box-shadow:none!important;
-}
-
-
-/* DARK MODE GLOBAL MONOCHROME ENFORCEMENT — applies across every screen */
-.study-app.dark,
-.study-app.dark * {
-  text-shadow:none!important;
-  box-shadow:none!important;
-  background-image:none!important;
-  border-color:#303138!important;
-  accent-color:#85868c!important;
-}
-.study-app.dark {
-  color:#85868c!important;
-  background:#101114!important;
-}
-.study-app.dark * {
-  color:#85868c!important;
-  -webkit-text-fill-color:currentColor!important;
-}
-.study-app.dark h1,
-.study-app.dark h2,
-.study-app.dark h3,
-.study-app.dark h4,
-.study-app.dark h5,
-.study-app.dark h6,
-.study-app.dark strong,
-.study-app.dark b,
-.study-app.dark .lesson-heading h1 {
-  color:#999aa1!important;
-  -webkit-text-fill-color:#999aa1!important;
-}
-.study-app.dark p,
-.study-app.dark li,
-.study-app.dark small,
-.study-app.dark label,
-.study-app.dark span,
-.study-app.dark a,
-.study-app.dark code {
-  color:#85868c!important;
-  -webkit-text-fill-color:#85868c!important;
-}
-.study-app.dark button,
-.study-app.dark [role="button"],
-.study-app.dark input,
-.study-app.dark textarea,
-.study-app.dark select {
-  color:#85868c!important;
-  -webkit-text-fill-color:#85868c!important;
-  background-color:#202127!important;
-  border-color:#303138!important;
-}
-.study-app.dark input::placeholder,
-.study-app.dark textarea::placeholder {
-  color:#66676e!important;
-  -webkit-text-fill-color:#66676e!important;
-}
-.study-app.dark main,
-.study-app.dark .workspace,
-.study-app.dark .lesson-content,
-.study-app.dark .page-panel,
-.study-app.dark .hub-dashboard,
-.study-app.dark .lesson-notes-content {
-  background-color:#101114!important;
-}
-.study-app.dark article,
-.study-app.dark section,
-.study-app.dark aside,
-.study-app.dark nav,
-.study-app.dark header,
-.study-app.dark .panel,
-.study-app.dark [class*="card"],
-.study-app.dark [class*="panel"],
-.study-app.dark [class*="tile"],
-.study-app.dark [class*="box"],
-.study-app.dark [class*="diagram"],
-.study-app.dark [class*="highlight"],
-.study-app.dark [class*="callout"],
-.study-app.dark [class*="example"],
-.study-app.dark [class*="check"],
-.study-app.dark [class*="summary"],
-.study-app.dark [class*="progress"] {
-  background-color:#191a1f!important;
-  border-color:#303138!important;
-}
-.study-app.dark .rail,
-.study-app.dark .dash-top,
-.study-app.dark .lesson-heading,
-.study-app.dark .syllabus-panel,
-.study-app.dark .global-search-dialog {
-  background-color:#141519!important;
-  border-color:#303138!important;
-}
-.study-app.dark .current,
-.study-app.dark .active,
-.study-app.dark [aria-current="page"],
-.study-app.dark [aria-selected="true"],
-.study-app.dark button:hover,
-.study-app.dark a:hover {
-  background-color:#25262c!important;
-  color:#999aa1!important;
-  -webkit-text-fill-color:#999aa1!important;
-}
-.study-app.dark svg,
-.study-app.dark svg *,
-.study-app.dark [class*="icon"] {
-  color:#85868c!important;
-  fill:none!important;
-  stroke:#85868c!important;
-  filter:none!important;
-}
-.study-app.dark img,
-.study-app.dark picture,
-.study-app.dark video,
-.study-app.dark canvas {
-  filter:grayscale(1) brightness(.68) saturate(0)!important;
-}
-.study-app.dark [style*="background"],
-.study-app.dark [style*="color"],
-.study-app.dark [style*="border"] {
-  background-color:#202127!important;
-  background-image:none!important;
-  color:#85868c!important;
-  -webkit-text-fill-color:#85868c!important;
-  border-color:#303138!important;
-}
-.study-app.dark [style*="background"] *,
-.study-app.dark [style*="color"] * {
-  color:#85868c!important;
-  -webkit-text-fill-color:#85868c!important;
-}
-.study-app.dark *::before,
-.study-app.dark *::after {
-  box-shadow:none!important;
-  text-shadow:none!important;
-  background-image:none!important;
-  border-color:#303138!important;
-}
-.study-app.dark .progress-track,
-.study-app.dark .review-bar,
-.study-app.dark .check-progress,
-.study-app.dark .hub-subject-progress {
-  background-color:#303138!important;
-}
-.study-app.dark .progress-track i,
-.study-app.dark .review-bar i,
-.study-app.dark .check-progress i,
-.study-app.dark .hub-subject-progress i {
-  background-color:#66676e!important;
-}
-.study-app.dark :focus-visible {
-  outline:2px solid #66676e!important;
-  outline-offset:2px!important;
-}
-
-
-/* LAST-PASS DARK THEME FIX: override older, more-specific dark accent rules */
-#root .study-app.dark.lesson-mode .word-finder-main,
-#root .study-app.dark.lesson-mode .cee-important-box,
-#root .study-app.dark.lesson-mode .cee-important-label,
-#root .study-app.dark.lesson-mode .cee-important-box p,
-#root .study-app.dark.lesson-mode .cee-trap-line,
-#root .study-app.dark.lesson-mode .lesson-key-highlight,
-#root .study-app.dark .global-search-trigger,
-#root .study-app.dark .global-search-dialog,
-#root .study-app.dark .global-search-input,
-#root .study-app.dark .global-result-icon,
-#root .study-app.dark .brand-symbol,
-#root .study-app.dark .mobile-brand-mark,
-#root .study-app.dark .hub-subject-icon,
-#root .study-app.dark .subject-chemistry .hub-subject-icon,
-#root .study-app.dark .subject-physics .hub-subject-icon,
-#root .study-app.dark .subject-mat .hub-subject-icon,
-#root .study-app.dark .hub-art-core,
-#root .study-app.dark .topic-example,
-#root .study-app.dark .topic-check,
-#root .study-app.dark .teacher-intro,
-#root .study-app.dark .teacher-route,
-#root .study-app.dark .teaching-step-number,
-#root .study-app.dark .teacher-board,
-#root .study-app.dark .teacher-common-mistake,
-#root .study-app.dark .teacher-memory-line,
-#root .study-app.dark .key-concept,
-#root .study-app.dark .step-label,
-#root .study-app.dark .topic-feedback,
-#root .study-app.dark .mcq-options button,
-#root .study-app.dark .secondary-action,
-#root .study-app.dark .primary-action,
-#root .study-app.dark .hub-primary,
-#root .study-app.dark .hub-secondary {
-  background:#202127!important;
-  background-image:none!important;
-  color:#85868c!important;
-  -webkit-text-fill-color:#85868c!important;
-  border-color:#303138!important;
-  box-shadow:none!important;
-  text-shadow:none!important;
-}
-#root .study-app.dark .word-finder-main,
-#root .study-app.dark .primary-action,
-#root .study-app.dark .hub-primary {
-  background:#292a30!important;
-  color:#999aa1!important;
-  -webkit-text-fill-color:#999aa1!important;
-}
-#root .study-app.dark .cee-important-label,
-#root .study-app.dark .step-label,
-#root .study-app.dark .teacher-kicker,
-#root .study-app.dark .topic-example b,
-#root .study-app.dark .topic-check b,
-#root .study-app.dark .key-concept b {
-  color:#999aa1!important;
-  -webkit-text-fill-color:#999aa1!important;
-}
-#root .study-app.dark svg,
-#root .study-app.dark svg *,
-#root .study-app.dark [class*="icon"] {
-  color:#85868c!important;
-  fill:none!important;
-  stroke:#85868c!important;
-}
-#root .study-app.dark .hub-subject-card img,
-#root .study-app.dark .brand-symbol img,
-#root .study-app.dark .mobile-brand-mark img,
-#root .study-app.dark .hub-art-core img {
-  filter:grayscale(1) brightness(.55)!important;
-}
-
-
 /* Animated dashboard hero: gentle, polished motion */
 @keyframes ssHeroReveal {
   from { opacity:0; transform:translateY(18px); }
@@ -1438,4 +1139,129 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
   .study-app .hub-float-card{min-width:0!important;padding:8px 10px!important;}
   .study-app .hub-float-card.float-a{left:-2px!important;}
   .study-app .hub-float-card.float-b{right:-2px!important;}
+}
+
+
+/* Refined dark interface: layered charcoal, clear typography, restrained accents */
+#root .study-app.dark{
+  --ss-bg:#101217;
+  --ss-surface:#171a21;
+  --ss-surface-raised:#1d212a;
+  --ss-surface-hover:#252a35;
+  --ss-border:#303642;
+  --ss-border-strong:#414957;
+  --ss-heading:#e5e8ef;
+  --ss-body:#c0c5d0;
+  --ss-muted:#9299a7;
+  --ss-accent:#9aacc8;
+  --ss-accent-soft:#283447;
+  background:var(--ss-bg)!important;
+  color:var(--ss-body)!important;
+}
+#root .study-app.dark :is(main,.workspace,.lesson-content,.page-panel,.hub-dashboard,.lesson-notes-content){
+  background:var(--ss-bg)!important;
+  color:var(--ss-body)!important;
+}
+#root .study-app.dark :is(.dashboard-shell,.rail,.dash-top,.syllabus-panel,.lesson-heading,.global-search-dialog,.panel,.page-panel){
+  background:var(--ss-surface)!important;
+  border-color:var(--ss-border)!important;
+  color:var(--ss-body)!important;
+}
+#root .study-app.dark :is(article,section,aside,.course-card,.chapters-card,.review-card,.ai-card,.progress-row,
+.hub-stats article,.hub-subject-card,.hub-continue,.hub-current-lesson,.hub-chapter-list>button,
+.topic-example,.topic-check,.teacher-intro,.teacher-route,.teacher-board,.teacher-common-mistake,
+.teacher-memory-line,.key-concept,.cee-important-box,.lesson-key-highlight,.global-search-result){
+  background:var(--ss-surface)!important;
+  border:1px solid var(--ss-border)!important;
+  color:var(--ss-body)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.16)!important;
+}
+#root .study-app.dark :is(.hub-stats article,.hub-subject-card,.hub-continue,.hub-current-lesson,.course-card,.review-card):hover{
+  background:var(--ss-surface-raised)!important;
+  border-color:var(--ss-border-strong)!important;
+  transform:translateY(-2px);
+}
+#root .study-app.dark :is(h1,h2,h3,h4,h5,h6,.hub-welcome h1,.course-card h2,.panel-title,.subject-title,.lesson-heading h1){
+  color:var(--ss-heading)!important;
+  -webkit-text-fill-color:var(--ss-heading)!important;
+}
+#root .study-app.dark :is(p,li,label,.lesson-notes-content,.lesson-notes-content p,.lesson-notes-content li,
+.hub-welcome-copy>p,.hub-subject-card>p,.course-meta,.page-title p,.lesson-breadcrumb){
+  color:var(--ss-body)!important;
+  -webkit-text-fill-color:var(--ss-body)!important;
+}
+#root .study-app.dark :is(small,.overline,.hub-eyebrow,.hub-section-head p,.hub-subject-foot small,
+.progress-heading small,.global-search-footer,.lesson-breadcrumb){
+  color:var(--ss-muted)!important;
+  -webkit-text-fill-color:var(--ss-muted)!important;
+}
+#root .study-app.dark :is(button,[role="button"],input,textarea,select,.rail-btn,.secondary-action,.hub-secondary,
+.lesson-save,.word-finder-icon,.focus-toggle){
+  background:var(--ss-surface-raised)!important;
+  color:var(--ss-body)!important;
+  -webkit-text-fill-color:var(--ss-body)!important;
+  border:1px solid var(--ss-border)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.12)!important;
+}
+#root .study-app.dark :is(button,[role="button"],.rail-btn,.secondary-action,.hub-secondary):hover{
+  background:var(--ss-surface-hover)!important;
+  border-color:var(--ss-border-strong)!important;
+  color:var(--ss-heading)!important;
+  -webkit-text-fill-color:var(--ss-heading)!important;
+}
+#root .study-app.dark :is(.primary-action,.hub-primary,.word-finder-main,.rail-btn.selected,
+.dash-links .dash-active,.lesson-nav-active){
+  background:linear-gradient(135deg,#34445b,#29384c)!important;
+  color:#e5ebf5!important;
+  -webkit-text-fill-color:#e5ebf5!important;
+  border:1px solid #53647c!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.22)!important;
+}
+#root .study-app.dark :is(.hub-text-link,.exam-link,.topic-compare-row b,.cee-important-label,.step-label){
+  color:var(--ss-accent)!important;
+  -webkit-text-fill-color:var(--ss-accent)!important;
+}
+#root .study-app.dark :is(.brand-symbol,.mobile-brand-mark,.hub-subject-icon,.global-result-icon,.hub-stat-icon){
+  background:var(--ss-accent-soft)!important;
+  color:#b9c9df!important;
+  border:1px solid #3b4a60!important;
+  box-shadow:none!important;
+}
+#root .study-app.dark :is(.progress-track,.review-bar,.check-progress,.hub-subject-progress){
+  background:#303642!important;
+}
+#root .study-app.dark :is(.progress-track i,.review-bar i,.check-progress i,.hub-subject-progress i){
+  background:linear-gradient(90deg,#758ba9,#a0b1c8)!important;
+}
+#root .study-app.dark :is(input,textarea,select)::placeholder{color:#7e8796!important;-webkit-text-fill-color:#7e8796!important;}
+#root .study-app.dark :focus-visible{outline:2px solid #8298b7!important;outline-offset:3px!important;}
+#root .study-app.dark svg{color:#aab5c5!important;filter:none!important;}
+#root .study-app.dark .hub-welcome{
+  background:radial-gradient(ellipse at 82% 18%,rgba(91,112,143,.22),transparent 42%),
+             linear-gradient(125deg,#1b2029 0%,#202733 58%,#1a2029 100%)!important;
+  border:1px solid #343e4c!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.24)!important;
+}
+#root .study-app.dark .hub-welcome h1 em{color:#a9bad2!important;-webkit-text-fill-color:#a9bad2!important;}
+#root .study-app.dark .hub-art-orbit{border-color:rgba(151,172,202,.28)!important;}
+#root .study-app.dark .hub-art-core{
+  border:4px solid #39475a!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.3)!important;
+}
+#root .study-app.dark .hub-float-card{
+  background:#252c37!important;border-color:#414c5d!important;
+  color:#b9c8dd!important;box-shadow:0 8px 20px rgba(0,0,0,.24)!important;
+}
+#root .study-app.dark .hub-float-card span b{color:#e4e9f1!important;}
+#root .study-app.dark .hub-float-card span small{color:#aab4c3!important;}
+#root .study-app.dark img,
+#root .study-app.dark picture,
+#root .study-app.dark video,
+#root .study-app.dark canvas{
+  filter:grayscale(.35) brightness(.88) saturate(.72)!important;
+}
+@media(prefers-reduced-motion:no-preference){
+  #root .study-app.dark :is(.hub-subject-card,.hub-stats article,.course-card,.review-card){
+    transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+  }
 }
