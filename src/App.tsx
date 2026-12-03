@@ -54,10 +54,10 @@ const highlightLessonText=(value:string,topic:string)=>{
 };
 
 const teachingPreview=(value:string)=>{
- const clean=value.trim().replace(/\\s+/g,' ');
+ const clean=value.trim().replace(/\s+/g,' ');
  const words=clean.split(' ');
  if(words.length<=38)return{preview:clean,more:false};
- const firstStop=clean.search(/[.!?](?=\\s|$)/);
+ const firstStop=clean.search(/[.!?](?=\s|$)/);
  const sentence=firstStop>0?clean.slice(0,firstStop+1):'';
  const preview=sentence&&sentence.split(' ').length<=38?sentence:words.slice(0,34).join(' ')+'…';
  return{preview,more:true};
