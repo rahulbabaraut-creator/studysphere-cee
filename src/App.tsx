@@ -203,7 +203,7 @@ const exportData=()=>{const a=document.createElement('a');a.href=URL.createObjec
 const importData=async(f?:File)=>{if(!f)return;try{const d=JSON.parse(await f.text());if(d?.app!=='studysphere-cee')throw new Error('bad file');if(!window.confirm('Restore this backup? It will replace your current checklist, notes, review list and practice answers.'))return;setChecked(strings(d.checked));setLater(strings(d.later));setNotes(Object.fromEntries(Object.entries(d.notes??{}).filter(([,v])=>typeof v==='string')) as Record<string,string>);setPracticeAnswers(Object.fromEntries(Object.entries(d.practiceAnswers??{}).filter(([,v])=>Number.isInteger(v)&&Number(v)>=0)) as Record<string,number>);alert('Backup restored.')}catch{alert('This is not a StudySphere backup file. Choose a file saved with Export backup.')}}
 const practiceQuestions=[...(lessonContent[chapter.title]?.mcqs??[]),...chapter.topics.flatMap(topicName=>{const lesson=topicLessons[topicName];return lesson?[{q:lesson.check,options:lesson.options,answer:lesson.answer,why:lesson.why}]:[]})]
 const readingText=[topicLessons[topic]?.hook??'',...(topicLessons[topic]?.explanation??[]),...(teacherLessons[topic]?.sections??[]).map(section=>section.body)].join(' ')
-const readingMinutes=Math.max(2,Math.ceil(readingText.split(/\\s+/).filter(Boolean).length/180))
+const readingMinutes=Math.max(2,Math.ceil(readingText.split(/\s+/).filter(Boolean).length/180))
 const chapterRevised=chapter.topics.filter(t=>checked.includes(key+':'+t)).length
 const chapterProgress=Math.round(chapterRevised/Math.max(1,chapter.topics.length)*100)
 const pct=Math.round(completed/total*100)
