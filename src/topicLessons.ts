@@ -609,7 +609,7 @@ sections:[
 ],
 commonMistake:'Do not mix up genotype and phenotype ratios, and do not assume all genes assort independently regardless of linkage.',
 memoryLine:'Aa × Aa → genotype 1:2:1; phenotype 3:1 under complete dominance.'
-},,
+},
 'Photosynthesis: significance and photosynthetic pigments':{
 sections:[
 {heading:'Locate the process',body:'In plants, photosynthesis mainly takes place in chloroplasts. The light-dependent reactions occur in thylakoid membranes, while the Calvin–Benson cycle occurs in the stroma.'},
