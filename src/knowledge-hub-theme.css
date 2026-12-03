@@ -1754,9 +1754,9 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
   .study-app .lesson-notes-content>h3,.study-app .lesson-notes-content>p,
   .study-app .lesson-notes-content>ul,.study-app .lesson-notes-content>ol{animation:none}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+
+/* Reduced-motion handling is scoped to specific decorative elements below. */
+
 
 
 /* Mobile: give the COURSE CONTENT syllabus enough room to browse */
@@ -2046,6 +2046,5 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 .study-app .progress-row:hover,.study-app .profile-edit-card:hover,.study-app .profile-overview-card:hover,
 .study-app .ss-ai-launcher:hover{transform:none!important;box-shadow:none!important}
 .study-app :focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){
-  .study-app *,.study-app *::before,.study-app *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+
+
