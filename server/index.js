@@ -128,8 +128,7 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, { ok: true, service: 'StudySphere AI' }, origin)
   }
 
-  const fetchSite = req.headers['sec-fetch-site']?.toString().toLowerCase()
-  if (origin !== ALLOWED_ORIGIN || (fetchSite && fetchSite !== 'same-site')) return send(res, 403, { error: 'Origin not allowed.' }, '')
+  if (origin !== ALLOWED_ORIGIN) return send(res, 403, { error: 'Origin not allowed.' }, '')
   if (req.method === 'OPTIONS') {
     securityHeaders(res)
     res.setHeader('Access-Control-Allow-Origin', origin)
