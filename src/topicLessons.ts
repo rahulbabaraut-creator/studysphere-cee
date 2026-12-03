@@ -630,8 +630,7 @@ sections:[
 commonMistake:'Do not claim that a catalyst shifts equilibrium or changes K. It speeds up both directions and reduces the time needed to reach equilibrium.',
 memoryLine:'Equilibrium: equal rates. K: products over reactants. Temperature changes K; catalyst does not.'
 }
-
-
+};
 
 // Zoology topic guides: each topic is presented as a short, conversational
 // classroom sequence with its own CEE check question and revision cues.
@@ -1315,5 +1314,3 @@ for (const [topic, guide] of Object.entries(zoologyGuideSeeds)) {
     };
   }
 }
-
-};
