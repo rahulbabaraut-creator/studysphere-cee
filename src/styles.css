@@ -314,3 +314,36 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .lesson-mode.dark .mcq-options .secondary-action:hover,.lesson-mode.dark .mcq-options .secondary-action.selected{background:#496344;border-color:#91b47c}
 .lesson-mode.dark .lesson-intro{background:#303c31;color:#d9e5d3;border-color:#9dbd80}
 @media(max-width:760px){.lesson-notes-content{padding:18px 13px}.cell-diagram-grid{grid-template-columns:1fr}.topic-diagram{padding:12px}.topic-diagram-heading{align-items:flex-start;flex-direction:column}.topic-compare-row{grid-template-columns:1fr;gap:5px}.mcq-options{grid-template-columns:1fr}.topic-learning-grid>article{padding:18px}.topic-example,.topic-check{padding:17px}.histology-visual figure{padding:8px}}
+
+
+/* Visual learning diagrams for evolution */
+.evidence-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.evidence-map article{min-width:0;padding:16px 12px;border:1px solid #dfe8d8;border-radius:13px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.evidence-map article b{font-size:13px;color:#4f7041}
+.evidence-map article span{font-size:11px;line-height:1.55;color:#667366}
+.evidence-map>p{grid-column:1/-1;text-align:center;color:#62735c;font-size:13px;font-weight:700}
+.evolution-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.evolution-compare article{padding:18px;border:1px solid #e3e9de;border-radius:15px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.evolution-compare h4{font-size:14px;margin:0 0 7px;color:#4b6740}
+.evolution-compare article div{width:100%;padding:11px;border-radius:10px;background:#f0f5eb;color:#455642;font-size:12px;line-height:1.5;font-weight:650}
+.evolution-compare article>b{color:#8aa678}
+.human-tree{display:flex;flex-direction:column;align-items:center;gap:9px}
+.tree-root{padding:13px 20px;border-radius:12px;background:#e6efdf;color:#3e5a37;font-weight:800;font-size:14px;text-align:center}
+.tree-trunk{height:24px;width:2px;background:#8ba77b}
+.tree-branches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:100%;position:relative}
+.tree-branches:before{content:"";position:absolute;top:-10px;left:12%;right:12%;height:2px;background:#8ba77b}
+.tree-branches article{position:relative;padding:14px 10px;border:1px solid #dfe8d8;border-radius:12px;background:#fff;text-align:center;display:flex;flex-direction:column;gap:6px}
+.tree-branches article:before{content:"";position:absolute;top:-11px;left:50%;height:11px;width:2px;background:#8ba77b}
+.tree-branches b{font-size:12px;color:#4c6a42}
+.tree-branches small{font-size:10px;line-height:1.5;color:#758071}
+.tree-note{max-width:900px;padding:13px 16px;border-radius:11px;background:#f4f6f1;color:#667264;font-size:11px;line-height:1.7;text-align:center}
+.origin-flow{gap:7px}
+.origin-flow>div{min-width:140px;padding:14px}
+.origin-flow>span{font-size:19px}
+.lesson-mode.dark .evidence-map article,.lesson-mode.dark .evolution-compare article,.lesson-mode.dark .tree-branches article{background:#29322b;border-color:#465044}
+.lesson-mode.dark .evidence-map article b,.lesson-mode.dark .evolution-compare h4,.lesson-mode.dark .tree-branches b{color:#cde2bd}
+.lesson-mode.dark .evidence-map article span,.lesson-mode.dark .tree-branches small,.lesson-mode.dark .tree-note{color:#d1ddce}
+.lesson-mode.dark .evolution-compare article div,.lesson-mode.dark .tree-note{background:#303c31}
+.lesson-mode.dark .tree-root{background:#3a4b36;color:#e3f0d9}
+@media(max-width:850px){.evidence-map{grid-template-columns:repeat(2,minmax(0,1fr))}.tree-branches{grid-template-columns:repeat(2,minmax(0,1fr))}.evolution-compare{grid-template-columns:1fr}}
+@media(max-width:480px){.evidence-map{grid-template-columns:1fr 1fr}.origin-flow{flex-direction:column}.origin-flow>span{transform:rotate(90deg)}}
