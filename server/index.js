@@ -3,7 +3,7 @@ import http from 'node:http'
 const PORT = Number(process.env.PORT || 10000)
 const API_KEY = process.env.GROQ_API_KEY
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b'
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://studysphere-cee.onrender.com'
+const ALLOWED_ORIGIN = 'https://studysphere-cee.onrender.com'
 
 const BODY_LIMIT = 16_000
 const MESSAGE_LIMIT = 10
@@ -128,7 +128,7 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, { ok: true, service: 'StudySphere AI' }, origin)
   }
 
-  if (origin !== ALLOWED_ORIGIN) return send(res, 403, { error: 'Origin not allowed.' }, '')
+  const fetchSite = req.headers['sec-fetch-site']?.toString().toLowerCase()\n  if (origin !== ALLOWED_ORIGIN || (fetchSite && fetchSite !== 'same-site')) return send(res, 403, { error: 'Origin not allowed.' }, '')
   if (req.method === 'OPTIONS') {
     securityHeaders(res)
     res.setHeader('Access-Control-Allow-Origin', origin)
