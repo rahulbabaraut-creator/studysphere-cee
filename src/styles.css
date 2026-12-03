@@ -582,3 +582,131 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .study-app.lesson-mode{background:#eee7d9!important}
  .lesson-notes-content{border-radius:16px!important}
 }
+
+
+/* Final reader layout: keep the syllabus, reading column and study tools aligned */
+.study-app.lesson-mode .lesson-grid{
+  display:grid!important;
+  grid-template-columns:minmax(220px,.76fr) minmax(0,1.8fr) minmax(245px,.82fr)!important;
+  align-items:start!important;
+  gap:20px!important;
+  padding:22px clamp(14px,2vw,30px)!important;
+  min-height:calc(100dvh - 76px)!important;
+}
+.study-app.lesson-mode .syllabus-panel{
+  position:sticky!important;top:18px!important;
+  min-height:0!important;max-height:calc(100dvh - 112px)!important;
+  overflow:hidden!important;
+}
+.study-app.lesson-mode .lesson-content{
+  min-width:0!important;width:100%!important;
+  max-height:calc(100dvh - 100px)!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  padding:0 4px 35px!important;
+}
+.study-app.lesson-mode .lesson-heading{
+  align-items:flex-start!important;flex-wrap:wrap!important;
+  gap:10px!important;margin:0 0 16px!important;
+}
+.study-app.lesson-mode .lesson-heading>div{flex:1 1 100%!important;min-width:0!important}
+.study-app.lesson-mode .lesson-heading h1{
+  font-size:clamp(25px,2.2vw,34px)!important;line-height:1.2!important;
+}
+.study-app.lesson-mode .lesson-notes-content{
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:clamp(20px,2.5vw,36px)!important;
+  border-radius:14px!important;
+}
+.study-app.lesson-mode .lesson-notes-content>p,
+.study-app.lesson-mode .lesson-notes-content li,
+.study-app.lesson-mode .teaching-step p,
+.study-app.lesson-mode .topic-learning-grid>article>p{
+  font-size:16px!important;line-height:1.85!important;
+}
+.study-app.lesson-mode .topic-class-head,
+.study-app.lesson-mode .topic-diagram,
+.study-app.lesson-mode .topic-learning-grid>article,
+.study-app.lesson-mode .teaching-step,
+.study-app.lesson-mode .topic-example,
+.study-app.lesson-mode .topic-check,
+.study-app.lesson-mode .key-concept{
+  border-radius:13px!important;
+}
+.study-app.lesson-mode .lesson-tools{min-width:0!important;gap:16px!important}
+.study-app.lesson-mode .checklist-panel{max-height:calc(58dvh)!important;min-height:220px!important}
+.study-app.lesson-mode .notes-panel{min-height:280px!important}
+.study-app.dark.lesson-mode .lesson-notes-content{
+  background:#fffdf7!important;color:#302d27!important;
+  border:1px solid #ded4c3!important;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#d8d0c31c 36px)!important;
+  box-shadow:0 12px 32px #4a38250b!important;
+}
+.study-app.dark.lesson-mode .lesson-notes-content>p,
+.study-app.dark.lesson-mode .lesson-notes-content li,
+.study-app.dark.lesson-mode .lesson-notes-content h2,
+.study-app.dark.lesson-mode .lesson-notes-content h3,
+.study-app.dark.lesson-mode .lesson-heading h1{
+  color:#302d27!important;
+}
+.study-app.dark.lesson-mode .lesson-section-title span,
+.study-app.dark.lesson-mode .step-label,
+.study-app.dark.lesson-mode .teacher-kicker{color:#95553e!important}
+.study-app.dark.lesson-mode .topic-class-head,
+.study-app.dark.lesson-mode .topic-diagram,
+.study-app.dark.lesson-mode .topic-learning-grid>article,
+.study-app.dark.lesson-mode .teaching-step,
+.study-app.dark.lesson-mode .topic-example,
+.study-app.dark.lesson-mode .topic-check,
+.study-app.dark.lesson-mode .key-concept{
+  background:#fffdf7!important;border:1px solid #ded4c3!important;color:#302d27!important;
+}
+.study-app.dark.lesson-mode .topic-class-head h2,
+.study-app.dark.lesson-mode .topic-learning-grid>article h3,
+.study-app.dark.lesson-mode .topic-diagram-heading b,
+.study-app.dark.lesson-mode .topic-example>b,
+.study-app.dark.lesson-mode .topic-check>b,
+.study-app.dark.lesson-mode .key-concept>b{color:#754936!important}
+.study-app.dark.lesson-mode .topic-class-head p,
+.study-app.dark.lesson-mode .topic-learning-grid>article p,
+.study-app.dark.lesson-mode .teaching-step p,
+.study-app.dark.lesson-mode .topic-example p,
+.study-app.dark.lesson-mode .topic-check p,
+.study-app.dark.lesson-mode .key-concept p,
+.study-app.dark.lesson-mode .key-concept li{color:#49443d!important}
+.study-app.dark.lesson-mode .syllabus-panel,
+.study-app.dark.lesson-mode .checklist-panel,
+.study-app.dark.lesson-mode .notes-panel{
+  background:#e8dfd1!important;border:1px solid #d5c9b8!important;color:#302d27!important;
+}
+.study-app.dark.lesson-mode .syllabus-subject,
+.study-app.dark.lesson-mode .syllabus-chapter,
+.study-app.dark.lesson-mode .syllabus-topic,
+.study-app.dark.lesson-mode .check-item,
+.study-app.dark.lesson-mode .tool-title{color:#302d27!important}
+.study-app.dark.lesson-mode .notes-panel textarea{color:#302d27!important}
+.study-app.light.lesson-mode .lesson-notes-content{
+  background:#fffdf7!important;color:#302d27!important;
+}
+@media(max-width:1100px){
+  .study-app.lesson-mode .lesson-grid{
+    grid-template-columns:210px minmax(0,1fr)!important;
+    gap:16px!important;
+  }
+  .study-app.lesson-mode .lesson-tools{
+    grid-column:1/-1!important;display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .study-app.lesson-mode .lesson-content{max-height:none!important;overflow:visible!important}
+  .study-app.lesson-mode .syllabus-panel{position:static!important}
+}
+@media(max-width:760px){
+  .study-app.lesson-mode .lesson-grid{display:flex!important;flex-direction:column!important;padding:12px!important;gap:14px!important}
+  .study-app.lesson-mode .syllabus-panel{width:100%!important;max-height:270px!important;position:static!important}
+  .study-app.lesson-mode .lesson-content{width:100%!important;max-height:none!important;overflow:visible!important;padding:0!important;order:1!important}
+  .study-app.lesson-mode .lesson-tools{width:100%!important;display:flex!important;flex-direction:column!important;order:2!important}
+  .study-app.lesson-mode .lesson-heading>div{flex-basis:100%!important}
+  .study-app.lesson-mode .lesson-heading h1{font-size:25px!important}
+  .study-app.lesson-mode .lesson-notes-content{padding:18px 14px!important}
+  .study-app.lesson-mode .lesson-notes-content>p,
+  .study-app.lesson-mode .lesson-notes-content li{font-size:15px!important;line-height:1.8!important}
+}
