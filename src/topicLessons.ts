@@ -342,6 +342,53 @@ examFocus:'Check differences before trying complicated operations. If first diff
 check:'Find the next term: 2, 6, 12, 20, 30, __',
 options:['36','40','42','44'],answer:2,
 why:'The differences are +4, +6, +8, +10; the next difference is +12, so 30 + 12 = 42.'
+},
+'DNA and RNA: composition, structure and functions':{
+title:'DNA and RNA — the molecules of heredity',
+hook:'DNA stores hereditary information, while different types of RNA help use that information to make functional products such as proteins.',
+explanation:[
+'A nucleotide is the building block of a nucleic acid. Each nucleotide contains a pentose sugar, a phosphate group and a nitrogenous base. DNA contains deoxyribose and the bases adenine, thymine, guanine and cytosine. RNA contains ribose and usually uses uracil instead of thymine.',
+'DNA is generally a double helix made of two antiparallel polynucleotide strands. The sugar-phosphate backbones lie on the outside and the bases face inward. Adenine pairs with thymine through two hydrogen bonds, while guanine pairs with cytosine through three.',
+'The two DNA strands are complementary. If one strand has the sequence 5′-A T G C-3′, its paired strand is 3′-T A C G-5′. Complementary base pairing allows accurate copying of genetic information during replication.',
+'RNA is usually single-stranded, although it can fold into complex shapes. Messenger RNA (mRNA) carries a coding message, transfer RNA (tRNA) brings amino acids to the ribosome, and ribosomal RNA (rRNA) forms a structural and catalytic part of ribosomes.',
+'In the usual flow of genetic information, DNA can be transcribed into RNA, and mRNA can be translated into a polypeptide. Some viruses use RNA as their genetic material, so DNA is not the genetic material of every virus.'
+],
+comparison:[
+{label:'Sugar',value:'DNA: deoxyribose · RNA: ribose'},
+{label:'Bases',value:'DNA: A, T, G, C · RNA: A, U, G, C'},
+{label:'Typical structure',value:'DNA: double-stranded helix · RNA: usually single-stranded'},
+{label:'Main role',value:'DNA: long-term information storage · RNA: information transfer and functional roles'},
+{label:'Base pairing',value:'DNA: A–T and G–C · RNA commonly pairs A–U and G–C'}
+],
+analogy:'DNA is like a protected master instruction archive. mRNA is a working copy of one instruction, tRNA delivers the required amino-acid building blocks, and rRNA helps form the protein-making machine.',
+examFocus:'Remember the nucleotide components, the sugar and base differences between DNA and RNA, antiparallel strands, complementary base pairing and the three major RNA types. A common trap is confusing the number of hydrogen bonds: A–T has two, G–C has three.',
+check:'Which RNA carries amino acids to the ribosome during translation?',
+options:['mRNA','tRNA','rRNA','DNA'],answer:1,
+why:'Transfer RNA carries a specific amino acid and uses its anticodon to pair with a codon on mRNA.'
+},
+'Mendelian genetics: terminology and laws of inheritance':{
+title:'Mendelian genetics — how alleles are inherited',
+hook:'Mendelian genetics explains how alternative forms of a gene are passed from parents to offspring and how predictable ratios can arise in crosses.',
+explanation:[
+'A gene is a unit of heredity, and alleles are alternative forms of a gene at the same locus. In a diploid organism, an individual generally carries two alleles for an autosomal gene, one inherited from each parent.',
+'Genotype describes the alleles an organism carries. Phenotype describes the observable trait, which can be influenced by both genotype and environment. An individual with two identical alleles is homozygous; one with two different alleles is heterozygous.',
+'In complete dominance, a dominant allele determines the phenotype in a heterozygote, while the recessive phenotype appears only when the individual has two recessive alleles. Dominant does not mean more common, stronger or better.',
+'Mendel’s law of segregation states that the two alleles of a gene separate during gamete formation, so each gamete receives one allele. At fertilisation, alleles combine again in the offspring.',
+'For a monohybrid cross Aa × Aa under complete dominance, the expected genotypes are 1 AA : 2 Aa : 1 aa. The expected phenotype ratio is 3 dominant : 1 recessive, assuming equal viability and ordinary Mendelian inheritance.',
+'The law of independent assortment applies to genes whose alleles assort independently, such as genes on different chromosomes or sufficiently far apart on the same chromosome. Closely linked genes may not show the classic independent-assortment ratios.'
+],
+comparison:[
+{label:'Gene',value:'A hereditary unit associated with a functional product'},
+{label:'Allele',value:'An alternative form of a gene at a locus'},
+{label:'Genotype',value:'The allele combination carried by an organism'},
+{label:'Phenotype',value:'Observable characteristics arising from genotype and environment'},
+{label:'Homozygous / heterozygous',value:'Two identical alleles / two different alleles'}
+],
+analogy:'Think of a gene as a recipe location and alleles as different versions of that recipe. The pair you inherit contributes to the outcome, but the environment can also influence the final observable trait.',
+examFocus:'Practise separating genotype ratio from phenotype ratio. For Aa × Aa, 1:2:1 is the genotype ratio and 3:1 is the phenotype ratio under complete dominance. Remember that dominant does not mean common, and independent assortment has conditions.',
+check:'For Aa × Aa under complete dominance, what is the expected phenotypic ratio?',
+options:['1:2:1','3:1','1:1','9:3:3:1'],answer:1,
+why:'Three offspring combinations (AA, Aa and Aa) show the dominant phenotype, while aa shows the recessive phenotype.'
 }
 
 }
@@ -476,6 +523,46 @@ sections:[
 ],
 commonMistake:'Do not assume every series uses a constant difference. If the gaps change, check second differences, ratios, alternating patterns and familiar sequences.',
 memoryLine:'Differences → second differences → ratios → alternating rules → familiar number families.'
+},
+'Prokaryotic and eukaryotic cells':{
+sections:[
+{heading:'Start with the nucleus',body:'The defining distinction is whether the cell has a membrane-bound nucleus. Prokaryotic DNA occupies a nucleoid region. Eukaryotic chromosomes are enclosed within a nuclear envelope.'},
+{heading:'Compare internal organisation',body:'Prokaryotes lack membrane-bound organelles such as mitochondria and Golgi bodies. Eukaryotic cells have specialised membrane-bound compartments that separate and coordinate cell processes.'},
+{heading:'Notice what both share',body:'Both cell types have a plasma membrane, cytoplasm, DNA and ribosomes. A prokaryote is not a cell without genetic material; its DNA is simply not enclosed in a nucleus.',pause:'Which four features are shared by both cell types?'},
+{heading:'Use examples carefully',body:'Bacteria and archaea are prokaryotes. Animals, plants, fungi and protists are eukaryotes. Plant cells also have a cellulose-rich cell wall and chloroplasts in photosynthetic tissues.'}
+],
+commonMistake:'Do not write that prokaryotes have no DNA or no ribosomes. They have both, but their organisation differs from eukaryotic cells.',
+memoryLine:'Prokaryote: nucleoid, no membrane-bound organelles. Eukaryote: nucleus and membrane-bound organelles.'
+},
+'Cell theory':{
+sections:[
+{heading:'The first principle: organisms are cellular',body:'All living organisms consist of one or more cells. Bacteria are single-celled; humans are multicellular.'},
+{heading:'The second principle: the cell is the basic unit',body:'Cells are the basic structural units from which organisms are built and the functional units in which essential life processes occur.'},
+{heading:'The third principle: cells come from cells',body:'New cells arise from pre-existing cells through cell division. This principle connects cell theory with growth, repair and reproduction.'},
+{heading:'Connect the scientists',body:'Schleiden studied plants, Schwann extended cell theory to animals, and Virchow emphasised that cells arise from existing cells. Hooke coined the term cell after observing cork; Leeuwenhoek observed living microscopic organisms.'}
+],
+commonMistake:'Do not confuse Hooke’s observation of dead cork compartments with the later development of the full cell theory.',
+memoryLine:'Schleiden—plants; Schwann—animals; Virchow—cells from cells; Hooke—coined “cell”.'
+},
+'DNA and RNA: composition, structure and functions':{
+sections:[
+{heading:'Build a nucleotide',body:'Every nucleotide contains a pentose sugar, a phosphate group and a nitrogenous base. DNA uses deoxyribose and thymine; RNA uses ribose and uracil.'},
+{heading:'Understand DNA pairing',body:'DNA has two antiparallel strands. Adenine pairs with thymine through two hydrogen bonds, while guanine pairs with cytosine through three. The two strands are complementary.'},
+{heading:'Compare RNA types',body:'mRNA carries the coding message, tRNA brings amino acids to the ribosome, and rRNA is a structural and catalytic component of ribosomes.'},
+{heading:'Connect the central dogma',body:'Transcription uses DNA information to produce RNA. Translation uses mRNA codons to guide amino-acid assembly into a polypeptide.'}
+],
+commonMistake:'Do not swap thymine and uracil: DNA usually contains thymine; RNA usually contains uracil. Do not confuse mRNA, tRNA and rRNA roles.',
+memoryLine:'DNA: deoxyribose + thymine. RNA: ribose + uracil. mRNA message, tRNA transfer, rRNA ribosome.'
+},
+'Mendelian genetics: terminology and laws of inheritance':{
+sections:[
+{heading:'Learn the vocabulary first',body:'A gene is a hereditary unit; alleles are alternative forms of a gene. Genotype is the allele combination, while phenotype is the observable expression of traits.'},
+{heading:'Separate dominant and recessive',body:'Under complete dominance, a dominant allele determines the heterozygote phenotype. Recessive phenotype appears in a homozygous recessive individual. Dominant does not mean common or advantageous.'},
+{heading:'Apply segregation to a cross',body:'An Aa individual forms gametes carrying A or a. In Aa × Aa, the four equally likely combinations are AA, Aa, Aa and aa. This gives a 1:2:1 genotype ratio and a 3:1 phenotype ratio under complete dominance.',example:'Use a 2 × 2 Punnett square and write the gametes along the top and side before combining alleles.'},
+{heading:'Know when independent assortment applies',body:'Genes on different chromosomes generally assort independently. Closely linked genes on the same chromosome may be inherited together more often, so classic dihybrid ratios may not apply.'}
+],
+commonMistake:'Do not mix up genotype and phenotype ratios, and do not assume all genes assort independently regardless of linkage.',
+memoryLine:'Aa × Aa → genotype 1:2:1; phenotype 3:1 under complete dominance.'
 }
 
 };
