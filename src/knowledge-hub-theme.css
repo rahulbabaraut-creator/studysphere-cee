@@ -2479,3 +2479,53 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 }
 #root .study-app .chat-teaching-step .teacher-worked-example p,
 #root .study-app .chat-teaching-step .teacher-pause p{font-size:13px!important}
+
+
+/* Chat-style lesson flow: keep the first read focused on the explanation. */
+#root .study-app .lesson-quick-cee,
+#root .study-app .lesson-visual-details{
+  margin:12px 0!important;
+  border:1px solid var(--hub-line)!important;
+  border-radius:12px!important;
+  background:var(--hub-soft)!important;
+  overflow:hidden;
+}
+#root .study-app .lesson-quick-cee>summary,
+#root .study-app .lesson-visual-details>summary{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px!important;
+  cursor:pointer;
+  color:var(--hub-accent)!important;
+  font-size:13px!important;font-weight:650!important;
+  list-style:none;
+}
+#root .study-app .lesson-quick-cee>summary::-webkit-details-marker,
+#root .study-app .lesson-visual-details>summary::-webkit-details-marker{display:none}
+#root .study-app .lesson-quick-cee>summary::after,
+#root .study-app .lesson-visual-details>summary::after{
+  content:'＋';margin-left:auto;font-size:16px;color:var(--hub-muted);
+}
+#root .study-app .lesson-quick-cee[open]>summary::after,
+#root .study-app .lesson-visual-details[open]>summary::after{content:'−'}
+#root .study-app .lesson-quick-cee>p{
+  margin:0!important;padding:0 14px 12px!important;
+  font-size:13px!important;line-height:1.65!important;
+}
+#root .study-app .lesson-visual-details .topic-diagram{
+  margin:0!important;padding:8px 14px 14px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+}
+#root .study-app .teacher-opening{
+  margin:8px 0 12px!important;padding:14px 16px!important;
+  border:0!important;border-radius:14px!important;
+  background:var(--hub-soft)!important;
+}
+#root .study-app .teacher-opening .step-label{font-size:10px!important}
+#root .study-app .teacher-opening p{
+  margin:6px 0 0!important;font-size:15px!important;
+  line-height:1.65!important;font-weight:550!important;
+}
+#root .study-app .teacher-pause{
+  border-left:3px solid var(--hub-accent)!important;
+}
+#root .study-app .lesson-reference{margin-top:18px!important}
