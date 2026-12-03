@@ -11,9 +11,9 @@ type Page='dashboard'|'chapter'|'practice'|'notes'|'progress'|'settings'
 const read=<T,>(k:string,fallback:T):T=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v) as T:fallback}catch{return fallback}}
 const write=(k:string,v:unknown)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 const strings=(v:unknown):string[]=>Array.isArray(v)?v.filter((x):x is string=>typeof x==='string'):[]
-const start=(()=>{const l=read<{s?:string;c?:string}|null>('ss-last',null),s=subjects.find(x=>x.name===l?.s),c=s?.chapters.find(x=>x.title===l?.c);return{s:s??subjects[0],c:c??subjects[0].chapters[0]}})()
+const start=(()=>{const l=read<{page?:Page;s?:string;c?:string;t?:string}>('ss-location',read<{s?:string;c?:string}|null>('ss-last',null)??{}),s=subjects.find(x=>x.name===l.s),c=s?.chapters.find(x=>x.title===l.c),chosenSubject=s??subjects[0],chosenChapter=c??chosenSubject.chapters[0],validPages:Page[]=['dashboard','chapter','practice','notes','progress','settings'];return{s:chosenSubject,c:chosenChapter,t:chosenChapter.topics.includes(l.t??'')?l.t!:chosenChapter.topics[0],p:validPages.includes(l.page as Page)?l.page as Page:'dashboard'}})()
 export default function App(){
-const [page,setPage]=useState<Page>('dashboard'),[focusMode,setFocusMode]=useState(false),[subject,setSubject]=useState<Subject>(start.s.name),[chapter,setChapter]=useState<Chapter>(start.c),[topic,setTopic]=useState(start.c.topics[0])
+const [page,setPage]=useState<Page>(start.p),[focusMode,setFocusMode]=useState(false),[subject,setSubject]=useState<Subject>(start.s.name),[chapter,setChapter]=useState<Chapter>(start.c),[topic,setTopic]=useState(start.c.topics[0])
 const [checked,setChecked]=useState<string[]>(()=>strings(read('ss-checks',[])))
 const [notes,setNotes]=useState<Record<string,string>>(()=>{const n=read<Record<string,unknown>>('ss-notes',{});return Object.fromEntries(Object.entries(n).filter(([,v])=>typeof v==='string')) as Record<string,string>}),[later,setLater]=useState<string[]>(()=>strings(read('ss-later',[])))
 const [query,setQuery]=useState(''),[mobileNav,setMobileNav]=useState(false),[dark,setDark]=useState<boolean>(()=>read('ss-dark',true)),[expanded,setExpanded]=useState<string[]>([start.s.name,start.c.title])
@@ -25,6 +25,7 @@ useEffect(()=>write('ss-notes',notes),[notes])
 useEffect(()=>write('ss-later',later),[later])
 useEffect(()=>write('ss-dark',dark),[dark])
 useEffect(()=>write('ss-last',{s:subject,c:chapter.title}),[subject,chapter])
+useEffect(()=>write('ss-location',{page,s:subject,c:chapter.title,t:topic}),[page,subject,chapter,topic])
 const openChapter=(s:Subject,c:Chapter,t?:string)=>{setSubject(s);setChapter(c);setTopic(t||c.topics[0]);setPage('chapter');setExpanded(v=>[...new Set([...v,s,c.title])]);setMobileNav(false)}
 const toggle=(v:string)=>setChecked(old=>old.includes(v)?old.filter(x=>x!==v):[...old,v])
 const go=(p:Page)=>{setPage(p);setMobileNav(false)}
