@@ -26,3 +26,18 @@ npm run dev
 - The AI endpoint uses request-size limits, per-IP and global in-memory rate limits, concurrency limits, origin checks, and upstream timeouts. These in-memory limits reset when the service restarts and are per running instance; they are not a substitute for account authentication or an edge-level abuse-control service.
 - Keep `GROQ_API_KEY` only in the backend Render environment. Never add it to frontend code or Vite environment variables prefixed with `VITE_`.
 - GitHub Actions runs a production build, backend/service-worker syntax checks, and `npm audit --audit-level=high` on pushes and scheduled runs.
+
+
+## Final Render dashboard security headers
+The frontend is a Render Static Site. Add these response headers in the Render Dashboard under the site's **Settings → Headers** (path `/*`). HTML meta tags cannot replace response headers such as CSP `frame-ancestors`.
+
+| Header | Value |
+|---|---|
+| `X-Frame-Options` | `DENY` |
+| `X-Content-Type-Options` | `nosniff` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://studysphere-ai-api.onrender.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests` |
+
+For caching, add `Cache-Control: no-cache` on `/index.html` and `Cache-Control: public, max-age=31536000, immutable` on `/assets/*`. After saving, check the deployed site's response headers and browser console to confirm the CSP does not block required resources.
