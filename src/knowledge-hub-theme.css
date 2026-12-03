@@ -2603,3 +2603,36 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 #root .study-app.dark .course-category-toggle{background:var(--surface-soft,#202a38);color:var(--ink,#e6edf7)}
 #root .study-app.dark .course-tree-icon{background:var(--surface-soft,#202a38)}
 @media(max-width:760px){#root .study-app .syllabus-course-tree{max-height:34dvh!important;overflow:auto!important}#root .study-app .course-subject-children{padding-left:9px!important}}
+
+
+/* Reading comfort: increase lesson body typography without enlarging navigation/UI */
+#root .study-app .reading-page .lesson-notes-content{font-size:17px!important;line-height:1.85!important;letter-spacing:.005em!important}
+#root .study-app .reading-page .lesson-notes-content p,
+#root .study-app .reading-page .lesson-notes-content li,
+#root .study-app .reading-page .lesson-notes-content blockquote,
+#root .study-app .reading-page .teacher-lesson-copy p,
+#root .study-app .reading-page .topic-class p,
+#root .study-app .reading-page .origin-chat-section p{font-size:17px!important;line-height:1.85!important}
+#root .study-app .reading-page .lesson-notes-content li{margin:7px 0!important}
+#root .study-app .reading-page .lesson-notes-content h2,
+#root .study-app .reading-page .topic-class-head h2{font-size:clamp(25px,2.7vw,32px)!important;line-height:1.3!important;margin-top:30px!important}
+#root .study-app .reading-page .lesson-notes-content h3,
+#root .study-app .reading-page .teacher-lesson-copy h3,
+#root .study-app .reading-page .origin-stage h3{font-size:21px!important;line-height:1.4!important}
+#root .study-app .reading-page .origin-stage p,
+#root .study-app .reading-page .origin-mini-table span,
+#root .study-app .reading-page .origin-revision-table span{font-size:17px!important;line-height:1.8!important}
+#root .study-app .reading-page .origin-chat-question,
+#root .study-app .reading-page .origin-sequence strong,
+#root .study-app .reading-page .origin-exam-alert strong{font-size:17px!important;line-height:1.65!important}
+@media(max-width:760px){
+ #root .study-app .reading-page .lesson-notes-content,
+ #root .study-app .reading-page .lesson-notes-content p,
+ #root .study-app .reading-page .lesson-notes-content li,
+ #root .study-app .reading-page .teacher-lesson-copy p,
+ #root .study-app .reading-page .topic-class p,
+ #root .study-app .reading-page .origin-chat-section p{font-size:16px!important;line-height:1.8!important}
+ #root .study-app .reading-page .lesson-notes-content h3,
+ #root .study-app .reading-page .teacher-lesson-copy h3,
+ #root .study-app .reading-page .origin-stage h3{font-size:19px!important}
+}
