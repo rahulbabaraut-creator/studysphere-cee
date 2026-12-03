@@ -43,3 +43,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .lesson-notes-content .key-concept ul{padding-left:22px}
 .lesson-notes-content .key-concept li{margin:9px 0;line-height:1.65}
 @media(max-width:650px){.mcq-options{grid-template-columns:1fr}}
+
+/* Teacher-led chapter layout */
+.teacher-intro{background:linear-gradient(135deg,#293b2b,#202c25);border:1px solid #536a4a;border-radius:18px;padding:clamp(20px,3vw,30px);margin:18px 0 26px;color:#f4f7f1}
+.teacher-kicker{display:flex;align-items:center;gap:8px;color:#c4e6a8;font-size:11px;font-weight:800;letter-spacing:1px}
+.teacher-intro h2{font:800 clamp(23px,2.4vw,32px) Manrope;margin:15px 0 9px;color:#fff}
+.teacher-intro p{font-size:15px!important;line-height:1.8!important;color:#e3ebdf!important;max-width:850px;margin:0}
+.teacher-route{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.teacher-route span{border:1px solid #78916c;background:#ffffff0b;border-radius:30px;padding:7px 11px;font-size:10px;color:#d9ebcb;font-weight:700}
+.teaching-steps{display:flex;flex-direction:column;gap:13px;margin:18px 0 26px}
+.teaching-step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:15px;background:#292f27;border:1px solid #414a3d;border-radius:15px;padding:18px}
+.teaching-step-number{width:42px;height:42px;border-radius:13px;background:#a9d77f;color:#172016;display:grid;place-items:center;font:800 16px Manrope}
+.step-label{font-size:9px;letter-spacing:1px;color:#b9d99b;font-weight:800}
+.teaching-step p{margin:7px 0 9px!important;color:#f0f2ed!important;font-size:15px!important;line-height:1.8!important}
+.teaching-step small{font-size:11px;color:#b3bcae}
+.lesson-notes-content .lesson-section-title{margin-top:27px}
+.light .teacher-intro{background:linear-gradient(135deg,#e7f2df,#dcebd3);border-color:#c5d9b8;color:#273426}
+.light .teacher-intro h2,.light .teacher-intro p{color:#273426!important}
+.light .teacher-route span{color:#435a3b;border-color:#afc69f}
+.light .teaching-step{background:#fff;border-color:#dce4d7}
+.light .teaching-step p{color:#303a30!important}
+.light .teaching-step small{color:#687465}
+@media(max-width:650px){.teaching-step{grid-template-columns:36px minmax(0,1fr);gap:11px;padding:14px}.teaching-step-number{width:34px;height:34px}.teacher-route span{font-size:9px}}
