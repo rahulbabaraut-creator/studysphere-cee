@@ -1426,3 +1426,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 .notes-panel .autosave.save-error{color:#b4533c}
 .notes-panel .autosave{white-space:normal}
+
+/* Word Finder uses the CSS Custom Highlight API so React keeps ownership of the DOM. */
+.study-app.lesson-mode ::highlight(word-finder-hit){background:#f5d77b;color:#302315;text-decoration:underline;text-decoration-color:#c58a28;text-decoration-thickness:2px}
+.study-app.lesson-mode ::highlight(word-finder-active){background:#e99a42;color:#24180f;text-decoration:underline;text-decoration-color:#8e4d20;text-decoration-thickness:3px}
