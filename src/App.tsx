@@ -76,7 +76,7 @@ useEffect(()=>{const online=()=>setIsOnline(true),offline=()=>setIsOnline(false)
 const [wordFinderOpen,setWordFinderOpen]=useState(false),[wordQuery,setWordQuery]=useState(''),[wordMatchCount,setWordMatchCount]=useState(0),[wordMatchIndex,setWordMatchIndex]=useState(0)
 const [globalSearchOpen,setGlobalSearchOpen]=useState(false),[globalSearchQuery,setGlobalSearchQuery]=useState('')
 const [checked,setChecked]=useState<string[]>(()=>strings(read('ss-checks',[])))
-const [notes,setNotes]=useState<Record<string,string>>(()=>{const n=read<Record<string,unknown>>('ss-notes',{});return Object.fromEntries(Object.entries(n).filter(([,v])=>typeof v==='string')) as Record<string,string>}),[later,setLater]=useState<string[]>(()=>strings(read('ss-later',[])))
+const [notes,setNotes]=useState<Record<string,string>>(()=>{const n=read<Record<string,unknown>>('ss-notes',{});return Object.fromEntries(Object.entries(n).filter(([,v])=>typeof v==='string')) as Record<string,string>}),[later,setLater]=useState<string[]>(()=>strings(read('ss-later',[])).map(value=>{const item=decodeLaterKey(value);return item?laterKey(item.subject,item.chapter,item.topic):value}))
 const [query,setQuery]=useState(''),[mobileNav,setMobileNav]=useState(false),[dark,setDark]=useState<boolean>(()=>read('ss-dark',false)),[expanded,setExpanded]=useState<string[]>([start.s.name,start.c.title])
 const [flashIndex,setFlashIndex]=useState(0),[revealed,setRevealed]=useState(false),[quizAnswers,setQuizAnswers]=useState<Record<string,number>>({})
 const welcomeChatMessage:ChatMessage={role:'assistant',content:'Hi! I’m your StudySphere AI tutor. Ask me to explain a concept, solve a CEE-style question, or make a quick revision quiz.'}
