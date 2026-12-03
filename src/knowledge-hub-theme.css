@@ -1265,3 +1265,61 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
     transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
   }
 }
+
+
+/* Perfectly centre the Earth and make both orbit rings concentric circles */
+.study-app .hub-welcome-art{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  isolation:isolate!important;
+}
+.study-app .hub-art-orbit{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  width:88%!important;
+  height:88%!important;
+  border-radius:50%!important;
+  translate:-50% -50%!important;
+  transform-origin:center center!important;
+  margin:0!important;
+}
+.study-app .hub-art-orbit.orbit-one{
+  width:88%!important;
+  height:88%!important;
+}
+.study-app .hub-art-orbit.orbit-two{
+  width:70%!important;
+  height:70%!important;
+}
+.study-app .hub-art-core{
+  position:relative!important;
+  z-index:2!important;
+  justify-self:center!important;
+  align-self:center!important;
+  margin:0!important;
+  transform-origin:center center!important;
+}
+.study-app .hub-art-core>img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  border-radius:50%!important;
+}
+.study-app .hub-float-card{
+  position:absolute!important;
+  z-index:4!important;
+}
+@keyframes ssHeroOrbit{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+@media(max-width:760px){
+  .study-app .hub-welcome-art{
+    min-height:260px!important;
+    aspect-ratio:1/1!important;
+  }
+}
