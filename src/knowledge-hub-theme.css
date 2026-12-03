@@ -1081,3 +1081,156 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
   border-color:#303138!important;
   box-shadow:none!important;
 }
+
+
+/* DARK MODE GLOBAL MONOCHROME ENFORCEMENT — applies across every screen */
+.study-app.dark,
+.study-app.dark * {
+  text-shadow:none!important;
+  box-shadow:none!important;
+  background-image:none!important;
+  border-color:#303138!important;
+  accent-color:#85868c!important;
+}
+.study-app.dark {
+  color:#85868c!important;
+  background:#101114!important;
+}
+.study-app.dark * {
+  color:#85868c!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+.study-app.dark h1,
+.study-app.dark h2,
+.study-app.dark h3,
+.study-app.dark h4,
+.study-app.dark h5,
+.study-app.dark h6,
+.study-app.dark strong,
+.study-app.dark b,
+.study-app.dark .lesson-heading h1 {
+  color:#999aa1!important;
+  -webkit-text-fill-color:#999aa1!important;
+}
+.study-app.dark p,
+.study-app.dark li,
+.study-app.dark small,
+.study-app.dark label,
+.study-app.dark span,
+.study-app.dark a,
+.study-app.dark code {
+  color:#85868c!important;
+  -webkit-text-fill-color:#85868c!important;
+}
+.study-app.dark button,
+.study-app.dark [role="button"],
+.study-app.dark input,
+.study-app.dark textarea,
+.study-app.dark select {
+  color:#85868c!important;
+  -webkit-text-fill-color:#85868c!important;
+  background-color:#202127!important;
+  border-color:#303138!important;
+}
+.study-app.dark input::placeholder,
+.study-app.dark textarea::placeholder {
+  color:#66676e!important;
+  -webkit-text-fill-color:#66676e!important;
+}
+.study-app.dark main,
+.study-app.dark .workspace,
+.study-app.dark .lesson-content,
+.study-app.dark .page-panel,
+.study-app.dark .hub-dashboard,
+.study-app.dark .lesson-notes-content {
+  background-color:#101114!important;
+}
+.study-app.dark article,
+.study-app.dark section,
+.study-app.dark aside,
+.study-app.dark nav,
+.study-app.dark header,
+.study-app.dark .panel,
+.study-app.dark [class*="card"],
+.study-app.dark [class*="panel"],
+.study-app.dark [class*="tile"],
+.study-app.dark [class*="box"],
+.study-app.dark [class*="diagram"],
+.study-app.dark [class*="highlight"],
+.study-app.dark [class*="callout"],
+.study-app.dark [class*="example"],
+.study-app.dark [class*="check"],
+.study-app.dark [class*="summary"],
+.study-app.dark [class*="progress"] {
+  background-color:#191a1f!important;
+  border-color:#303138!important;
+}
+.study-app.dark .rail,
+.study-app.dark .dash-top,
+.study-app.dark .lesson-heading,
+.study-app.dark .syllabus-panel,
+.study-app.dark .global-search-dialog {
+  background-color:#141519!important;
+  border-color:#303138!important;
+}
+.study-app.dark .current,
+.study-app.dark .active,
+.study-app.dark [aria-current="page"],
+.study-app.dark [aria-selected="true"],
+.study-app.dark button:hover,
+.study-app.dark a:hover {
+  background-color:#25262c!important;
+  color:#999aa1!important;
+  -webkit-text-fill-color:#999aa1!important;
+}
+.study-app.dark svg,
+.study-app.dark svg *,
+.study-app.dark [class*="icon"] {
+  color:#85868c!important;
+  fill:none!important;
+  stroke:#85868c!important;
+  filter:none!important;
+}
+.study-app.dark img,
+.study-app.dark picture,
+.study-app.dark video,
+.study-app.dark canvas {
+  filter:grayscale(1) brightness(.68) saturate(0)!important;
+}
+.study-app.dark [style*="background"],
+.study-app.dark [style*="color"],
+.study-app.dark [style*="border"] {
+  background-color:#202127!important;
+  background-image:none!important;
+  color:#85868c!important;
+  -webkit-text-fill-color:#85868c!important;
+  border-color:#303138!important;
+}
+.study-app.dark [style*="background"] *,
+.study-app.dark [style*="color"] * {
+  color:#85868c!important;
+  -webkit-text-fill-color:#85868c!important;
+}
+.study-app.dark *::before,
+.study-app.dark *::after {
+  box-shadow:none!important;
+  text-shadow:none!important;
+  background-image:none!important;
+  border-color:#303138!important;
+}
+.study-app.dark .progress-track,
+.study-app.dark .review-bar,
+.study-app.dark .check-progress,
+.study-app.dark .hub-subject-progress {
+  background-color:#303138!important;
+}
+.study-app.dark .progress-track i,
+.study-app.dark .review-bar i,
+.study-app.dark .check-progress i,
+.study-app.dark .hub-subject-progress i {
+  background-color:#66676e!important;
+}
+.study-app.dark :focus-visible {
+  outline:2px solid #66676e!important;
+  outline-offset:2px!important;
+}
