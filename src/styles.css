@@ -1403,3 +1403,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* Accessible icon rail: retain native title tooltips and visible keyboard focus */
 .study-app .rail-btn[title]{position:relative}
 .study-app .rail-btn:focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
+
+
+/* Chapter-based practice questions */
+.practice-question-bank{margin-top:30px;padding-top:24px;border-top:1px solid var(--line,#e8e9e7)}
+.practice-question-bank>.page-title{margin-bottom:18px}
+.practice-question-bank>.page-title h2{margin:5px 0;font-size:clamp(20px,2.4vw,27px)}
+.practice-score{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 15px;margin:12px 0 18px;border:1px solid var(--line,#e8e9e7);border-radius:13px;background:var(--panel,#fff)}
+.practice-score>b{font-size:23px;font-weight:750}
+.practice-score>span{flex:1;color:var(--muted,#858b8e);font-size:13px}
+.practice-question{margin:12px 0}
+.practice-question .mcq-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.practice-question .mcq-options button{justify-content:flex-start;text-align:left;min-width:0}
+.practice-question .mcq-options button:disabled{opacity:1;cursor:default}
+.practice-question .mcq-options button.selected{border-color:var(--accent,#83a96b);background:var(--soft-accent,#edf5e8)}
+.practice-correct{color:#28764b}
+.practice-incorrect{color:#a45a42}
+@media(max-width:620px){.practice-question .mcq-options{grid-template-columns:1fr}.practice-score{align-items:flex-start}.practice-score>span{min-width:130px}}
