@@ -1189,3 +1189,34 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   background:#202a36!important;color:#edf2f7!important;border-color:#3a4858!important;
 }
 .study-app.lesson-mode .lesson-heading .word-finder-icon:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(62,45,28,.12)!important}
+
+/* Additional labelled figures for Biology, Chemistry, Physics and MAT */
+.topic-figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.topic-figure-grid figure{margin:0;min-width:0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow:hidden}
+.topic-figure-grid svg{display:block;width:100%;height:auto;max-height:300px;color:var(--text)}
+.topic-figure-grid figcaption{font-size:12px;line-height:1.65;text-align:center;color:var(--muted);font-weight:650;margin-top:12px}
+.concept-flow{display:flex;align-items:center;justify-content:center;gap:8px;min-height:145px}
+.concept-flow article{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:13px 9px;border:1px solid var(--line);border-radius:12px;background:var(--panel);flex:1;min-width:0}
+.concept-flow article b,.concept-flow article small{font-size:11px;color:var(--muted)}
+.concept-flow article strong{font-size:clamp(14px,2vw,20px)}
+.concept-flow>span{font-size:22px;font-weight:800;color:var(--muted)}
+.formula-strip{display:flex;flex-direction:column;gap:5px;text-align:center;padding:12px;margin-top:12px;border-radius:12px;background:var(--panel);color:var(--text)}
+.formula-strip span{font-size:11px;color:var(--muted)}
+.law-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.law-cards article{padding:13px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+.law-cards article>b{font-size:13px}
+.law-cards article small{display:block;color:var(--muted);line-height:1.5;margin-top:9px}
+.motion-track{height:34px;display:flex;align-items:center;border-bottom:2px solid var(--muted)}
+.motion-dot{width:17px;height:17px;border-radius:50%;background:#6b9fbd;box-shadow:25px 0 0 #6b9fbd,50px 0 0 #6b9fbd}
+.force-arrow{font-size:23px;font-weight:800;color:#438a69;padding:3px 0}
+.pair-arrows{display:flex;justify-content:space-between;font-size:18px;font-weight:800;color:#a87945;padding:5px 0}
+.series-visual{padding:14px 4px}
+.series-terms,.series-differences{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.series-terms b{padding:12px 2px;text-align:center;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:clamp(14px,2vw,20px)}
+.series-differences{margin-top:12px}
+.series-differences span{font-size:11px;text-align:center;color:var(--muted);font-weight:700}
+.series-method{display:grid;gap:8px}
+.series-method article{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.series-method article b{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:#dce9d5;color:#365b37}
+.series-method article span{font-size:12px;color:var(--text)}
+@media(max-width:720px){.topic-figure-grid{grid-template-columns:1fr}.law-cards{grid-template-columns:1fr}.concept-flow{gap:4px}.concept-flow article{padding:10px 5px}.concept-flow>span{font-size:17px}}
