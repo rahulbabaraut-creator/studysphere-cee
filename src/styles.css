@@ -710,3 +710,74 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .study-app.lesson-mode .lesson-notes-content>p,
   .study-app.lesson-mode .lesson-notes-content li{font-size:15px!important;line-height:1.8!important}
 }
+
+
+/* Conversational teacher-led lessons: a continuous reading experience */
+.study-app.lesson-mode .teacher-lesson{
+  display:flex;flex-direction:column;gap:18px;width:100%;max-width:980px;margin:18px auto 28px;
+}
+.study-app.lesson-mode .teacher-opening{
+  padding:22px 24px;border-left:4px solid #a65f45;border-radius:4px 13px 13px 4px;
+  background:#f1e8d9;color:#373129;
+}
+.study-app.lesson-mode .teacher-opening p{font-size:17px;line-height:1.85;margin:8px 0 0;color:#373129}
+.study-app.lesson-mode .teacher-lesson-section{
+  display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;
+  padding:20px 22px;background:#fffdf7;border:1px solid #e3d9c9;border-radius:12px;
+  box-shadow:0 3px 12px rgba(70,50,30,.035);color:#302d27;
+}
+.study-app.lesson-mode .teacher-lesson-index{
+  width:36px;height:36px;display:grid;place-items:center;border-radius:50%;
+  background:#efe2d2;color:#8e5039;font-weight:800;font-size:13px;
+}
+.study-app.lesson-mode .teacher-lesson-copy{min-width:0}
+.study-app.lesson-mode .teacher-lesson-copy h3{
+  margin:7px 0 12px;color:#43372e;font-size:21px;line-height:1.35;
+}
+.study-app.lesson-mode .teacher-lesson-copy>p{
+  margin:0;color:#403b34;font-size:16px;line-height:1.95;max-width:78ch;
+}
+.study-app.lesson-mode .teacher-worked-example,
+.study-app.lesson-mode .teacher-pause{
+  margin-top:15px;padding:14px 16px;border-radius:9px;background:#f5eee3;border:1px solid #e6d8c6;
+}
+.study-app.lesson-mode .teacher-worked-example>b,
+.study-app.lesson-mode .teacher-pause>b,
+.study-app.lesson-mode .teacher-common-mistake>b,
+.study-app.lesson-mode .teacher-memory-line>b{
+  display:block;color:#95563f;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px;
+}
+.study-app.lesson-mode .teacher-worked-example p,
+.study-app.lesson-mode .teacher-pause p,
+.study-app.lesson-mode .teacher-common-mistake p,
+.study-app.lesson-mode .teacher-memory-line p{
+  margin:0;color:#494239;font-size:15px;line-height:1.8;
+}
+.study-app.lesson-mode .teacher-board{
+  padding:21px 23px;border:1px solid #d9cbb8;border-radius:12px;background:#f4ecdf;
+}
+.study-app.lesson-mode .teacher-board h3{margin:6px 0 14px;color:#46372d;font-size:20px}
+.study-app.lesson-mode .teacher-board .topic-compare-row{
+  border-bottom:1px solid #ded2c1;padding:12px 0;gap:14px;
+}
+.study-app.lesson-mode .teacher-board .topic-compare-row:last-child{border-bottom:0}
+.study-app.lesson-mode .teacher-board .topic-compare-row b{color:#82503b}
+.study-app.lesson-mode .teacher-board .topic-compare-row span{color:#403b34;line-height:1.7}
+.study-app.lesson-mode .teacher-common-mistake,
+.study-app.lesson-mode .teacher-memory-line{
+  padding:17px 20px;border-radius:10px;background:#fffdf7;border:1px solid #e3d9c9;
+}
+.study-app.lesson-mode .teacher-common-mistake{border-left:4px solid #b66b4c}
+.study-app.lesson-mode .teacher-memory-line{border-left:4px solid #8a9870}
+.study-app.lesson-mode .teacher-common-mistake p,
+.study-app.lesson-mode .teacher-memory-line p{font-size:15px;line-height:1.8}
+@media(max-width:680px){
+ .study-app.lesson-mode .teacher-lesson{gap:12px;margin:12px auto 22px}
+ .study-app.lesson-mode .teacher-opening{padding:17px}
+ .study-app.lesson-mode .teacher-opening p{font-size:15px}
+ .study-app.lesson-mode .teacher-lesson-section{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:15px 12px}
+ .study-app.lesson-mode .teacher-lesson-index{width:28px;height:28px;font-size:11px}
+ .study-app.lesson-mode .teacher-lesson-copy h3{font-size:18px}
+ .study-app.lesson-mode .teacher-lesson-copy>p{font-size:15px;line-height:1.85}
+ .study-app.lesson-mode .teacher-board{padding:16px}
+}
