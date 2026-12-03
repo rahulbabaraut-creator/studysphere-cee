@@ -16,7 +16,7 @@ const highlightLessonText=(value:string,topic:string)=>{
  const topicTerms=(topicLessons[topic]?.comparison??[]).map(item=>item.label).filter(x=>x.length>2);
  const terms=[...new Set([...topicTerms,...shared])].sort((x,y)=>y.length-x.length);
  if(!terms.length)return value;
- const pattern=new RegExp('('+terms.map(term=>term.replace(/[.*+?^${}()|[\]\\]/g,'\\const strings=(v:unknown):string[]=>Array.isArray(v)?v.filter((x):x is string=>typeof x==='string'):[]')).join('|')+')','gi');
+ const pattern=new RegExp('('+terms.join('|')+')','gi');
  return value.split(pattern).map((part,index)=>terms.some(term=>term.toLowerCase()===part.toLowerCase())?<mark className="lesson-key-highlight" key={index}>{part}</mark>:part);
 };
 
