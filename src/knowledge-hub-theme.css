@@ -2035,16 +2035,12 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 .study-app.dark .mobile-bottom-nav button{color:var(--muted)!important}
 .study-app.dark .mobile-bottom-nav button.active{color:var(--accent)!important}
 
-/* Keep only feedback/loading motion; remove decorative entrances and hover lifts */
-.study-app *,.study-app *::before,.study-app *::after{animation:none!important;transition:none!important}
+/* Preserve the full motion system. Only targeted prefers-reduced-motion
+   rules above disable non-essential movement for users who request it. */
 .study-app .progress-track i,.study-app .review-bar i,.study-app .check-progress i{
   animation:ss-progress-fill .65s ease-out both!important;transform-origin:left center;
 }
 .study-app .ss-ai-typing span,.study-app .ss-ai-typing i{animation:ss-chat-dot 1.05s ease-in-out infinite!important}
-.study-app button:active,.study-app .rail-btn:hover,.study-app .course-card:hover,
-.study-app .chapters-card:hover,.study-app .review-card:hover,.study-app .ai-card:hover,
-.study-app .progress-row:hover,.study-app .profile-edit-card:hover,.study-app .profile-overview-card:hover,
-.study-app .ss-ai-launcher:hover{transform:none!important;box-shadow:none!important}
 .study-app :focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
 
 
