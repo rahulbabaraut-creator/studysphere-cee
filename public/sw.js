@@ -1,4 +1,4 @@
-const CACHE_NAME='studysphere-offline-v2';
+const CACHE_NAME='studysphere-offline-v3';
 const APP_SHELL=['/','/index.html','/manifest.webmanifest','/offline.html','/studysphere-icon.svg'];
 const EXTERNAL_ASSETS=['images.unsplash.com','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()))});
