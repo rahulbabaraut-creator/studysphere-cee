@@ -2269,3 +2269,38 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
     padding:19px!important;
   }
 }
+
+/* Structured CEE reading page — distinct editorial layout */
+#root .study-app .reading-page{display:flex;flex-direction:column;gap:0;min-width:0}
+#root .study-app .reading-page-header{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:24px!important;padding:34px 38px 28px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--hub-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#root .study-app .reading-page-copy{min-width:0;max-width:780px}
+#root .study-app .reading-page .lesson-breadcrumb{display:flex;align-items:center;gap:7px;margin:0 0 22px!important;font-size:12px!important;color:var(--hub-muted)!important}
+#root .study-app .reading-kicker{display:flex;align-items:center;gap:9px;margin:0 0 12px;color:#668064;font-size:10px;font-weight:800;letter-spacing:.16em}
+#root .study-app .reading-kicker-dot{width:7px;height:7px;border-radius:50%;background:#789574;display:inline-block}
+#root .study-app .reading-page .lesson-heading h1{max-width:790px;margin:0!important;font-family:'Newsreader',Georgia,serif!important;font-size:clamp(34px,4.2vw,52px)!important;font-weight:600!important;line-height:1.04!important;letter-spacing:-.035em!important;color:var(--hub-text)!important}
+#root .study-app .reading-intro{max-width:760px;margin:16px 0 18px!important;color:var(--hub-muted)!important;font-size:15px!important;line-height:1.8!important}
+#root .study-app .reading-meta{display:flex;flex-wrap:wrap;gap:18px;color:var(--hub-muted);font-size:12px}
+#root .study-app .reading-meta span{display:inline-flex;align-items:center;gap:6px}
+#root .study-app .reading-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;max-width:340px}
+#root .study-app .reading-actions .lesson-save{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px!important;border:1px solid var(--hub-line)!important;border-radius:999px!important;background:var(--hub-panel)!important;color:var(--hub-text)!important;font-size:12px!important;white-space:nowrap;box-shadow:none!important}
+#root .study-app .reading-actions .reading-mode-toggle.is-active,#root .study-app .reading-actions .reading-complete.is-complete{background:#e8eee5!important;border-color:#cbd8c7!important;color:#3f6444!important}
+#root .study-app .reading-page-content{max-width:920px!important;width:100%;margin:0 auto!important;padding:26px 38px 72px!important}
+#root .study-app .reading-progress-card{padding:18px 20px 15px;margin:0 0 30px;border:1px solid var(--hub-line);border-radius:12px;background:var(--hub-panel)}
+#root .study-app .reading-progress-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#root .study-app .reading-progress-top>div{display:flex;flex-direction:column;gap:5px}
+#root .study-app .reading-eyebrow{color:var(--hub-muted);font-size:9px;font-weight:800;letter-spacing:.15em}
+#root .study-app .reading-progress-top b{font-size:13px;font-weight:650;color:var(--hub-text)}
+#root .study-app .reading-progress-top strong{font-family:'Newsreader',Georgia,serif;font-size:26px;font-weight:600;color:#688363}
+#root .study-app .reading-progress-track{height:5px;margin:14px 0 10px;overflow:hidden;border-radius:20px;background:var(--hub-panel-2)}
+#root .study-app .reading-progress-track i{display:block;height:100%;border-radius:20px;background:#81977b;transition:width .25s ease}
+#root .study-app .reading-progress-bottom{display:flex;justify-content:space-between;gap:12px;color:var(--hub-muted);font-size:11px}
+#root .study-app .reading-revision-note{display:flex;align-items:flex-start;gap:10px;padding:13px 15px;margin:-12px 0 25px;border:1px solid #d5dfd0;border-radius:9px;background:#f0f4ed;color:#435b43;font-size:12px;line-height:1.65}
+#root .study-app .reading-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 22px;padding:0 0 15px;border-bottom:1px solid var(--hub-line)}
+#root .study-app .reading-section-heading h2{margin:6px 0 0!important;color:var(--hub-text)!important;font-family:'Newsreader',Georgia,serif!important;font-size:29px!important;font-weight:600!important;letter-spacing:-.02em}
+#root .study-app .reading-section-number{color:var(--hub-muted);font-size:10px;font-weight:750;letter-spacing:.13em;white-space:nowrap}
+#root .study-app .reading-revision-mode .lesson-key-highlight{background:#e6efd9!important;color:#36563a!important;box-shadow:0 0 0 2px #e6efd9}
+#root .study-app.dark .reading-kicker{color:#a7bd9e}
+#root .study-app.dark .reading-actions .reading-mode-toggle.is-active,#root .study-app.dark .reading-actions .reading-complete.is-complete{background:#344532!important;border-color:#53694f!important;color:#dce9d5!important}
+#root .study-app.dark .reading-revision-note{background:#29372b;border-color:#435743;color:#dce9d5}
+#root .study-app.dark .reading-progress-top strong{color:#a7bd9e}
+@media(max-width:760px){#root .study-app .reading-page-header{display:flex!important;flex-direction:column!important;padding:24px 20px 20px!important;gap:18px!important}#root .study-app .reading-actions{justify-content:flex-start;max-width:none}#root .study-app .reading-page-content{padding:22px 20px 48px!important}#root .study-app .reading-meta{gap:10px 14px}#root .study-app .reading-section-heading h2{font-size:25px!important}}
