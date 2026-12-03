@@ -1307,3 +1307,54 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 #root .study-app.dark .hub-art-core img {
   filter:grayscale(1) brightness(.55)!important;
 }
+
+
+/* Animated dashboard hero: gentle, polished motion */
+@keyframes ssHeroReveal {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes ssHeroFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-9px); }
+}
+@keyframes ssHeroFloatAlt {
+  0%,100% { transform:translateY(0) rotate(0deg); }
+  50% { transform:translateY(8px) rotate(1deg); }
+}
+@keyframes ssHeroOrbit {
+  from { transform:translate(-50%,-50%) rotate(0deg); }
+  to { transform:translate(-50%,-50%) rotate(360deg); }
+}
+@keyframes ssHeroImagePulse {
+  0%,100% { transform:scale(1) rotate(-8deg); }
+  50% { transform:scale(1.045) rotate(-5deg); }
+}
+.study-app .hub-welcome-copy > * {
+  animation:ssHeroReveal .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.study-app .hub-welcome-copy .hub-eyebrow { animation-delay:.05s; }
+.study-app .hub-welcome-copy h1 { animation-delay:.14s; }
+.study-app .hub-welcome-copy > p { animation-delay:.23s; }
+.study-app .hub-welcome-actions { animation:ssHeroReveal .7s .32s cubic-bezier(.2,.7,.2,1) both; }
+.study-app .hub-welcome-art { animation:ssHeroReveal .85s .18s cubic-bezier(.2,.7,.2,1) both; }
+.study-app .hub-art-orbit { transform-origin:center; animation:ssHeroOrbit 34s linear infinite; }
+.study-app .hub-art-orbit.orbit-two { animation-direction:reverse; animation-duration:43s; }
+.study-app .hub-art-core { animation:ssHeroImagePulse 6s ease-in-out infinite; }
+.study-app .hub-float-card.float-a { animation:ssHeroFloat 4.8s ease-in-out infinite; }
+.study-app .hub-float-card.float-b { animation:ssHeroFloatAlt 5.4s ease-in-out infinite; }
+.study-app .hub-welcome-actions button { transition:transform .22s ease,background-color .22s ease,border-color .22s ease; }
+.study-app .hub-welcome-actions button:hover { transform:translateY(-3px); }
+.study-app .hub-welcome-actions button:active { transform:translateY(0) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .study-app .hub-welcome-copy > *,
+  .study-app .hub-welcome-actions,
+  .study-app .hub-welcome-art,
+  .study-app .hub-art-orbit,
+  .study-app .hub-art-core,
+  .study-app .hub-float-card.float-a,
+  .study-app .hub-float-card.float-b {
+    animation:none!important;
+  }
+  .study-app .hub-welcome-actions button { transition:none!important; }
+}
