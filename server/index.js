@@ -1,4 +1,5 @@
 import http from 'node:http'
+import { isIP } from 'node:net'
 
 const PORT = Number(process.env.PORT || 10000)
 const API_KEY = process.env.GROQ_API_KEY
@@ -49,9 +50,11 @@ const send = (res, status, data, origin) => {
 }
 
 const getClientIp = (req) => {
+  // On Render, use the single client-IP header supplied by the edge proxy.
+  // Do not trust the first X-Forwarded-For value: callers can supply a forged
+  // chain before it reaches an upstream proxy.
   const realIp = req.headers['x-real-ip']?.toString().trim()
-  const forwarded = req.headers['x-forwarded-for']?.toString().split(',')[0]?.trim()
-  const candidate = realIp || forwarded || req.socket.remoteAddress || 'unknown'
+  const candidate = realIp && isIP(realIp) ? realIp : req.socket.remoteAddress || 'unknown'
   return candidate.slice(0, 100)
 }
 
@@ -150,7 +153,7 @@ const server = http.createServer(async (req, res) => {
     return send(res, 415, { error: 'Content-Type must be application/json.' }, origin)
   }
   if (!API_KEY) {
-    return send(res, 503, { error: 'Groq is not configured yet. Add GROQ_API_KEY to the Render service environment variables.' }, origin)
+    return send(res, 503, { error: 'The AI tutor is temporarily unavailable. Please try again later.' }, origin)
   }
 
   const ip = getClientIp(req)
