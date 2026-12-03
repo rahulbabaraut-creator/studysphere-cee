@@ -1432,3 +1432,56 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .ss-ai-launcher{background:#536b89;color:#fff}
 @media(max-width:600px){.ss-ai-widget{right:14px;bottom:14px}.ss-ai-panel{right:-2px;bottom:61px;width:calc(100vw - 24px);height:min(72vh,620px);min-height:360px}.ss-ai-launcher{height:48px;padding:0 16px}}
 @media(prefers-reduced-motion:reduce){.ss-ai-launcher,.ss-ai-typing span{animation:none!important;transition:none!important}}
+
+
+/* Compact route links and AI conversation recents */
+.study-app .ss-ai-panel{
+  width:min(640px,calc(100vw - 32px))!important;
+  flex-direction:row!important;
+}
+.study-app .ss-ai-recents{
+  width:174px;flex:0 0 174px;min-width:0;display:flex;flex-direction:column;
+  background:#f6f8fb;border-right:1px solid #e4e9f0;overflow:hidden;
+}
+.study-app .ss-ai-recents-head{
+  min-height:57px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #e4e9f0;color:#526178;font-size:11px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.study-app .ss-ai-recents-head button{
+  width:28px;height:28px;border:1px solid #dce3ec;border-radius:8px;background:#fff;
+  color:#344d6d;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;
+}
+.study-app .ss-ai-recents-list{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:4px}
+.study-app .ss-ai-recent{
+  width:100%;min-width:0;display:flex;align-items:center;gap:7px;padding:9px 8px;
+  border:1px solid transparent;border-radius:8px;background:transparent;color:#59677b;
+  text-align:left;font:inherit;font-size:11px;cursor:pointer;
+}
+.study-app .ss-ai-recent svg{flex:0 0 13px}
+.study-app .ss-ai-recent span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.study-app .ss-ai-recent:hover,.study-app .ss-ai-recent.active{background:#e9eef5;border-color:#dce4ef;color:#273d5a}
+.study-app .ss-ai-main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.study-app .ss-ai-new{
+  margin-left:auto;display:flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid #dce3ec;
+  border-radius:8px;background:#fff;color:#405873;font:inherit;font-size:11px;font-weight:700;cursor:pointer;
+}
+.study-app .ss-ai-new span{font-size:16px;line-height:12px}
+.study-app.dark .ss-ai-recents{background:#141820;border-color:#303744}
+.study-app.dark .ss-ai-recents-head{color:#aab6c7;border-color:#303744}
+.study-app.dark .ss-ai-recents-head button,.study-app.dark .ss-ai-new{
+  background:#252d39;border-color:#3a4554;color:#d4deeb;
+}
+.study-app.dark .ss-ai-recent{color:#aab6c7}
+.study-app.dark .ss-ai-recent:hover,.study-app.dark .ss-ai-recent.active{
+  background:#293444;border-color:#3d4c61;color:#e5edf7;
+}
+@media(max-width:600px){
+  .study-app .ss-ai-panel{width:calc(100vw - 24px)!important}
+  .study-app .ss-ai-recents{width:112px;flex-basis:112px}
+  .study-app .ss-ai-recents-head{padding:0 7px;font-size:10px}
+  .study-app .ss-ai-recents-list{padding:5px}
+  .study-app .ss-ai-recent{padding:8px 5px;gap:5px;font-size:10px}
+  .study-app .ss-ai-new{padding:6px 7px;font-size:10px}
+  .study-app .ss-ai-heading b{font-size:12px}
+}
