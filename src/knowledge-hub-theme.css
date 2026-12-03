@@ -1049,3 +1049,35 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
   color:#85868c!important;
   filter:none!important;
 }
+
+
+/* Strongly dim the exact lesson breadcrumb and title that remain too bright */
+.study-app.dark.lesson-mode .lesson-content .lesson-heading .lesson-breadcrumb,
+.study-app.dark.lesson-mode .lesson-content .lesson-heading .lesson-breadcrumb *,
+.study-app.dark.lesson-mode .lesson-content .lesson-heading .lesson-breadcrumb svg {
+  color:#55565d!important;
+  fill:none!important;
+  stroke:#55565d!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+.study-app.dark.lesson-mode .lesson-content .lesson-heading h1 {
+  color:#85868c!important;
+  -webkit-text-fill-color:#85868c!important;
+  background:none!important;
+  text-shadow:none!important;
+}
+.study-app.dark.lesson-mode .lesson-content .lesson-heading .lesson-save,
+.study-app.dark.lesson-mode .lesson-content .lesson-heading .lesson-save * {
+  color:#66676e!important;
+  -webkit-text-fill-color:#66676e!important;
+  background:#191a1f!important;
+  border-color:#303138!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+.study-app.dark.lesson-mode .lesson-content .lesson-heading {
+  background:#191a1f!important;
+  border-color:#303138!important;
+  box-shadow:none!important;
+}
