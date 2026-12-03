@@ -1854,3 +1854,198 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 /* StudySphere's custom owl tutor mascot */
 .ss-ai-avatar img{width:34px;height:34px;object-fit:contain;display:block}
 .ss-mascot-message{width:22px;height:22px;object-fit:contain;display:block}
+
+
+/* StudySphere design system refresh: paper by default, graphite as an option */
+.study-app{
+  --paper:#f7f6f1;--surface:#fffefa;--surface-muted:#f0efe8;--ink:#252a25;
+  --muted:#697168;--line:#dedfd6;--accent:#52745a;--accent-soft:#e8eee6;
+  --hub-bg:var(--paper);--hub-panel:var(--surface);--hub-panel-2:var(--surface-muted);
+  --hub-line:var(--line);--hub-muted:var(--muted);--hub-text:var(--ink);
+  color:var(--ink)!important;background:var(--paper)!important;
+  font-family:'DM Sans',Arial,sans-serif!important;
+}
+html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light){
+  background:#f7f6f1!important;color:#252a25!important;color-scheme:light;
+}
+.study-app.light{color-scheme:light!important;background:var(--paper)!important;color:var(--ink)!important}
+.study-app.light.dashboard-mode,.study-app.light.lesson-mode{background:var(--paper)!important}
+.study-app.light .rail{background:#f1f0e9!important;border-color:var(--line)!important}
+.study-app.light .brand-symbol{background:transparent!important;box-shadow:none!important}
+.study-app.light .rail-btn{color:#697168!important;background:transparent!important;box-shadow:none!important}
+.study-app.light .rail-btn.selected,.study-app.light .rail-btn:hover{background:#e5e9e1!important;color:var(--accent)!important}
+.study-app.light .workspace,.study-app.light .dashboard-shell{background:transparent!important;box-shadow:none!important;border-color:var(--line)!important}
+.study-app.light .dash-top{background:var(--paper)!important;border-color:var(--line)!important;backdrop-filter:none!important}
+.study-app.light .dash-links,.study-app.light .dash-user{color:var(--muted)!important}
+.study-app.light .dash-links .dash-active{color:var(--ink)!important;border-color:var(--accent)!important}
+.study-app.light .course-card,.study-app.light .chapters-card,.study-app.light .review-card,
+.study-app.light .ai-card,.study-app.light .progress-row,.study-app.light .syllabus-panel,
+.study-app.light .checklist-panel,.study-app.light .notes-panel,.study-app.light .lesson-help,
+.study-app.light .topic-class-head,.study-app.light .topic-diagram,
+.study-app.light .topic-learning-grid article,.study-app.light .topic-example,
+.study-app.light .topic-check,.study-app.light .teaching-step,.study-app.light .teacher-intro,
+.study-app.light .key-concept,.study-app.light .page-panel,.study-app.light .note-entry,
+.study-app.light .stat-grid>div,.study-app.light .subject-progress,.study-app.light .flash-card,
+.study-app.light .profile-edit-card,.study-app.light .profile-overview-card{
+  background:var(--surface)!important;border:1px solid var(--line)!important;
+  border-radius:8px!important;box-shadow:none!important;color:var(--ink)!important;
+}
+.study-app.light .feature-card{border-radius:8px!important;box-shadow:none!important}
+.study-app.light .feature-image{filter:none!important}
+.study-app.light .course-card h2,.study-app.light .panel-title,.study-app.light .progress-heading b,
+.study-app.light .mentor-mini b,.study-app.light .subject-menu b,.study-app.light .review-card h3,
+.study-app.light .lesson-heading h1,.study-app.light .subject-title,
+.study-app.light .lesson-section-title h2,.study-app.light .lesson-notes-content h1,
+.study-app.light .lesson-notes-content h2,.study-app.light .lesson-notes-content h3,
+.study-app.light .page-title h1,.study-app.light .tool-title{
+  color:var(--ink)!important;font-family:'Newsreader',Georgia,serif!important;
+}
+.study-app.light .course-card p,.study-app.light .mentor-mini small,.study-app.light .course-meta,
+.study-app.light .subchapter,.study-app.light .progress-heading small,.study-app.light .progress-name small,
+.study-app.light .review-card p,.study-app.light .review-card>small,.study-app.light .page-title p,
+.study-app.light .lesson-notes-content p,.study-app.light .lesson-notes-content li,
+.study-app.light .syllabus-summary small,.study-app.light .syllabus-summary>span,
+.study-app.light .lesson-breadcrumb,.study-app.light .topic-diagram-heading span,
+.study-app.light .diagram-note,.study-app.light .tool-title>span,.study-app.light .check-item small{
+  color:var(--muted)!important;
+}
+.study-app.light .syllabus-panel,.study-app.light .checklist-panel,.study-app.light .notes-panel,
+.study-app.light .lesson-help{background:var(--surface)!important;border-color:var(--line)!important}
+.study-app.light .syllabus-summary,.study-app.light .syllabus-heading,
+.study-app.light .syllabus-subject,.study-app.light .syllabus-chapter,
+.study-app.light .lesson-notes-content,.study-app.light .check-item{color:var(--ink)!important}
+.study-app.light .syllabus-topic{color:var(--muted)!important}
+.study-app.light .syllabus-topic.current-topic,.study-app.light .syllabus-chapter.current,
+.study-app.light .subchapter.active-subchapter{background:var(--accent-soft)!important;color:var(--accent)!important}
+.study-app.light .exam-link,.study-app.light .lesson-section-title span,
+.study-app.light .step-label,.study-app.light .progress-percent{color:var(--accent)!important}
+.study-app.light .small-icon,.study-app.light .mini-subject,.study-app.light .progress-file,
+.study-app.light .review-avatar{background:var(--accent-soft)!important;color:var(--accent)!important}
+.study-app.light .card-rule,.study-app.light .syllabus-rule,.study-app.light .chat-compose{border-color:var(--line)!important;background:var(--line)!important}
+.study-app.light .chat-bubble,.study-app.light .ss-ai-bubble{background:#f0f1eb!important;color:var(--ink)!important}
+.study-app.light .user-bubble{background:var(--accent-soft)!important;color:#344b38!important}
+.study-app.light .chat-compose input,.study-app.light .notes-panel textarea,
+.study-app.light .ss-ai-compose textarea{color:var(--ink)!important;background:transparent!important}
+.study-app.light .search-input,.study-app.light .practice-controls select,
+.study-app.light .note-entry textarea,.study-app.light .ss-ai-compose textarea{
+  background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important;
+}
+.study-app.light .secondary-action,.study-app.light .primary-action,
+.study-app.light .flash-actions button,.study-app.light .lesson-save,
+.study-app.light .round-action,.study-app.light .mobile-toggle{
+  background:var(--surface-muted)!important;border:1px solid var(--line)!important;color:var(--ink)!important;
+}
+.study-app.light .primary-action,.study-app.light .chat-compose button,
+.study-app.light .ss-ai-compose button{background:var(--accent)!important;color:white!important;border-color:var(--accent)!important}
+.study-app.light .progress-track,.study-app.light .review-bar{background:#e8e9e2!important}
+.study-app.light .progress-track i,.study-app.light .review-bar i,
+.study-app.light .check-progress i{background:var(--accent)!important}
+.study-app.light .ss-ai-panel{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:0 12px 36px #26332618!important}
+.study-app.light .ss-ai-head,.study-app.light .ss-ai-context,.study-app.light .ss-ai-foot{border-color:var(--line)!important;color:var(--muted)!important}
+.study-app.light .ss-ai-context span{background:var(--surface-muted)!important;color:var(--muted)!important}
+.study-app.light .ss-ai-typing{color:var(--muted)!important}
+.study-app.light .ss-ai-launcher{background:var(--accent)!important;color:#fff!important;box-shadow:none!important}
+.study-app.light .video-frame{background:#e9eee7!important;border:1px solid var(--line)!important}
+.study-app.light .video-orbit{border-color:#9caf9b!important;color:var(--accent)!important;background:#dfe9df!important}
+.study-app.light .video-centre span,.study-app.light .video-caption{color:var(--ink)!important}
+.study-app.light .topic-compare-row{border-color:var(--line)!important}
+.study-app.light .topic-compare-row b{color:var(--accent)!important}
+.study-app.light .cell-theory-diagram>div{background:#f0f2ec!important;border-color:var(--line)!important}
+.study-app.light .cell-theory-diagram strong{color:var(--ink)!important}
+.study-app.light .cell-theory-diagram small{color:var(--muted)!important}
+.study-app.light .page-panel{background:var(--surface)!important}
+.study-app.light .mobile-bottom-nav{background:#f7f6f1f2!important;border-color:var(--line)!important}
+.study-app.light .mobile-bottom-nav button{color:var(--muted)!important}
+.study-app.light .mobile-bottom-nav button.active{color:var(--accent)!important}
+
+/* Optional dark theme: charcoal and muted sage, no neon or purple gradients */
+.study-app.dark{--paper:#20231f;--surface:#292d27;--surface-muted:#30352e;--ink:#e7e9e2;--muted:#a9b0a4;--line:#41483e;--accent:#a5bd91;--accent-soft:#343f31;--hub-bg:#20231f;--hub-panel:#292d27;--hub-panel-2:#30352e;--hub-line:#41483e;--hub-muted:#a9b0a4;--hub-text:#e7e9e2;color-scheme:dark!important;background:var(--paper)!important;color:var(--ink)!important}
+.study-app.dark.dashboard-mode,.study-app.dark.lesson-mode,html:has(.study-app.dark),body:has(.study-app.dark),#root:has(.study-app.dark){background:#20231f!important;color:#e7e9e2!important;color-scheme:dark}
+.study-app.dark .rail,.study-app.dark .dash-top{background:#252923!important;border-color:var(--line)!important;backdrop-filter:none!important}
+.study-app.dark .brand-symbol{background:transparent!important;box-shadow:none!important}
+.study-app.dark .rail-btn{background:transparent!important;color:var(--muted)!important;box-shadow:none!important}
+.study-app.dark .rail-btn.selected,.study-app.dark .rail-btn:hover{background:#343c31!important;color:var(--accent)!important}
+.study-app.dark .course-card,.study-app.dark .chapters-card,.study-app.dark .review-card,
+.study-app.dark .ai-card,.study-app.dark .progress-row,.study-app.dark .syllabus-panel,
+.study-app.dark .checklist-panel,.study-app.dark .notes-panel,.study-app.dark .lesson-help,
+.study-app.dark .topic-class-head,.study-app.dark .topic-diagram,
+.study-app.dark .topic-learning-grid article,.study-app.dark .topic-example,
+.study-app.dark .topic-check,.study-app.dark .teaching-step,.study-app.dark .teacher-intro,
+.study-app.dark .key-concept,.study-app.dark .page-panel,.study-app.dark .note-entry,
+.study-app.dark .stat-grid>div,.study-app.dark .subject-progress,.study-app.dark .flash-card,
+.study-app.dark .profile-edit-card,.study-app.dark .profile-overview-card{
+  background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:8px!important;
+  box-shadow:none!important;color:var(--ink)!important;
+}
+.study-app.dark .feature-card{border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important}
+.study-app.dark .feature-image{filter:brightness(.72) saturate(.72)!important}
+.study-app.dark .course-card h2,.study-app.dark .panel-title,.study-app.dark .progress-heading b,
+.study-app.dark .mentor-mini b,.study-app.dark .subject-menu b,.study-app.dark .review-card h3,
+.study-app.dark .lesson-heading h1,.study-app.dark .subject-title,.study-app.dark .lesson-section-title h2,
+.study-app.dark .lesson-notes-content h1,.study-app.dark .lesson-notes-content h2,
+.study-app.dark .lesson-notes-content h3,.study-app.dark .page-title h1,.study-app.dark .tool-title{
+  color:var(--ink)!important;font-family:'Newsreader',Georgia,serif!important;
+}
+.study-app.dark .course-card p,.study-app.dark .mentor-mini small,.study-app.dark .course-meta,
+.study-app.dark .subchapter,.study-app.dark .progress-heading small,.study-app.dark .progress-name small,
+.study-app.dark .review-card p,.study-app.dark .review-card>small,.study-app.dark .page-title p,
+.study-app.dark .lesson-notes-content p,.study-app.dark .lesson-notes-content li,
+.study-app.dark .syllabus-summary small,.study-app.dark .syllabus-summary>span,
+.study-app.dark .lesson-breadcrumb,.study-app.dark .topic-diagram-heading span,
+.study-app.dark .diagram-note,.study-app.dark .tool-title>span,.study-app.dark .check-item small{
+  color:var(--muted)!important;
+}
+.study-app.dark .syllabus-summary,.study-app.dark .syllabus-heading,.study-app.dark .syllabus-subject,
+.study-app.dark .syllabus-chapter,.study-app.dark .lesson-notes-content,.study-app.dark .check-item{color:var(--ink)!important}
+.study-app.dark .syllabus-topic{color:var(--muted)!important}
+.study-app.dark .syllabus-topic.current-topic,.study-app.dark .syllabus-chapter.current,
+.study-app.dark .subchapter.active-subchapter{background:var(--accent-soft)!important;color:var(--accent)!important}
+.study-app.dark .exam-link,.study-app.dark .lesson-section-title span,
+.study-app.dark .step-label,.study-app.dark .progress-percent{color:var(--accent)!important}
+.study-app.dark .small-icon,.study-app.dark .mini-subject,.study-app.dark .progress-file,
+.study-app.dark .review-avatar{background:var(--accent-soft)!important;color:var(--accent)!important}
+.study-app.dark .card-rule,.study-app.dark .syllabus-rule,.study-app.dark .chat-compose{border-color:var(--line)!important;background:var(--line)!important}
+.study-app.dark .chat-bubble,.study-app.dark .ss-ai-bubble{background:#343a32!important;color:var(--ink)!important}
+.study-app.dark .user-bubble{background:#3a4634!important;color:#e7eedf!important}
+.study-app.dark .search-input,.study-app.dark .practice-controls select,
+.study-app.dark .note-entry textarea,.study-app.dark .ss-ai-compose textarea{
+  background:#252923!important;border:1px solid var(--line)!important;color:var(--ink)!important;
+}
+.study-app.dark .secondary-action,.study-app.dark .primary-action,.study-app.dark .flash-actions button,
+.study-app.dark .lesson-save,.study-app.dark .round-action,.study-app.dark .mobile-toggle{
+  background:var(--surface-muted)!important;border:1px solid var(--line)!important;color:var(--ink)!important;
+}
+.study-app.dark .primary-action,.study-app.dark .chat-compose button,.study-app.dark .ss-ai-compose button{background:var(--accent)!important;color:#20231f!important;border-color:var(--accent)!important}
+.study-app.dark .progress-track,.study-app.dark .review-bar{background:#41483e!important}
+.study-app.dark .progress-track i,.study-app.dark .review-bar i,.study-app.dark .check-progress i{background:var(--accent)!important}
+.study-app.dark .ss-ai-panel{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:0 12px 36px #0003!important}
+.study-app.dark .ss-ai-head,.study-app.dark .ss-ai-context,.study-app.dark .ss-ai-foot{border-color:var(--line)!important;color:var(--muted)!important}
+.study-app.dark .ss-ai-context span{background:var(--surface-muted)!important;color:var(--muted)!important}
+.study-app.dark .ss-ai-typing{color:var(--muted)!important}
+.study-app.dark .ss-ai-launcher{background:var(--accent)!important;color:#20231f!important;box-shadow:none!important}
+.study-app.dark .video-frame{background:#30372f!important;border:1px solid var(--line)!important}
+.study-app.dark .video-orbit{border-color:#708268!important;color:var(--accent)!important;background:#384432!important}
+.study-app.dark .video-centre span,.study-app.dark .video-caption{color:var(--ink)!important}
+.study-app.dark .topic-compare-row{border-color:var(--line)!important}
+.study-app.dark .topic-compare-row b{color:var(--accent)!important}
+.study-app.dark .cell-theory-diagram>div{background:#343a32!important;border-color:var(--line)!important}
+.study-app.dark .cell-theory-diagram strong{color:var(--ink)!important}
+.study-app.dark .cell-theory-diagram small{color:var(--muted)!important}
+.study-app.dark .mobile-bottom-nav{background:#252923f2!important;border-color:var(--line)!important}
+.study-app.dark .mobile-bottom-nav button{color:var(--muted)!important}
+.study-app.dark .mobile-bottom-nav button.active{color:var(--accent)!important}
+
+/* Keep only feedback/loading motion; remove decorative entrances and hover lifts */
+.study-app *,.study-app *::before,.study-app *::after{animation:none!important;transition:none!important}
+.study-app .progress-track i,.study-app .review-bar i,.study-app .check-progress i{
+  animation:ss-progress-fill .65s ease-out both!important;transform-origin:left center;
+}
+.study-app .ss-ai-typing span,.study-app .ss-ai-typing i{animation:ss-chat-dot 1.05s ease-in-out infinite!important}
+.study-app button:active,.study-app .rail-btn:hover,.study-app .course-card:hover,
+.study-app .chapters-card:hover,.study-app .review-card:hover,.study-app .ai-card:hover,
+.study-app .progress-row:hover,.study-app .profile-edit-card:hover,.study-app .profile-overview-card:hover,
+.study-app .ss-ai-launcher:hover{transform:none!important;box-shadow:none!important}
+.study-app :focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .study-app *,.study-app *::before,.study-app *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
