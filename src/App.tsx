@@ -4,7 +4,7 @@ import { lessonContent } from './lessonContent'
 import { topicLessons, teacherLessons } from './topicLessons'
 import { MessageCircle, Activity, ArrowLeft, ArrowUpRight, Atom, Bell, BookOpen, BookOpenCheck, Brain, BrainCircuit, Check, ChevronDown, ChevronRight, Clock3, Dna, FileText, FlaskConical, GraduationCap, Home, LayoutGrid, Leaf, Menu, Moon, Orbit, Play, Maximize2, Minimize2, Search, Send, Settings, Sparkles, Sun, Target, Bookmark, ListChecks, X, UserRound } from 'lucide-react'
 type Subject='Biology'|'Chemistry'|'Physics'|'Mental Ability Test'
-type Chapter={title:string;topics:string[];tag:string}
+type Chapter={id:string;title:string;topics:string[];tag:string}
 const subjectIcons:Record<Subject,any>={'Biology':Dna,'Chemistry':Atom,'Physics':Orbit,'Mental Ability Test':BrainCircuit}
 const subjectImages:Record<Subject,string>={
  'Biology':'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=900&q=85',
@@ -13,7 +13,8 @@ const subjectImages:Record<Subject,string>={
  'Mental Ability Test':'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=85'
 }
 const studySphereLogo='/studysphere-icon.svg'
-const subjects:{name:Subject;short:string;icon:any;chapters:Chapter[]}[]=syllabusSubjects.map(s=>({...s,icon:subjectIcons[s.name]}))
+const slugifyRouteId=(value:string)=>value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+const subjects:{name:Subject;short:string;icon:any;chapters:Chapter[]}[]=syllabusSubjects.map(s=>({...s,chapters:s.chapters.map(c=>({...c,id:slugifyRouteId(c.title)})),icon:subjectIcons[s.name]}))
 type Page='dashboard'|'chapter'|'practice'|'notes'|'progress'|'profile'|'settings'
 type ChatMessage={role:'user'|'assistant';content:string}
 type ChatConversation={id:string;title:string;updatedAt:number;messages:ChatMessage[]}
@@ -38,6 +39,8 @@ const routeFromHash=():{p:Page;s:(typeof subjects)[number];c:Chapter;t:string}|n
   const s=subjects[Number(parts[1])],c=s?.chapters[Number(parts[2])],t=c?.topics[Number(parts[3])]
   if(s&&c&&t)return{p,s,c,t}
  }
+ const stableSubject=subjects.find(x=>slugifyRouteId(x.name)===parts[1]),stableChapter=stableSubject?.chapters.find(x=>x.id===parts[2])
+ if(stableSubject&&stableChapter){const stableTopic=parts.slice(3).join('/'),selectedTopic=stableChapter.topics.includes(stableTopic)?stableTopic:stableChapter.topics[0];return{p,s:stableSubject,c:stableChapter,t:selectedTopic}}
  const s=subjects.find(x=>x.name===parts[1]),c=s?.chapters.find(x=>x.title===parts[2])
  const chosenSubject=s??subjects[0],chosenChapter=c??chosenSubject.chapters[0],topicPath=parts.slice(3).join('/')
  const t=chosenChapter.topics.includes(topicPath)?topicPath:chosenChapter.topics[0]
@@ -45,7 +48,7 @@ const routeFromHash=():{p:Page;s:(typeof subjects)[number];c:Chapter;t:string}|n
  }catch{return null}}
 const routeToHash=(p:Page,s:Subject,c:Chapter,t:string)=>{
  const si=subjects.findIndex(x=>x.name===s),ci=subjects[si]?.chapters.findIndex(x=>x.title===c.title)??0,ti=subjects[si]?.chapters[ci]?.topics.indexOf(t)??0
- return '#/'+[p,Math.max(0,si),Math.max(0,ci),Math.max(0,ti)].join('/')
+ return '#/'+[p,slugifyRouteId(s),c.id,encodeURIComponent(t)].join('/')
 }
 const start=(()=>{const route=routeFromHash(),l=read<{page?:Page;s?:string;c?:string;t?:string}>('ss-location',read<{s?:string;c?:string}|null>('ss-last',null)??{}),s=subjects.find(x=>x.name===l.s),c=s?.chapters.find(x=>x.title===l.c),chosenSubject=route?.s??s??subjects[0],chosenChapter=route?.c??c??chosenSubject.chapters[0],validPages:Page[]=['dashboard','chapter','practice','notes','progress','profile','settings'];return{s:chosenSubject,c:chosenChapter,t:route?.t??(chosenChapter.topics.includes(l.t??'')?l.t!:chosenChapter.topics[0]),p:route?.p??(validPages.includes(l.page as Page)?l.page as Page:'dashboard')}})()
 export default function App(){
@@ -62,7 +65,7 @@ const [notes,setNotes]=useState<Record<string,string>>(()=>{const n=read<Record<
 const [query,setQuery]=useState(''),[mobileNav,setMobileNav]=useState(false),[dark,setDark]=useState<boolean>(()=>read('ss-dark',true)),[expanded,setExpanded]=useState<string[]>([start.s.name,start.c.title])
 const [flashIndex,setFlashIndex]=useState(0),[revealed,setRevealed]=useState(false),[quizAnswers,setQuizAnswers]=useState<Record<string,number>>({})
 const welcomeChatMessage:ChatMessage={role:'assistant',content:'Hi! I’m your StudySphere AI tutor. Ask me to explain a concept, solve a CEE-style question, or make a quick revision quiz.'}
-const [chatOpen,setChatOpen]=useState(false),[chat,setChat]=useState(''),[chatLoading,setChatLoading]=useState(false)
+const [chatOpen,setChatOpen]=useState(false),[chat,setChat]=useState(''),[chatLoading,setChatLoading]=useState(false),[chatWaking,setChatWaking]=useState(false)
 const [conversations,setConversations]=useState<ChatConversation[]>(()=>{
  const saved=read<ChatConversation[]>('ss-ai-conversations',[])
  if(Array.isArray(saved)&&saved.length)return saved.filter(item=>item&&typeof item.id==='string'&&Array.isArray(item.messages)).slice(0,40)
@@ -143,7 +146,7 @@ const createNewChat=()=>{
  setConversations(current=>[fresh,...current].slice(0,40));setActiveChatId(id);setChat('')
 }
 const recentConversations=[...conversations].sort((a,b)=>b.updatedAt-a.updatedAt)
-const send=async()=>{const text=chat.trim();if(!text||chatLoading)return;if(!navigator.onLine){updateMessages(v=>[...v,{role:'user',content:text},{role:'assistant',content:'You are offline. Your chat is saved on this device, but the AI tutor needs an internet connection to generate a reply.'}]);setChat('');return}const next=[...messages,{role:'user' as const,content:text}];updateMessages(next);setChat('');setChatLoading(true);try{const response=await fetch('https://studysphere-ai-api.onrender.com/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject,chapter:chapter.title,topic,messages:next.slice(-10)})});const data=await response.json();if(!response.ok)throw new Error(data.error||'The AI tutor is temporarily unavailable.');updateMessages(v=>[...v,{role:'assistant',content:data.answer}]);}catch(error){updateMessages(v=>[...v,{role:'assistant',content:error instanceof Error?error.message:'Could not connect to the AI tutor. Please try again.'}]);}finally{setChatLoading(false)}}
+const send=async()=>{const text=chat.trim();if(!text||chatLoading)return;if(!navigator.onLine){updateMessages(v=>[...v,{role:'user',content:text},{role:'assistant',content:'You are offline. Your chat is saved on this device, but the AI tutor needs an internet connection to generate a reply.'}]);setChat('');return}const next=[...messages,{role:'user' as const,content:text}];updateMessages(next);setChat('');setChatLoading(true);setChatWaking(false);const wakeTimer=window.setTimeout(()=>setChatWaking(true),1800);try{const response=await fetch('https://studysphere-ai-api.onrender.com/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject,chapter:chapter.title,topic,messages:next.slice(-10)})});const data=await response.json();if(!response.ok)throw new Error(data.error||'The AI tutor is temporarily unavailable.');updateMessages(v=>[...v,{role:'assistant',content:data.answer}]);}catch(error){updateMessages(v=>[...v,{role:'assistant',content:error instanceof Error?error.message:'Could not connect to the AI tutor. Please try again.'}]);}finally{window.clearTimeout(wakeTimer);setChatWaking(false);setChatLoading(false)}}
 const flashTopics=chapter.topics
 const markLater=(k:string,on:boolean)=>setLater(v=>on?(v.includes(k)?v:[...v,k]):v.filter(x=>x!==k))
 const exportData=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'studysphere-cee',v:1,checked,notes,later},null,2)],{type:'application/json'}));a.download='studysphere-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -233,7 +236,7 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
 <div className="ss-ai-main">
 <div className="ss-ai-head"><div className="ss-ai-avatar"><img src="/studysphere-mascot.svg" alt="StudySphere owl mascot"/></div><div className="ss-ai-heading"><b>StudySphere AI</b><span className={!isOnline?'ss-ai-offline-status':''}><i/> {isOnline?'CEE learning assistant':'Offline · AI needs internet'}</span></div><button className="ss-ai-new" type="button" onClick={createNewChat}><span>+</span> New chat</button><button className="ss-ai-close" onClick={()=>setChatOpen(false)} aria-label="Close AI tutor"><X size={19}/></button></div>
 <div className="ss-ai-context"><span>{subject}</span><span>{chapter.title}</span></div>
-<div className="ss-ai-messages" aria-live="polite">{messages.map((m,i)=><div className={'ss-ai-message '+(m.role==='user'?'from-user':'from-ai')} key={i}><div className="ss-ai-message-icon">{m.role==='assistant'?<img className="ss-mascot-message" src="/studysphere-mascot.svg" alt="StudySphere tutor"/>:<span>Y</span>}</div><div className="ss-ai-bubble">{m.content.split('\\n').map((line,j)=><p key={j}>{line||' '}</p>)}</div></div>)}{chatLoading&&<div className="ss-ai-typing"><span/><span/><span/> Thinking through your question…</div>}</div>
+<div className="ss-ai-messages" aria-live="polite">{messages.map((m,i)=><div className={'ss-ai-message '+(m.role==='user'?'from-user':'from-ai')} key={i}><div className="ss-ai-message-icon">{m.role==='assistant'?<img className="ss-mascot-message" src="/studysphere-mascot.svg" alt="StudySphere tutor"/>:<span>Y</span>}</div><div className="ss-ai-bubble">{m.content.split('\\n').map((line,j)=><p key={j}>{line||' '}</p>)}</div></div>)}{chatLoading&&<div className="ss-ai-typing" role="status" aria-live="polite"><span/><span/><span/> {chatWaking?'Waking up the AI tutor… Free hosting can take up to a minute on the first request.':'Connecting to your AI tutor…'}</div>}</div>
 <form className="ss-ai-compose" onSubmit={e=>{e.preventDefault();void send()}}><textarea value={chat} onChange={e=>setChat(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();void send()}}} placeholder="Ask your CEE tutor anything…" rows={2} maxLength={2000}/><button type="submit" disabled={!chat.trim()||chatLoading} aria-label="Send message"><Send size={17}/></button></form>
 <div className="ss-ai-foot">AI can make mistakes. Verify important facts with your study material.</div>
 </div>
