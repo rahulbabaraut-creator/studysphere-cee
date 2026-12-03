@@ -1674,3 +1674,86 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 @media(prefers-reduced-motion:reduce){
   .study-app .rail,.study-app .ss-ai-panel{transition:none!important}
 }
+
+
+/* StudySphere motion system: subtle, purposeful and accessible */
+@keyframes ss-page-enter{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ss-card-enter{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ss-progress-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ss-soft-pulse{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes ss-twinkle{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes ss-chat-dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.study-app .workspace{animation:ss-page-enter .42s cubic-bezier(.2,.7,.2,1) both}
+.study-app .dashboard-grid>.dash-left,
+.study-app .dashboard-grid>.dash-centre,
+.study-app .dashboard-grid>.dash-right{animation:ss-card-enter .48s cubic-bezier(.2,.7,.2,1) both}
+.study-app .dashboard-grid>.dash-centre{animation-delay:.06s}
+.study-app .dashboard-grid>.dash-right{animation-delay:.12s}
+.study-app .course-card,.study-app .chapters-card,.study-app .review-card,
+.study-app .ai-card,.study-app .progress-row,.study-app .syllabus-panel,
+.study-app .checklist-panel,.study-app .notes-panel,.study-app .lesson-help,
+.study-app .profile-edit-card,.study-app .profile-overview-card{
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease
+}
+@media(hover:hover) and (pointer:fine){
+  .study-app .course-card:hover,.study-app .chapters-card:hover,
+  .study-app .review-card:hover,.study-app .ai-card:hover,
+  .study-app .progress-row:hover,.study-app .profile-edit-card:hover,
+  .study-app .profile-overview-card:hover{
+    transform:translateY(-3px);border-color:#3a596b!important;box-shadow:0 16px 38px #0003
+  }
+  .study-app .feature-image{transition:background-size .5s ease,filter .35s ease}
+  .study-app .feature-card:hover .feature-image{filter:saturate(1.08) brightness(1.04)}
+  .study-app .subject-menu,.study-app .subchapter,.study-app .rail-btn,
+  .study-app .dash-links button,.study-app .mobile-bottom-nav button{
+    transition:color .18s ease,background-color .18s ease,transform .18s ease
+  }
+  .study-app .rail-btn:hover,.study-app .mobile-bottom-nav button:hover{transform:translateY(-2px)}
+}
+.study-app .progress-track i,.study-app .review-bar i,.study-app .check-progress i{
+  transform-origin:left center;animation:ss-progress-fill .9s cubic-bezier(.2,.7,.2,1) both
+}
+.study-app .lesson-content{animation:ss-page-enter .42s ease both}
+.study-app .lesson-notes-content>h1,
+.study-app .lesson-notes-content>h2,
+.study-app .lesson-notes-content>h3,
+.study-app .lesson-notes-content>p,
+.study-app .lesson-notes-content>ul,
+.study-app .lesson-notes-content>ol,
+.study-app .lesson-notes-content>blockquote,
+.study-app .lesson-notes-content>.topic-figure-grid{
+  animation:ss-card-enter .38s ease both
+}
+.study-app .lesson-notes-content>h1{animation-delay:.03s}
+.study-app .lesson-notes-content>h2{animation-delay:.05s}
+.study-app .lesson-notes-content>p{animation-delay:.07s}
+.study-app .lesson-notes-content>ul,.study-app .lesson-notes-content>ol{animation-delay:.09s}
+.study-app .lesson-notes-content>blockquote,.study-app .lesson-notes-content>.topic-figure-grid{animation-delay:.11s}
+.study-app .page-panel{animation:ss-page-enter .4s ease both}
+.study-app .page-panel .profile-overview-card,
+.study-app .page-panel .profile-edit-card,
+.study-app .page-panel .settings-row,
+.study-app .page-panel .note-card,
+.study-app .page-panel .practice-card{
+  animation:ss-card-enter .38s ease both
+}
+.study-app button,.study-app a{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.study-app button:active{transform:scale(.975)}
+.study-app :focus-visible{outline:2px solid var(--hub-cyan,#59d5d0)!important;outline-offset:3px}
+.study-app .ss-ai-panel{transform-origin:bottom right;transition:opacity .2s ease,transform .24s cubic-bezier(.2,.7,.2,1)}
+.study-app .ss-ai-launcher{transition:transform .2s ease,box-shadow .2s ease}
+@media(hover:hover) and (pointer:fine){.study-app .ss-ai-launcher:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0004}}
+.study-app .ss-ai-messages>*{animation:ss-page-enter .24s ease both}
+.study-app .ss-ai-typing span,.study-app .ss-ai-typing i{animation:ss-chat-dot 1.05s ease-in-out infinite}
+.study-app .ss-ai-typing span:nth-child(2),.study-app .ss-ai-typing i:nth-child(2){animation-delay:.14s}
+.study-app .ss-ai-typing span:nth-child(3),.study-app .ss-ai-typing i:nth-child(3){animation-delay:.28s}
+@media(max-width:760px){
+  .study-app .workspace,.study-app .dashboard-grid>.dash-left,
+  .study-app .dashboard-grid>.dash-centre,.study-app .dashboard-grid>.dash-right{animation-duration:.3s}
+  .study-app .lesson-notes-content>h1,.study-app .lesson-notes-content>h2,
+  .study-app .lesson-notes-content>h3,.study-app .lesson-notes-content>p,
+  .study-app .lesson-notes-content>ul,.study-app .lesson-notes-content>ol{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
