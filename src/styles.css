@@ -453,3 +453,132 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .lesson-mode .lesson-notes-content{padding:18px 14px}
   .lesson-mode .lesson-grid{background:var(--book-paper)}
 }
+
+
+/* Strong visual reset: warm printed textbook + notebook-paper palette */
+.study-app.dashboard-mode,
+.study-app.lesson-mode{
+  --paper:#f2ecdf;--paper-light:#fbf8f0;--paper-white:#fffdf7;
+  --ink:#302d29;--ink-soft:#514b43;--muted-ink:#81786c;
+  --rule:#ded4c3;--accent:#a65f45;--accent-soft:#f1dfd4;
+  --olive:#697354;--olive-soft:#e8e8d9;
+  background:var(--paper)!important;color:var(--ink)!important;
+}
+.study-app.dashboard-mode{background:linear-gradient(135deg,#eee6d7,#f5efe3 55%,#e9dfcf)!important}
+.dashboard-shell{background:var(--paper-light)!important;border-color:#d9cebd!important;box-shadow:0 16px 45px #4a38251a!important}
+.dash-top{background:#f8f3e9!important;border-color:var(--rule)!important}
+.rail{background:#e8dfd0!important;border-color:#d8cbb8!important}
+.brand-symbol,.rail-btn,.round-action,.mobile-toggle{background:#f8f3e9!important;color:var(--ink-soft)!important}
+.rail-btn.selected,.rail-btn:hover{background:var(--ink)!important;color:#fffaf0!important}
+.course-card,.chapters-card,.review-card,.ai-card,.progress-row,
+.hub-stats article,.hub-subject-card,.hub-continue,.hub-current-lesson,
+.hub-chapter-list>button{background:var(--paper-white)!important;border-color:var(--rule)!important;color:var(--ink)!important}
+.course-card h2,.hub-welcome h1,.hub-section-head h2,.hub-subject-card h3,
+.hub-stats article b,.hub-lesson-copy b{color:var(--ink)!important}
+.hub-welcome{background:linear-gradient(120deg,#fbf7ed,#eee5d5 68%,#e9d8c9)!important;border-color:#d9cebd!important;box-shadow:0 12px 30px #4a382510!important}
+.hub-welcome h1 em{color:var(--accent)!important}
+.hub-eyebrow,.hub-text-link,.hub-subject-foot button{color:var(--accent)!important}
+.hub-primary{background:var(--ink)!important;border-color:var(--ink)!important;color:#fffaf0!important}
+.hub-secondary{background:#fffaf0!important;border-color:#d6c9b7!important;color:var(--ink)!important}
+.hub-subject-icon,.hub-stat-icon,.hub-lesson-symbol{background:#eee7d9!important;color:var(--accent)!important}
+.hub-subject-progress{background:#e8dfd1!important}
+.hub-subject-progress i{background:var(--accent)!important}
+.hub-ai-panel{background:#3a3932!important;border-color:#5a554a!important}
+.hub-ai-glow{background:#e7d4c2!important;color:#684431!important}
+.hub-pill{background:#f0e5d8!important;color:#87523d!important}
+.hub-current-lesson{background:#f7f1e6!important}
+.hub-lesson-symbol{background:#efe1d3!important}
+.subject-menu,.subject-menu b,.subchapter,.dash-links{color:var(--ink-soft)!important}
+.subchapter.active-subchapter{background:#eee4d8!important;color:#8f4e38!important}
+.feedback-card{background:#e9dfcf!important;color:#574b3e!important}
+.feedback-card svg{color:#8f4e38!important}
+.progress-row{color:var(--ink)!important}
+.progress-file{background:#efe5d8!important;color:var(--accent)!important}
+.progress-track,.review-bar{background:#e7dece!important}
+.progress-track i,.review-bar i,.check-progress i{background:var(--accent)!important}
+.chat-bubble{background:#f0eadf!important;color:#514b43!important}
+.user-bubble{background:#ead9ca!important;color:#593e31!important}
+
+/* Lesson reader: actual paper canvas, dark printed ink, terracotta annotations */
+.study-app.lesson-mode,.study-app.lesson-mode.dark,.study-app.lesson-mode.light{
+  background:#eee7d9!important;color:var(--ink)!important;
+}
+.lesson-top{background:#f5efe4!important;border-bottom:1px solid var(--rule)!important}
+.lesson-brand,.lesson-top nav button{color:var(--ink-soft)!important}
+.lesson-top nav .lesson-nav-active{color:var(--ink)!important;border-color:var(--accent)!important}
+.lesson-top .round-action{background:#e8dfd1!important;color:var(--ink)!important}
+.syllabus-panel,.checklist-panel,.notes-panel,.lesson-help{
+  background:#e8dfd1!important;border:1px solid #d5c9b8!important;color:var(--ink)!important;
+}
+.syllabus-summary,.syllabus-heading,.syllabus-subject,.syllabus-chapter{color:var(--ink)!important}
+.syllabus-summary small,.syllabus-summary>span,.syllabus-footer{color:var(--muted-ink)!important}
+.syllabus-rule{background:#d2c5b2!important}
+.syllabus-topic{color:#71695e!important}
+.syllabus-topic.current-topic,.syllabus-chapter.current{
+  color:#914f39!important;background:#f2e3d8!important;font-weight:800!important;border-radius:7px;
+}
+.subject-dot{background:var(--accent)!important}
+.lesson-content{color:var(--ink)!important}
+.lesson-heading h1,.lesson-notes-content h3,.lesson-section-title h2{color:var(--ink)!important}
+.lesson-breadcrumb{color:#8c7968!important}
+.lesson-save{background:#f8f3e9!important;color:var(--ink)!important;border-color:#d6c9b7!important}
+.lesson-notes-content{
+  background:var(--paper-light)!important;color:var(--ink)!important;
+  border:1px solid #ded4c3!important;box-shadow:0 12px 32px #4a38250b!important;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#d8d0c31c 36px)!important;
+}
+.lesson-notes-content>p,.lesson-notes-content li{color:#49443d!important}
+.lesson-intro{background:#f1e6d9!important;color:#5d493d!important;border-color:var(--accent)!important}
+.teacher-intro,.topic-class-head{background:#f1e8d9!important;border:1px solid #ded0bd!important}
+.teacher-intro h2,.topic-class-head h2{color:var(--ink)!important}
+.teacher-intro>p,.topic-class-head>p{color:#554e44!important}
+.teacher-kicker,.step-label{color:#95553e!important}
+.teacher-route span{background:#e9dfd0!important;color:#665a4c!important;border-color:#d8cbb9!important}
+.teaching-step,.topic-learning-grid>article,.topic-diagram,.topic-diagram figure,
+.histology-visual figure,.key-concept,.topic-example,.topic-check{
+  background:#fffdf7!important;border:1px solid #ded4c3!important;color:var(--ink)!important;
+  box-shadow:0 5px 16px #4a382508!important;
+}
+.teaching-step p,.topic-learning-grid>article>p,.topic-example p,.topic-check>p,
+.key-concept>p,.key-concept li{color:#49443d!important}
+.topic-learning-grid>article h3,.topic-diagram-heading b,.topic-example>b,.topic-check>b,
+.key-concept>b{color:#754936!important}
+.topic-compare-row{background:#f1ecdf!important}
+.topic-compare-row b{color:#8e543d!important}
+.topic-compare-row span{color:#49443d!important}
+.topic-diagram figcaption,.histology-visual figcaption{color:#645b50!important}
+.cell-theory-diagram>div,.evolution-compare article,.evidence-map article{
+  background:#f7f2e8!important;border-color:#ded4c3!important;
+}
+.cell-theory-diagram strong,.evolution-compare h4,.evolution-compare article div,
+.evidence-map article b{color:#654a39!important}
+.cell-theory-diagram small,.evidence-map article span{color:#776e62!important}
+.cell-theory-diagram>span,.evolution-compare article>b{color:var(--accent)!important}
+.topic-feedback{background:#e8eadc!important;color:#48523a!important}
+.mcq-options .secondary-action,.light .mcq-options .secondary-action,
+.lesson-mode.dark .mcq-options .secondary-action{
+  background:#f2e9dc!important;color:#40382f!important;border:1px solid #d9c9b7!important;
+}
+.mcq-options .secondary-action:hover,.light .mcq-options .secondary-action:hover{
+  background:#ead8ca!important;border-color:#bd8a70!important;
+}
+.mcq-options .secondary-action.selected,.light .mcq-options .secondary-action.selected{
+  background:#e7d2c3!important;color:#613d2d!important;border:2px solid var(--accent)!important;
+}
+.check-item{color:var(--ink)!important}
+.check-item small,.tool-title>span{color:var(--muted-ink)!important}
+.check-circle{border-color:#a99b89!important}
+.check-circle.checked{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.notes-panel textarea{color:var(--ink)!important}
+.notes-panel textarea::placeholder{color:#9a8f80!important}
+.editor-toolbar{background:#ded4c3!important}
+.editor-toolbar button{color:var(--ink)!important}
+.notes-foot{border-color:#d5c9b8!important;color:#81786c!important}
+.lesson-help{color:#8f543e!important}
+.lesson-help small,.lesson-help button{color:#69594a!important}
+.primary-action{background:var(--ink)!important;color:#fffaf0!important;border-color:var(--ink)!important}
+.secondary-action{border-color:#d4c5b2!important}
+@media(max-width:760px){
+ .study-app.lesson-mode{background:#eee7d9!important}
+ .lesson-notes-content{border-radius:16px!important}
+}
