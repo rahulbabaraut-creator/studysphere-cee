@@ -873,21 +873,21 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
   --hub-panel-2:#202127!important;
   --hub-line:#303138!important;
   --hub-muted:#9698a1!important;
-  --hub-text:#e6e6eb!important;
+  --hub-text:#b8b9c0!important;
   --hub-cyan:#aaaab2!important;
   --hub-violet:#aaaab2!important;
   --hub-green:#aaaab2!important;
   background:#101114!important;
-  color:#e6e6eb!important;
+  color:#b8b9c0!important;
 }
 .study-app.dark.dashboard-mode,.study-app.dark.lesson-mode,
 .study-app.dark .app-shell,.study-app.dark .main-content,
 .study-app.dark .dashboard,.study-app.dark .lesson-content{
-  background:#101114!important;color:#e6e6eb!important;
+  background:#101114!important;color:#b8b9c0!important;
 }
 .study-app.dark .rail,.study-app.dark .dash-top,.study-app.dark .lesson-top,
 .study-app.dark .syllabus-panel{
-  background:#141519!important;border-color:#292a30!important;color:#e6e6eb!important;
+  background:#141519!important;border-color:#292a30!important;color:#b8b9c0!important;
 }
 .study-app.dark .course-card,.study-app.dark .chapters-card,.study-app.dark .review-card,
 .study-app.dark .ai-card,.study-app.dark .progress-row,.study-app.dark .page-panel,
@@ -902,7 +902,7 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .concept-flow article,.study-app.dark .formula-strip,
 .study-app.dark .series-method article,.study-app.dark .series-terms b,
 .study-app.dark .cell-theory-diagram>div,.study-app.dark .chat-bubble{
-  background:#191a1f!important;border-color:#303138!important;color:#e6e6eb!important;
+  background:#191a1f!important;border-color:#303138!important;color:#b8b9c0!important;
   box-shadow:none!important;
 }
 .study-app.dark .hub-welcome,.study-app.dark .hub-ai-panel,
@@ -951,7 +951,7 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .dash-links,.study-app.dark .dash-user,.study-app.dark .lesson-top nav button,
 .study-app.dark .lesson-brand,.study-app.dark .subject-menu,.study-app.dark .syllabus-subject,
 .study-app.dark .subchapter,.study-app.dark .syllabus-chapter,.study-app.dark .check-item{
-  color:#a5a6ae!important;
+  color:#85868e!important;
 }
 .study-app.dark .hub-eyebrow,.study-app.dark .hub-text-link,.study-app.dark .hub-subject-foot button,
 .study-app.dark .step-label,.study-app.dark .exam-link,.study-app.dark .topic-compare-row b,
@@ -972,7 +972,7 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .search-input,.study-app.dark .practice-controls select,
 .study-app.dark .note-entry textarea,.study-app.dark .global-search-dialog,
 .study-app.dark .global-search-input{
-  background:#141519!important;color:#e6e6eb!important;border-color:#36373f!important;
+  background:#141519!important;color:#b8b9c0!important;border-color:#36373f!important;
 }
 .study-app.dark input::placeholder,.study-app.dark textarea::placeholder{color:#777982!important;}
 .study-app.dark .cee-important-box,.study-app.dark .teacher-common-mistake,
@@ -994,17 +994,17 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .hub-art-core{border-color:#303138!important;box-shadow:none!important;}
 .study-app.dark .hub-art-sparkle{color:#b9bac1!important;}
 .study-app.dark .feature-image{border-color:#303138!important;}
-.study-app.dark .lesson-heading .lesson-breadcrumb{color:#a5a6ae!important;}
+.study-app.dark .lesson-heading .lesson-breadcrumb{color:#85868e!important;}
 .study-app.dark .lesson-heading .lesson-save,
 .study-app.dark .lesson-heading .word-finder-icon,
 .study-app.dark .lesson-heading .focus-toggle{
   background:#202127!important;color:#e0e0e5!important;border-color:#383941!important;
 }
-.study-app.dark .global-search-dialog{background:#191a1f!important;border-color:#303138!important;color:#e6e6eb!important;}
-.study-app.dark .global-search-result{background:transparent!important;color:#e6e6eb!important;border-color:#303138!important;}
+.study-app.dark .global-search-dialog{background:#191a1f!important;border-color:#303138!important;color:#b8b9c0!important;}
+.study-app.dark .global-search-result{background:transparent!important;color:#b8b9c0!important;border-color:#303138!important;}
 .study-app.dark .global-search-result:hover{background:#24252b!important;}
 .study-app.dark .global-result-icon{background:#25262c!important;color:#c5c5cc!important;}
 .study-app.dark .global-search-heading span,.study-app.dark .global-search-heading p,
 .study-app.dark .global-search-result small,.study-app.dark .global-search-footer,
-.study-app.dark .global-search-empty{color:#a5a6ae!important;}
+.study-app.dark .global-search-empty{color:#85868e!important;}
 .study-app.dark .global-search-heading>button{background:#24252b!important;color:#e0e0e5!important;}
