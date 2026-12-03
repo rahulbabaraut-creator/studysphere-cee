@@ -173,5 +173,78 @@ options:['Human evolution was a straight line with no side branches','Modern hum
 answer:2,
 why:'Human evolution is a branching process. Humans and other living apes share common ancestors; one living ape species did not turn into humans.'
 }
+,'Epithelial tissue: structure, location and function':{
+title:'Epithelial tissue — the body’s covering and lining',
+hook:'Imagine the lining of your mouth, the surface of your skin and the tiny air sacs in your lungs. They are all protected or lined by epithelial tissue, but their cell shapes are adapted to different jobs.',
+explanation:[
+'Epithelial tissue covers body surfaces, lines cavities and forms glands. Its cells are tightly packed with very little extracellular matrix between them. This arrangement creates a continuous sheet that can protect, absorb, secrete or exchange substances.',
+'Epithelial cells show polarity: an apical surface faces a lumen or the outside, while the basal surface is attached to a basement membrane. The basement membrane supports and anchors the epithelium. Epithelial tissue is avascular, so nutrients diffuse from connective tissue underneath.',
+'Classification uses two questions. First, how many layers? Simple epithelium has one layer; stratified epithelium has several layers. Second, what is the shape of the surface cells? Squamous cells are flat, cuboidal cells are cube-like, and columnar cells are taller than they are wide.',
+'Simple squamous epithelium allows rapid diffusion and filtration, for example in alveoli and the lining of blood vessels (endothelium). Simple cuboidal epithelium commonly lines kidney tubules and small ducts, where absorption and secretion occur.',
+'Simple columnar epithelium lines much of the digestive tract and is specialised for absorption and secretion. Cilia may move material along a surface, as in parts of the respiratory tract. Stratified squamous epithelium protects against friction; it occurs in the epidermis (keratinised) and the mouth or oesophagus (non-keratinised).',
+'Glandular epithelium forms glands. Exocrine glands release products through ducts, while endocrine glands release hormones into the surrounding tissue fluid and blood. Goblet cells are unicellular mucus-secreting glands.'
+],
+comparison:[{label:'Simple squamous',value:'One thin layer; diffusion/filtration; alveoli and capillaries'},{label:'Simple cuboidal',value:'Cube-shaped cells; secretion/absorption; kidney tubules'},{label:'Simple columnar',value:'Tall cells; absorption/secretion; intestine'},{label:'Ciliated epithelium',value:'Cilia move material; parts of respiratory tract and oviduct'},{label:'Stratified squamous',value:'Many layers; protection from abrasion; skin, mouth and oesophagus'},{label:'Glandular',value:'Secretion; endocrine and exocrine glands'}],
+analogy:'Think of epithelial tissue as tiles covering a floor. A single thin layer is useful when substances must pass through quickly; many layers make a tougher protective covering.',
+examFocus:'Identify epithelium by layers, cell shape, location and function. Alveoli = simple squamous; kidney tubules = simple cuboidal; intestine = simple columnar; epidermis = keratinised stratified squamous. Epithelium is avascular and rests on a basement membrane.',
+check:'Which epithelial type is best suited for rapid diffusion in the alveoli?',
+options:['Stratified squamous','Simple squamous','Simple cuboidal','Transitional'],answer:1,
+why:'Simple squamous epithelium is only one thin layer of flattened cells, minimising the diffusion distance for gas exchange.'
+}
+,'Connective tissue: structure, location and function':{
+title:'Connective tissue — support, binding and transport',
+hook:'Bone, blood, fat, tendons and the soft tissue beneath your skin look very different. They belong to one broad family because their cells are embedded in an extracellular matrix.',
+explanation:[
+'Connective tissue connects, supports, protects, stores energy and transports substances. Unlike epithelium, it usually contains abundant extracellular matrix. The matrix consists of ground substance and protein fibres, mainly collagen, elastic and reticular fibres.',
+'Cells are scattered through the matrix rather than forming a tightly packed sheet. Fibroblasts produce fibres and ground substance; adipocytes store fat; macrophages engulf particles; mast cells release substances involved in inflammation.',
+'Loose areolar connective tissue fills spaces, wraps organs and binds epithelium to underlying structures. Adipose tissue stores energy, cushions organs and helps insulate the body. Dense regular connective tissue has parallel collagen bundles, making tendons strong in one direction and ligaments able to connect bones.',
+'Cartilage has a firm but flexible matrix and chondrocytes sit in spaces called lacunae. It provides support and reduces friction at joints. Cartilage is avascular, so nutrients diffuse through its matrix. Bone has a hard mineralised matrix containing calcium salts and collagen; osteocytes occupy lacunae and bone supports and protects the body.',
+'Blood is a fluid connective tissue. Its plasma is the liquid matrix; red blood cells transport respiratory gases, white blood cells participate in defence, and platelets help clotting. Lymph is another fluid connective tissue involved in fluid return and immunity.',
+'Classify connective tissue by matrix and function: connective tissue proper (loose and dense), supporting connective tissue (cartilage and bone), and fluid connective tissue (blood and lymph).'
+],
+comparison:[{label:'Areolar',value:'Loose fibres; packing and binding beneath epithelia'},{label:'Adipose',value:'Adipocytes; energy storage, insulation and cushioning'},{label:'Tendon',value:'Dense regular collagen; muscle to bone'},{label:'Ligament',value:'Dense connective tissue; bone to bone'},{label:'Cartilage',value:'Firm flexible matrix; support and smooth joint surfaces'},{label:'Bone',value:'Mineralised matrix; support, protection and mineral storage'},{label:'Blood',value:'Fluid matrix (plasma); transport and defence'}],
+analogy:'The extracellular matrix is like the material between bricks. In bone it is reinforced like concrete; in cartilage it is springy; in blood it is fluid so cells can travel.',
+examFocus:'Tendon connects muscle to bone; ligament connects bone to bone. Cartilage is avascular and contains chondrocytes in lacunae. Bone matrix is mineralised. Blood is connective tissue with plasma as its matrix.',
+check:'Which tissue connects a skeletal muscle to a bone?',
+options:['Ligament','Tendon','Cartilage','Areolar tissue'],answer:1,
+why:'Tendons connect muscle to bone. Ligaments connect one bone to another bone.'
+}
+,'Muscular tissue: types, structure and function':{
+title:'Muscular tissue — specialised for contraction',
+hook:'Your heart beats without conscious effort, your intestine moves food, and your skeletal muscles move your limbs. All rely on cells that can contract.',
+explanation:[
+'Muscular tissue is made of elongated cells called muscle fibres. Their contractile proteins, actin and myosin, interact to generate force. Muscle tissue produces movement, maintains posture, moves substances through organs and generates heat.',
+'Skeletal muscle is usually attached to bones by tendons. Its fibres are long, cylindrical, striated and multinucleate. It is generally under voluntary control, although reflexes can activate it without a deliberate decision.',
+'Cardiac muscle forms the myocardium of the heart. Its cells are striated, branched and usually have one central nucleus. Intercalated discs connect neighbouring cells and help the heart contract in a coordinated rhythm. Cardiac muscle is involuntary.',
+'Smooth muscle occurs in the walls of hollow organs such as the intestine, blood vessels, urinary bladder and uterus. Its cells are spindle-shaped, lack visible striations and usually have one central nucleus. It is involuntary and often contracts slowly for sustained periods.',
+'Do not confuse striation with voluntary control: cardiac muscle is striated but involuntary. Skeletal muscle is striated and usually voluntary; smooth muscle is non-striated and involuntary.',
+'Muscle contraction depends on calcium ions and ATP. In skeletal muscle, a motor neuron signal triggers calcium release inside the fibre; actin and myosin then slide relative to each other, shortening sarcomeres. The filaments themselves do not become shorter.'
+],
+comparison:[{label:'Skeletal',value:'Striated; long cylindrical fibres; many nuclei; usually voluntary; attached to skeleton'},{label:'Cardiac',value:'Striated; branched cells; central nucleus; intercalated discs; involuntary; heart'},{label:'Smooth',value:'Non-striated; spindle-shaped; one nucleus; involuntary; hollow organs'}],
+analogy:'Skeletal muscle is like a team you can usually command, cardiac muscle is an automatic coordinated pump, and smooth muscle is the slow motor in the walls of internal tubes.',
+examFocus:'Cardiac muscle has intercalated discs and is involuntary despite being striated. Skeletal muscle is multinucleate and striated. Smooth muscle is spindle-shaped and non-striated. Actin and myosin are the main contractile proteins.',
+check:'Which muscle tissue is striated but involuntary and has intercalated discs?',
+options:['Smooth','Skeletal','Cardiac','Tendon'],answer:2,
+why:'Cardiac muscle is striated and involuntary. Intercalated discs mechanically and electrically connect cardiac cells.'
+}
+,'Nervous tissue: structure, location and function':{
+title:'Nervous tissue — receiving and transmitting information',
+hook:'When you touch something hot, sensory information travels to the nervous system and signals help coordinate a response. Nervous tissue is specialised for communication.',
+explanation:[
+'Nervous tissue forms the brain, spinal cord and nerves. It contains neurons, which receive and transmit signals, and neuroglia (glial cells), which support, protect, nourish and insulate neurons.',
+'A typical neuron has a cell body (soma) containing the nucleus, dendrites that receive many incoming signals, and an axon that carries an electrical signal away from the cell body toward another cell.',
+'Many axons are surrounded by a myelin sheath, a lipid-rich insulating layer formed by glial cells. In the peripheral nervous system, Schwann cells form myelin; in the central nervous system, oligodendrocytes do. Gaps between myelin segments are nodes of Ranvier, where action potentials are regenerated during saltatory conduction.',
+'Neurons communicate at synapses. At a chemical synapse, an arriving electrical impulse causes neurotransmitter release from the presynaptic terminal. The transmitter crosses the synaptic cleft and binds receptors on the postsynaptic cell.',
+'Neurons can be classified structurally as multipolar, bipolar or unipolar/pseudounipolar. Functionally, sensory neurons carry information toward the central nervous system, motor neurons carry commands toward effectors, and interneurons connect neurons within the CNS.',
+'Neuroglia are not simply “glue”. They maintain the neural environment, form myelin, provide support and participate in defence and repair. They are essential for normal nervous-system function.'
+],
+comparison:[{label:'Cell body',value:'Contains nucleus and most organelles'},{label:'Dendrites',value:'Usually receive incoming signals'},{label:'Axon',value:'Conducts impulses away from the cell body'},{label:'Myelin',value:'Insulates axon and increases conduction speed'},{label:'Synapse',value:'Junction where a neuron communicates with another cell'},{label:'Neuroglia',value:'Support, protect, nourish and insulate neurons'}],
+analogy:'A neuron resembles a communication cable: dendrites are input branches, the cell body integrates information, and the axon carries the output. A synapse is the hand-off point to the next cell.',
+examFocus:'Label neuron: dendrites, soma, nucleus, axon, myelin sheath, nodes of Ranvier and axon terminals. Schwann cells myelinate PNS axons; oligodendrocytes myelinate CNS axons. Chemical synapses use neurotransmitters.',
+check:'Which part of a typical neuron usually carries impulses away from the cell body?',
+options:['Dendrite','Axon','Nucleus','Dendritic spine'],answer:1,
+why:'The axon conducts action potentials away from the soma toward terminals and target cells.'
+}
+
 
 }
