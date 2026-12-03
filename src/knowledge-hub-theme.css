@@ -2529,3 +2529,44 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
   border-left:3px solid var(--hub-accent)!important;
 }
 #root .study-app .lesson-reference{margin-top:18px!important}
+
+
+/* Conversational, exam-focused layout for the Oparin–Haldane lesson only. */
+.study-app .origin-chat-lesson{display:flex;flex-direction:column;gap:28px;max-width:900px;margin:0 auto;padding:8px 0 24px}
+.study-app .origin-chat-section{padding:0 0 24px;border-bottom:1px solid var(--line,#e6e9ef)}
+.study-app .origin-chat-section:last-child{border-bottom:0;padding-bottom:0}
+.study-app .origin-chat-eyebrow{display:block;margin-bottom:9px;color:var(--muted,#788397);font-size:11px;font-weight:800;letter-spacing:.09em}
+.study-app .origin-chat-section h2{margin:0 0 12px;font-size:clamp(20px,2.4vw,27px);line-height:1.2;letter-spacing:-.025em}
+.study-app .origin-chat-section p{max-width:780px;margin:9px 0;line-height:1.72;font-size:15px}
+.study-app .origin-chat-question{padding:13px 16px;border-left:3px solid var(--accent,#6387d7);border-radius:0 10px 10px 0;background:var(--surface-soft,#f3f6fb);font-weight:700}
+.study-app .origin-stage{display:grid;grid-template-columns:34px minmax(0,1fr);gap:13px;margin:16px 0;align-items:start}
+.study-app .origin-stage>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-soft,#edf2fb);color:var(--accent,#5278c6);font-weight:800;font-size:13px}
+.study-app .origin-stage h3{margin:2px 0 5px;font-size:16px}
+.study-app .origin-stage p{margin:0;font-size:14px}
+.study-app .origin-stage small{display:block;margin-top:7px;color:var(--muted,#788397);font-size:12px;line-height:1.5}
+.study-app .origin-sequence,.study-app .origin-memory{display:flex;flex-direction:column;gap:9px;padding:16px 18px;margin-top:18px;border-radius:12px;background:var(--surface-soft,#f3f6fb)}
+.study-app .origin-sequence b,.study-app .origin-memory b{font-size:12px;color:var(--accent,#5278c6);text-transform:uppercase;letter-spacing:.07em}
+.study-app .origin-sequence strong{font-size:15px;line-height:1.6}
+.study-app .origin-exam-alert{display:flex;flex-direction:column;gap:5px;margin:14px 0;padding:15px 17px;border:1px solid color-mix(in srgb,#d49a36 35%,transparent);border-radius:12px;background:color-mix(in srgb,#eab64d 9%,transparent)}
+.study-app .origin-exam-alert>b{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a87519}
+.study-app .origin-exam-alert strong{font-size:16px}
+.study-app .origin-exam-alert span{font-size:13px;line-height:1.5;color:var(--muted,#788397)}
+.study-app .origin-visual-open{margin:14px 0;padding:12px 14px;border:1px solid var(--line,#e6e9ef);border-radius:11px}
+.study-app .origin-visual-open summary{cursor:pointer;font-weight:700;font-size:14px}
+.study-app .origin-diagram-slot{padding:14px 0 3px;color:var(--muted,#788397);font-size:13px}
+.study-app .origin-mini-table,.study-app .origin-revision-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0}
+.study-app .origin-mini-table>div,.study-app .origin-revision-table>div{display:flex;flex-direction:column;gap:4px;padding:11px 13px;border-radius:10px;background:var(--surface-soft,#f3f6fb)}
+.study-app .origin-mini-table b,.study-app .origin-revision-table b{font-size:13px}
+.study-app .origin-mini-table span,.study-app .origin-revision-table span{font-size:13px;color:var(--muted,#788397);line-height:1.45}
+.study-app .origin-question{padding:15px 0;border-bottom:1px solid var(--line,#e6e9ef)}
+.study-app .origin-question:last-child{border-bottom:0}
+.study-app .origin-question>b{display:block;margin-bottom:10px;line-height:1.5}
+.study-app .origin-question .mcq-options{display:grid;gap:7px}
+.study-app .origin-question .secondary-action{width:100%;text-align:left;justify-content:flex-start}
+.study-app .origin-correct,.study-app .origin-incorrect{font-size:13px!important;font-weight:600}
+.study-app .origin-correct{color:#23845b}
+.study-app .origin-incorrect{color:#b66b35}
+.study-app .origin-memory p{margin:0!important;font-size:14px!important;line-height:1.65}
+.study-app.dark .origin-chat-section{border-color:var(--line,#303744)}
+.study-app.dark .origin-chat-question,.study-app.dark .origin-stage>span,.study-app.dark .origin-sequence,.study-app.dark .origin-memory,.study-app.dark .origin-mini-table>div,.study-app.dark .origin-revision-table>div{background:var(--surface-soft,#202733)}
+@media(max-width:640px){.study-app .origin-chat-lesson{gap:22px}.study-app .origin-mini-table,.study-app .origin-revision-table{grid-template-columns:1fr}.study-app .origin-chat-section p{font-size:14px}}
