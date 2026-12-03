@@ -631,4 +631,689 @@ commonMistake:'Do not claim that a catalyst shifts equilibrium or changes K. It 
 memoryLine:'Equilibrium: equal rates. K: products over reactants. Temperature changes K; catalyst does not.'
 }
 
+
+
+// Zoology topic guides: each topic is presented as a short, conversational
+// classroom sequence with its own CEE check question and revision cues.
+type ZoologyGuideSeed = {
+  hook:string;
+  steps:{heading:string;body:string;example?:string;pause?:string}[];
+  check:string; options:string[]; answer:number; why:string;
+  trap:string; memory:string;
+};
+const zoologyGuideSeeds:Record<string,ZoologyGuideSeed>={
+'General characteristics of animal groups':{
+hook:'Before memorising animal phyla, look for the body-plan clues that help us recognise each group.',
+steps:[
+{heading:'Start with the basic body plan',body:'Animals are multicellular, eukaryotic and heterotrophic. Their cells do not have cell walls, and most animals can move at least during one stage of life.'},
+{heading:'Compare symmetry and body layers',body:'Body symmetry may be asymmetrical, radial or bilateral. Animals may be diploblastic, with two embryonic germ layers, or triploblastic, with three. Bilateral animals often show cephalisation: concentration of sense organs and nervous tissue toward the head.'},
+{heading:'Look for the body cavity',body:'Acoelomates lack a body cavity between the gut and body wall; pseudocoelomates have a cavity not fully lined by mesoderm; coelomates have a true coelom lined by mesoderm. Segmentation and the type of skeleton are also useful clues.'}
+],
+check:'Which body cavity is completely lined by mesoderm?',
+options:['Acoelom','Pseudocoelom','True coelom','Gastrovascular cavity'],answer:2,why:'A true coelom is fully lined by mesoderm-derived peritoneum.',
+trap:'Do not identify a phylum using only one feature. Classification uses a combination of symmetry, germ layers, body cavity, segmentation and other characters.',
+memory:'Animal classification clues: symmetry → germ layers → body cavity → segmentation → major organ systems.'
+},
+'Classification from Protozoa to Chordata':{
+hook:'Let us travel through the animal kingdom from simple body organisation to animals with a backbone.',
+steps:[
+{heading:'Invertebrate groups',body:'Traditional school classification begins with protozoans, followed by groups such as Porifera, Cnidaria, Platyhelminthes, Nematoda, Annelida, Arthropoda, Mollusca and Echinodermata. Each group has a distinctive body plan.'},
+{heading:'Notice the major transitions',body:'Porifera have pores and a canal system; cnidarians have stinging cells and radial symmetry; flatworms are dorsoventrally flattened; annelids are segmented; arthropods have jointed appendages and an exoskeleton; molluscs typically have a muscular foot and mantle.'},
+{heading:'Meet the chordates',body:'Chordates possess a notochord, dorsal hollow nerve cord, pharyngeal slits and a post-anal tail at least during some stage. Vertebrates are chordates in which the vertebral column develops around or replaces the notochord.'}
+],
+check:'Which feature is a defining chordate character at some stage of development?',
+options:['Jointed appendages','Notochord','Cnidocytes','Water vascular system'],answer:1,why:'The notochord is one of the defining chordate features.',
+trap:'Not all chordates are vertebrates. Urochordates and cephalochordates are chordates without a vertebral column.',
+memory:'Chordate checklist: notochord, dorsal hollow nerve cord, pharyngeal slits, post-anal tail.'
+},
+'Diagnostic features used in animal classification':{
+hook:'A diagnostic feature is a character that helps you distinguish one animal group from another.',
+steps:[
+{heading:'Use structural clues',body:'Check body symmetry, number of germ layers, segmentation, appendages, skeleton and body cavity. For example, jointed appendages strongly point toward Arthropoda.'},
+{heading:'Use specialised structures',body:'Cnidarians possess cnidocytes; echinoderms have a water vascular system; molluscs usually have a mantle; annelids show metameric segmentation; chordates have a notochord at some developmental stage.'},
+{heading:'Combine clues rather than guessing',body:'A single animal may share a general feature with several groups. Classification becomes reliable when several diagnostic characters agree.'}
+],
+check:'The water vascular system is characteristic of:',
+options:['Mollusca','Annelida','Echinodermata','Arthropoda'],answer:2,why:'The water vascular system is a distinctive feature of echinoderms such as starfish.',
+trap:'Do not confuse an exoskeleton (common in arthropods) with the water vascular system (echinoderms).',
+memory:'Cnidocytes—Cnidaria; jointed legs—Arthropoda; mantle—Mollusca; water vascular system—Echinodermata.'
+},
+'Epithelial tissue: structure, location and function':{
+hook:'Epithelial tissue is the body covering and lining. Its structure changes according to the job it performs.',
+steps:[
+{heading:'Why are epithelial cells packed tightly?',body:'Epithelial cells form continuous sheets with very little extracellular matrix. They rest on a basement membrane and are usually avascular, receiving nutrients by diffusion from underlying tissues.'},
+{heading:'Match shape and layers to function',body:'Squamous cells are thin for diffusion; cuboidal cells often perform secretion and absorption; columnar cells commonly absorb or secrete. Simple epithelium has one layer, while stratified epithelium has several layers for protection.'},
+{heading:'Recognise special forms',body:'Ciliated epithelium moves material along a surface, such as mucus in parts of the respiratory tract. Glandular epithelium is specialised for secretion. Transitional epithelium stretches in the urinary bladder.'}
+],
+check:'Which epithelium is best suited for rapid diffusion in the alveoli?',
+options:['Stratified squamous','Simple squamous','Simple cuboidal','Transitional'],answer:1,why:'A single thin layer of squamous cells provides a short diffusion distance.',
+trap:'Do not mix up simple and stratified: simple means one cell layer; stratified means multiple layers.',
+memory:'Squamous—thin exchange; cuboidal—secretion/absorption; columnar—absorption/secretion; stratified—protection.'
+},
+'Connective tissue: structure, location and function':{
+hook:'Connective tissue is the body’s support and transport network. Unlike epithelium, it usually has abundant extracellular matrix.',
+steps:[
+{heading:'Understand the matrix',body:'Connective tissue contains cells scattered in an extracellular matrix made of ground substance and fibres. Collagen provides tensile strength, elastic fibres allow stretch, and reticular fibres form delicate supporting networks.'},
+{heading:'Compare the main types',body:'Loose connective tissue fills spaces and supports organs. Dense connective tissue forms tendons and ligaments. Adipose stores energy and insulates; cartilage provides flexible support; bone provides rigid support and mineral storage.'},
+{heading:'Why is blood included?',body:'Blood is a fluid connective tissue. Its matrix is plasma, and its formed elements include red blood cells, white blood cells and platelets. It transports gases, nutrients, wastes and immune components.'}
+],
+check:'Which connective tissue connects muscle to bone?',
+options:['Ligament','Tendon','Cartilage','Adipose tissue'],answer:1,why:'Tendons connect muscle to bone; ligaments connect bone to bone.',
+trap:'Tendon and ligament are often swapped in MCQs: tendon = muscle to bone; ligament = bone to bone.',
+memory:'Connective tissue = cells + matrix. Tendon joins muscle/bone; ligament joins bone/bone.'
+},
+'Muscular tissue: types, structure and function':{
+hook:'Muscle tissue converts chemical energy into force. The three types differ in appearance, control and location.',
+steps:[
+{heading:'Skeletal muscle',body:'Skeletal muscle fibres are long, cylindrical, striated and usually multinucleate. They are generally under voluntary control and attach to bones to produce movement and maintain posture.'},
+{heading:'Cardiac muscle',body:'Cardiac muscle is striated but involuntary. Its branched cells usually have one central nucleus and connect through intercalated discs, helping the heart contract in a coordinated way.'},
+{heading:'Smooth muscle',body:'Smooth muscle cells are spindle-shaped, non-striated and involuntary. They occur in walls of hollow organs such as the intestine, blood vessels and urinary bladder.'}
+],
+check:'Which muscle tissue contains intercalated discs?',
+options:['Skeletal','Smooth','Cardiac','Tendon'],answer:2,why:'Intercalated discs connect cardiac muscle cells and support coordinated contraction.',
+trap:'Striated does not automatically mean voluntary: cardiac muscle is striated but involuntary.',
+memory:'Skeletal—striated voluntary; cardiac—striated involuntary with discs; smooth—non-striated involuntary.'
+},
+'Nervous tissue: structure, location and function':{
+hook:'Nervous tissue is the body’s rapid communication system. It receives information, processes it and sends signals.',
+steps:[
+{heading:'Meet the neuron',body:'A neuron has a cell body containing the nucleus, dendrites that receive signals, and an axon that carries impulses away. Many axons are covered by myelin, which helps electrical signals travel faster.'},
+{heading:'Understand the supporting cells',body:'Neuroglia support, nourish, protect and maintain the environment around neurons. They do not simply act as spare neurons; they perform essential support functions.'},
+{heading:'Follow the direction of a signal',body:'A typical pathway is dendrite → cell body → axon → axon terminal. At a chemical synapse, neurotransmitters cross the synaptic cleft and bind receptors on the next cell.'}
+],
+check:'Which part of a neuron usually carries impulses away from the cell body?',
+options:['Dendrite','Axon','Nucleus','Synaptic cleft'],answer:1,why:'The axon conducts impulses away from the cell body toward its terminals.',
+trap:'Dendrites generally receive input; the axon carries output away from the cell body.',
+memory:'Dendrites receive → cell body integrates → axon sends.'
+},
+'Plasmodium: habitat and structure':{
+hook:'Plasmodium is a protozoan parasite that causes malaria. To understand the disease, first identify where it lives and how it is organised.',
+steps:[
+{heading:'Where is it found?',body:'Plasmodium is an intracellular parasite. In humans, it first develops in liver cells and then infects red blood cells. The female Anopheles mosquito is the vector and the definitive host, where sexual reproduction occurs.'},
+{heading:'Recognise the parasite',body:'Plasmodium is a unicellular eukaryote with a complex life cycle. Important forms include the sporozoite, merozoite, ring-form trophozoite, schizont and gametocytes.'},
+{heading:'Connect structure to disease',body:'Merozoites invade red blood cells and multiply. Rupture of infected cells releases parasites and inflammatory substances, contributing to recurring fever episodes and anaemia.'}
+],
+check:'Which mosquito transmits human malaria?',
+options:['Male Anopheles','Female Anopheles','Female Aedes','Male Culex'],answer:1,why:'Female Anopheles mosquitoes take blood meals and transmit Plasmodium.',
+trap:'The mosquito is the definitive host because sexual reproduction occurs in it; humans are the intermediate host.',
+memory:'Malaria: Plasmodium; vector = female Anopheles; sexual phase = mosquito.'
+},
+'Plasmodium life cycle and types of malaria':{
+hook:'The malaria life cycle alternates between a human and a female Anopheles mosquito. Follow the stages in order.',
+steps:[
+{heading:'The mosquito introduces sporozoites',body:'During a bite, an infected female Anopheles can inject sporozoites into a human. They travel to the liver and enter hepatocytes.'},
+{heading:'Liver stage then red-cell stage',body:'In liver cells, parasites multiply and release merozoites. These enter red blood cells and pass through ring, trophozoite and schizont stages. Red-cell rupture releases more merozoites and contributes to fever.'},
+{heading:'The cycle returns to the mosquito',body:'Some parasites become male and female gametocytes. Another mosquito ingests them; fertilisation and further development occur in the mosquito, eventually producing sporozoites that reach its salivary glands.'}
+],
+check:'Which Plasmodium stage is taken up by a mosquito from an infected human?',
+options:['Sporozoite','Gametocyte','Merozoite','Liver schizont'],answer:1,why:'The mosquito ingests gametocytes from the blood; sexual reproduction then occurs in the mosquito.',
+trap:'Sporozoites infect humans; gametocytes are ingested by mosquitoes.',
+memory:'Human bite: sporozoite. Mosquito blood meal: gametocytes.'
+},
+'Earthworm (Pheretima): morphology':{
+hook:'Pheretima is a segmented annelid. Its external body features are useful identification clues in practical and CEE questions.',
+steps:[
+{heading:'Look at the body plan',body:'The earthworm has an elongated, cylindrical, bilaterally symmetrical and metamerically segmented body. A moist skin helps cutaneous respiration, so the animal must remain in a suitably moist environment.'},
+{heading:'Find the important external landmarks',body:'The clitellum is a thick glandular band involved in cocoon formation. The mouth is anterior and the anus is posterior. Tiny setae on most segments help grip the soil during movement.'},
+{heading:'Understand movement',body:'Circular muscles lengthen and thin body segments; longitudinal muscles shorten and thicken them. Setae anchor parts of the body while waves of contraction move the worm forward.'}
+],
+check:'Which structure helps in cocoon formation in earthworm?',
+options:['Clitellum','Typhlosole','Nephridium','Setae'],answer:0,why:'The clitellum secretes material involved in forming the cocoon.',
+trap:'Setae help in locomotion; the clitellum is reproductive and forms the cocoon.',
+memory:'Earthworm: segmented body, moist skin, setae for grip, clitellum for cocoon.'
+},
+'Earthworm: body systems and physiology':{
+hook:'The earthworm is a useful model for studying how simple organ systems work together.',
+steps:[
+{heading:'Digestion and circulation',body:'Food passes through the mouth, buccal cavity, pharynx, oesophagus, crop, gizzard and intestine. The crop stores food; the muscular gizzard grinds it. A closed circulatory system distributes materials.'},
+{heading:'Respiration and excretion',body:'There are no specialised lungs. Oxygen and carbon dioxide diffuse across the moist body surface. Nephridia are excretory organs that help remove nitrogenous wastes and regulate water and salts.'},
+{heading:'Nervous and reproductive systems',body:'A cerebral ganglion and ventral nerve cord coordinate responses. Earthworms are hermaphrodites, but cross-fertilisation generally occurs; the clitellum helps form a cocoon.'}
+],
+check:'Which organ grinds food in an earthworm?',
+options:['Crop','Gizzard','Intestine','Pharynx'],answer:1,why:'The muscular gizzard mechanically grinds food.',
+trap:'Crop stores food; gizzard grinds food. They have different functions.',
+memory:'Crop = storage; gizzard = grinding; nephridia = excretion; moist skin = gas exchange.'
+},
+'Earthworm: economic importance':{
+hook:'Earthworms are more than soil animals. Their activities improve soil structure and support agriculture.',
+steps:[
+{heading:'They engineer the soil',body:'Burrowing loosens and aerates soil, improves water infiltration and helps roots grow. Their movement mixes organic matter through soil layers.'},
+{heading:'They recycle nutrients',body:'Earthworms feed on decomposing organic material. Their casts contain processed organic matter and nutrients that can improve soil fertility.'},
+{heading:'Vermicomposting',body:'In vermicomposting, selected earthworms help convert biodegradable organic waste into nutrient-rich compost. Moisture, aeration, suitable temperature and non-toxic feed material are important.'}
+],
+check:'The conversion of organic waste into compost using earthworms is called:',
+options:['Biomagnification','Vermicomposting','Pasteurisation','Nitrification'],answer:1,why:'Vermicomposting uses earthworms to process biodegradable organic waste.',
+trap:'Earthworms improve soil physically and biologically; do not describe them as plant parasites.',
+memory:'Earthworms: aerate soil, mix organic matter, recycle nutrients, support vermicomposting.'
+},
+'Frog (Rana): morphology':{
+hook:'A frog is an amphibian adapted for life in water and on land. Its external features reveal both lifestyles.',
+steps:[
+{heading:'Identify the body regions',body:'The body is divided into head and trunk, with no distinct neck or tail in the adult. The skin is thin, moist and glandular, supporting cutaneous respiration.'},
+{heading:'Notice the limbs and senses',body:'The forelimbs are shorter and typically have four digits; the powerful hindlimbs have five webbed digits for jumping and swimming. Eyes and external nares are prominent, and a tympanum detects sound vibrations.'},
+{heading:'Understand colour and protection',body:'Dorsal colour often helps camouflage the frog, while the ventral surface is generally lighter. The moist skin is delicate and must not dry out.'}
+],
+check:'Which feature helps a frog swim efficiently?',
+options:['Webbed hind feet','Dry scales','Jointed antennae','Shell'],answer:0,why:'Webbing between the hind toes increases the surface area for pushing against water.',
+trap:'Frogs are amphibians with moist skin, not reptiles with dry keratinised scales.',
+memory:'Frog: moist skin, four-digit forelimb, five-digit webbed hindlimb, tympanum.'
+},
+'Frog: body systems and physiology':{
+hook:'A frog coordinates breathing, circulation, digestion and movement across aquatic and terrestrial environments.',
+steps:[
+{heading:'Breathing in more than one way',body:'Adult frogs can exchange gases through the skin, the buccopharyngeal lining and the lungs. The relative contribution of each route depends on activity and environmental conditions.'},
+{heading:'A three-chambered heart',body:'The adult frog heart has two atria and one ventricle. It has double circulation, but oxygen-rich and oxygen-poor blood can mix to some extent in the single ventricle.'},
+{heading:'Digestion, excretion and reproduction',body:'Food passes through the alimentary canal, with the stomach and intestine digesting and absorbing nutrients. Adult frogs generally excrete nitrogenous waste mainly as urea on land. Fertilisation is usually external and eggs are laid in water.'}
+],
+check:'How many chambers are present in an adult frog heart?',
+options:['Two','Three','Four','Five'],answer:1,why:'The adult frog heart has two atria and one ventricle.',
+trap:'Do not confuse a frog’s three-chambered heart with the four-chambered heart of birds and mammals.',
+memory:'Frog heart = 2 atria + 1 ventricle; respiration = skin + buccopharyngeal lining + lungs.'
+},
+'Digestive system: alimentary canal and digestive glands':{
+hook:'The digestive system is a processing line: food is taken in, broken down, absorbed and the undigested residue is removed.',
+steps:[
+{heading:'Trace the alimentary canal',body:'Food travels through mouth, pharynx, oesophagus, stomach, small intestine, large intestine, rectum and anus. Each region has a specialised role in mechanical or chemical digestion, absorption or elimination.'},
+{heading:'Meet the accessory glands',body:'Salivary glands release saliva; the liver produces bile; the gallbladder stores and concentrates bile; and the pancreas releases digestive enzymes and bicarbonate into the small intestine.'},
+{heading:'Where does most absorption happen?',body:'The small intestine has folds, villi and microvilli that greatly increase surface area. Most nutrient absorption occurs here, while the large intestine mainly absorbs water and electrolytes and houses gut microbes.'}
+],
+check:'Which organ produces bile?',
+options:['Gallbladder','Liver','Pancreas','Stomach'],answer:1,why:'The liver produces bile; the gallbladder stores and concentrates it.',
+trap:'The gallbladder stores bile but does not produce it.',
+memory:'Liver makes bile; gallbladder stores it; pancreas supplies enzymes and bicarbonate.'
+},
+'Physiology of digestion':{
+hook:'Digestion turns large food molecules into small absorbable units. Follow what happens to each nutrient.',
+steps:[
+{heading:'Carbohydrates and proteins',body:'Salivary amylase begins starch digestion in the mouth. Pancreatic amylase and brush-border enzymes continue it in the small intestine. Protein digestion begins mainly in the stomach with pepsin and continues with pancreatic and intestinal peptidases.'},
+{heading:'Fats need help from bile',body:'Bile salts emulsify large fat globules into smaller droplets, increasing the surface area for pancreatic lipase. Lipid digestion products are absorbed by intestinal cells and packaged for transport, largely through lymph as chylomicrons.'},
+{heading:'Absorption completes the process',body:'Glucose and amino acids enter blood capillaries in intestinal villi and travel through the hepatic portal circulation to the liver. Most long-chain lipids enter lacteals before reaching the bloodstream.'}
+],
+check:'Which enzyme mainly digests fats in the small intestine?',
+options:['Pepsin','Pancreatic lipase','Salivary amylase','Maltase'],answer:1,why:'Pancreatic lipase breaks triglycerides into smaller lipid products.',
+trap:'Bile emulsifies fats but is not an enzyme and does not chemically digest them.',
+memory:'Amylase—starch; pepsin—protein; lipase—fat; bile—emulsification.'
+},
+'Respiratory organs and mechanics of breathing':{
+hook:'Breathing moves air; respiration at the cellular level releases energy. First, understand the route air follows.',
+steps:[
+{heading:'Follow the air pathway',body:'Air passes through the nose, pharynx, larynx, trachea, bronchi, bronchioles and finally the alveoli. The conducting passages warm, humidify and filter air; alveoli are the main gas-exchange surfaces.'},
+{heading:'Inspiration',body:'During quiet inspiration, the diaphragm contracts and flattens, while external intercostal muscles lift the ribs. Thoracic volume increases, pressure inside the lungs falls below atmospheric pressure, and air flows inward.'},
+{heading:'Expiration',body:'During quiet expiration, the diaphragm and external intercostals relax. Elastic recoil reduces thoracic volume, raises alveolar pressure and moves air outward. Forced expiration recruits additional muscles.'}
+],
+check:'During quiet inspiration, what happens to thoracic volume?',
+options:['It decreases','It increases','It remains unchanged','It becomes zero'],answer:1,why:'Diaphragm contraction expands the thoracic cavity, allowing air to enter.',
+trap:'Air flows from higher pressure to lower pressure. Do not say the lungs actively pull air in without a pressure difference.',
+memory:'Inspiration: volume up, pressure down, air in. Quiet expiration: recoil, pressure up, air out.'
+},
+'Gas exchange, transport and regulation of respiration':{
+hook:'The lungs exchange gases, blood transports them, and the nervous system adjusts breathing to meet the body’s needs.',
+steps:[
+{heading:'Exchange at the alveoli',body:'Oxygen diffuses from alveolar air into pulmonary capillary blood because its partial pressure is higher in the alveoli. Carbon dioxide diffuses in the opposite direction. Thin walls and a large surface area make exchange efficient.'},
+{heading:'Transport oxygen and carbon dioxide',body:'Most oxygen is carried bound to haemoglobin in red blood cells. Most carbon dioxide is transported as bicarbonate ions in plasma, with smaller amounts dissolved or bound to proteins.'},
+{heading:'Control the breathing rhythm',body:'Respiratory centres in the brainstem regulate ventilation. Chemoreceptors respond especially to changes in carbon dioxide-related pH, as well as oxygen in certain conditions, adjusting the rate and depth of breathing.'}
+],
+check:'In what form is most carbon dioxide transported in blood?',
+options:['As bicarbonate ions','Bound to oxygen','As solid carbonate','Only dissolved gas'],answer:0,why:'Most carbon dioxide is converted to bicarbonate for transport in plasma.',
+trap:'Most oxygen travels bound to haemoglobin; most carbon dioxide travels as bicarbonate.',
+memory:'O₂ mostly on haemoglobin; CO₂ mostly as bicarbonate; brainstem controls ventilation.'
+},
+'Concept of respiratory disorders':{
+hook:'Respiratory disorders can affect airways, lung tissue, gas exchange or the control of breathing.',
+steps:[
+{heading:'Obstructive airway problems',body:'Asthma involves reversible airway narrowing and inflammation, often with bronchial hyper-responsiveness. Chronic obstructive pulmonary disease (COPD) includes persistent airflow limitation, commonly associated with long-term exposure to tobacco smoke or other harmful particles.'},
+{heading:'Infections and gas-exchange damage',body:'Pneumonia is infection-related inflammation of lung tissue, which can fill alveoli with fluid or inflammatory material. Tuberculosis can damage lung tissue and is caused by Mycobacterium tuberculosis.'},
+{heading:'Think about the mechanism',body:'A disorder may narrow airways, reduce lung elasticity, thicken the diffusion barrier or reduce the available surface area. These changes can make ventilation or oxygen transfer less effective.'}
+],
+check:'Asthma primarily involves:',
+options:['Airway inflammation and narrowing','Loss of kidney filtration','Destruction of red blood cells','Failure of insulin secretion'],answer:0,why:'Asthma causes airway inflammation, bronchoconstriction and variable airflow limitation.',
+trap:'Do not treat every respiratory disorder as the same disease: asthma, COPD, pneumonia and tuberculosis have different causes and mechanisms.',
+memory:'Asthma—variable airway narrowing; COPD—persistent airflow limitation; pneumonia—inflamed alveoli; TB—bacterial infection.'
+},
+'Heart, cardiac cycle, cardiac output and heartbeat':{
+hook:'The heart is a muscular pump. To understand it, follow one heartbeat as blood enters, chambers contract and valves close.',
+steps:[
+{heading:'Trace the route of blood',body:'Deoxygenated blood enters the right atrium from the venae cavae, passes to the right ventricle and goes to the lungs through the pulmonary artery. Oxygenated blood returns to the left atrium through pulmonary veins, enters the left ventricle and leaves through the aorta.'},
+{heading:'Understand the cardiac cycle',body:'Atrial systole pushes blood into the ventricles. Ventricular systole ejects blood into the pulmonary artery and aorta. During joint diastole, chambers relax and refill. Valves prevent backflow and create the familiar heart sounds when they close.'},
+{heading:'Calculate cardiac output',body:'Cardiac output is the volume pumped by one ventricle per minute. It equals heart rate multiplied by stroke volume. If heart rate rises or stroke volume rises, cardiac output generally increases.'}
+],
+check:'Cardiac output equals:',
+options:['Heart rate × stroke volume','Blood pressure × pulse','Stroke volume ÷ heart rate','Respiratory rate × tidal volume'],answer:0,why:'Cardiac output is the amount pumped per beat multiplied by beats per minute.',
+trap:'Pulmonary artery carries deoxygenated blood from the right ventricle; pulmonary veins carry oxygenated blood to the left atrium.',
+memory:'CO = HR × SV. Right heart → lungs; left heart → body.'
+},
+'Arterial and venous systems, blood groups and blood pressure':{
+hook:'Blood vessels form a transport network. Their structure matches the pressure and direction of blood flow.',
+steps:[
+{heading:'Arteries versus veins',body:'Arteries carry blood away from the heart and generally have thicker, more elastic walls to withstand higher pressure. Veins return blood to the heart, have thinner walls and often contain valves that help prevent backflow.'},
+{heading:'Capillaries exchange materials',body:'Capillaries have very thin walls, allowing exchange of gases, nutrients and wastes between blood and tissues. Arterioles help regulate resistance and distribution of blood flow.'},
+{heading:'Blood groups and pressure',body:'The ABO system depends on A and B antigens on red blood cells and corresponding antibodies in plasma. The Rh system commonly refers to the D antigen. Blood pressure is recorded as systolic over diastolic pressure and reflects arterial pressure during ventricular contraction and relaxation.'}
+],
+check:'Which vessels usually contain valves to help prevent backflow?',
+options:['Arteries','Veins','Capillaries','Arterioles'],answer:1,why:'Many veins, especially in the limbs, contain valves to assist return of blood to the heart.',
+trap:'Artery means away from the heart, not necessarily oxygenated. The pulmonary artery is the key exception to the usual oxygen rule.',
+memory:'Arteries go away; veins return; capillaries exchange. ABO = A/B antigens; Rh = D antigen.'
+},
+'Concept of cardiovascular disorders':{
+hook:'Cardiovascular disorders affect the heart or blood vessels. Their causes often involve pressure, blood flow or damage to vessel walls.',
+steps:[
+{heading:'Hypertension',body:'Hypertension is persistently elevated arterial blood pressure. Over time it increases the workload on the heart and can damage blood vessels and organs such as the brain, kidneys and eyes.'},
+{heading:'Atherosclerosis and coronary disease',body:'Atherosclerosis involves plaque buildup in arterial walls. If coronary arteries are narrowed or blocked, the heart muscle may receive insufficient oxygen, causing angina or a heart attack.'},
+{heading:'Understand stroke and prevention concepts',body:'A stroke occurs when blood supply to part of the brain is interrupted by blockage or bleeding. Major modifiable risk factors include smoking, unhealthy diet, inactivity, hypertension and diabetes.'}
+],
+check:'Atherosclerosis is best described as:',
+options:['Plaque buildup in arterial walls','Infection of the heart valves only','Low blood glucose','Failure of the alveoli'],answer:0,why:'Atherosclerosis involves lipid-rich plaque formation in arterial walls.',
+trap:'A heart attack affects heart muscle due to reduced coronary blood flow; a stroke affects the brain due to interrupted cerebral blood supply.',
+memory:'Hypertension = high pressure; atherosclerosis = arterial plaque; heart attack = coronary blockage; stroke = brain blood supply problem.'
+},
+'Excretory organs and urine formation':{
+hook:'The urinary system removes metabolic wastes while carefully controlling water, salts and blood pH.',
+steps:[
+{heading:'Meet the urinary organs',body:'The kidneys filter blood and form urine. Urine travels through the ureters to the urinary bladder, where it is stored, and leaves through the urethra.'},
+{heading:'The nephron is the working unit',body:'Filtration occurs at the glomerulus into Bowman’s capsule. Selective reabsorption returns useful substances and much of the water to blood. Tubular secretion moves additional substances from blood into the tubule.'},
+{heading:'Concentrate and release urine',body:'The loop of Henle and collecting duct help establish and use an osmotic gradient to concentrate urine. Antidiuretic hormone increases water reabsorption in collecting ducts, reducing urine volume.'}
+],
+check:'Where does ultrafiltration of blood begin?',
+options:['Collecting duct','Glomerulus','Ureter','Urinary bladder'],answer:1,why:'Blood is filtered across the glomerular capillaries into Bowman’s capsule.',
+trap:'Filtration is not the same as reabsorption: filtration moves fluid into the nephron; reabsorption returns useful substances to blood.',
+memory:'Urine formation: filtration → selective reabsorption → tubular secretion.'
+},
+'Concept of renal disorders':{
+hook:'Renal disorders affect filtration, fluid balance, electrolyte control or the kidney’s ability to remove wastes.',
+steps:[
+{heading:'Kidney stones',body:'Renal calculi are solid deposits that form when substances in urine crystallise. They may cause severe pain or obstruct urine flow, depending on their size and location.'},
+{heading:'Nephritis and kidney failure',body:'Nephritis refers to inflammation of kidney structures. Chronic kidney disease involves persistent loss of kidney function; severe failure can allow wastes and excess fluid to accumulate in the body.'},
+{heading:'Connect symptoms to kidney function',body:'When filtration and regulation are impaired, blood pressure, fluid volume, electrolytes and acid-base balance may be affected. Urine tests and blood measurements help assess kidney function.'}
+],
+check:'A major function impaired in kidney failure is:',
+options:['Blood filtration and regulation','Bile production','Air conduction','Visual accommodation'],answer:0,why:'Kidneys filter blood and regulate water, electrolytes and acid-base balance.',
+trap:'Kidneys do more than make urine: they regulate blood pressure, electrolytes, pH and contribute to red-cell production through erythropoietin.',
+memory:'Kidney functions: remove wastes, balance water/salts, regulate pH and blood pressure, produce erythropoietin.'
+},
+'Central, peripheral and autonomic nervous systems':{
+hook:'The nervous system has a control centre and communication pathways. Let us sort the divisions before learning their functions.',
+steps:[
+{heading:'Central nervous system',body:'The CNS consists of the brain and spinal cord. It receives information, integrates it and coordinates responses. The brain handles complex processing; the spinal cord also carries signals and coordinates many reflexes.'},
+{heading:'Peripheral nervous system',body:'The PNS includes nerves and ganglia outside the CNS. Sensory pathways carry information toward the CNS, while motor pathways carry commands to muscles and glands.'},
+{heading:'Somatic and autonomic control',body:'The somatic nervous system mainly controls skeletal muscle. The autonomic nervous system regulates smooth muscle, cardiac muscle and glands; it includes sympathetic and parasympathetic divisions with often opposing effects.'}
+],
+check:'Which division mainly regulates cardiac muscle and smooth muscle?',
+options:['Somatic','Autonomic','Central only','Sensory only'],answer:1,why:'The autonomic nervous system regulates involuntary functions of cardiac muscle, smooth muscle and glands.',
+trap:'The sympathetic division is not simply “bad” and parasympathetic “good”; they coordinate different physiological states.',
+memory:'CNS = brain + spinal cord; PNS = nerves; autonomic = involuntary organ control.'
+},
+'Nerve impulse':{
+hook:'A nerve impulse is an electrical change across a neuron membrane that travels along the axon.',
+steps:[
+{heading:'Resting membrane potential',body:'At rest, a neuron has a negative interior relative to the outside. Ion gradients and selective membrane permeability maintain this resting potential; the sodium-potassium pump helps maintain the gradients.'},
+{heading:'Depolarisation and repolarisation',body:'When threshold is reached, voltage-gated sodium channels open and sodium enters, causing depolarisation. Sodium channels then inactivate and potassium channels open; potassium leaves, helping repolarise the membrane.'},
+{heading:'How the signal travels',body:'Local currents bring the next axon segment to threshold. In myelinated axons, action potentials are regenerated at nodes of Ranvier, so the impulse appears to jump from node to node; this is saltatory conduction.'}
+],
+check:'Which ion mainly enters during the depolarisation phase of a typical neuronal action potential?',
+options:['Sodium','Potassium','Calcium only','Chloride only'],answer:0,why:'Voltage-gated sodium channels open and sodium enters during depolarisation.',
+trap:'Depolarisation is mainly sodium entry; repolarisation is mainly potassium exit.',
+memory:'Na⁺ in = depolarisation; K⁺ out = repolarisation; myelin speeds conduction.'
+},
+'Sense organs: eye and ear':{
+hook:'The eye detects light; the ear detects sound and helps maintain balance. Both convert physical stimuli into nerve signals.',
+steps:[
+{heading:'How the eye focuses light',body:'Light passes through the cornea, aqueous humour, pupil, lens and vitreous humour before reaching the retina. The iris controls pupil size, while the lens changes shape for accommodation.'},
+{heading:'Rods and cones',body:'Rods are highly sensitive in dim light and support monochromatic vision. Cones function best in brighter light and provide colour vision and high visual acuity. The fovea has a high density of cones.'},
+{heading:'How the ear works',body:'The pinna collects sound; the tympanic membrane vibrates; ossicles transmit vibrations to the oval window; cochlear hair cells convert mechanical movement into nerve signals. The vestibular apparatus detects head movement and supports balance.'}
+],
+check:'Which retinal photoreceptors are mainly responsible for colour vision?',
+options:['Rods','Cones','Bipolar cells','Ganglion cells'],answer:1,why:'Cones support colour vision and detailed vision in brighter light.',
+trap:'Rods are more sensitive in dim light; cones provide colour vision and sharper detail.',
+memory:'Rods = dim light; cones = colour/detail. Cochlea = hearing; vestibular apparatus = balance.'
+},
+'Endocrine glands, hormones and related disorders':{
+hook:'The endocrine system sends chemical messages through blood. A hormone acts only on cells that have suitable receptors.',
+steps:[
+{heading:'Compare endocrine and exocrine glands',body:'Endocrine glands are ductless and release hormones into interstitial fluid and blood. Exocrine glands release products through ducts onto surfaces or into cavities.'},
+{heading:'Know the major hormone sources',body:'The pituitary coordinates several endocrine functions; thyroid hormones influence metabolism; parathyroid hormone regulates calcium; pancreatic insulin and glucagon regulate blood glucose; adrenal hormones support stress responses and salt balance.'},
+{heading:'Link hormone imbalance to disorders',body:'Insufficient insulin or reduced insulin action contributes to diabetes mellitus. Excess thyroid hormone can cause hyperthyroidism, while deficiency can cause hypothyroidism. Excess growth hormone in adults can cause acromegaly.'}
+],
+check:'Which hormone lowers blood glucose by promoting uptake and storage?',
+options:['Glucagon','Insulin','Adrenaline','Thyroxine'],answer:1,why:'Insulin lowers blood glucose by promoting uptake and storage of nutrients.',
+trap:'Insulin lowers blood glucose; glucagon raises it. They have opposing roles in glucose regulation.',
+memory:'Insulin ↓ glucose; glucagon ↑ glucose; thyroxine regulates metabolic rate; PTH ↑ blood calcium.'
+},
+'Reproductive organs and gametogenesis':{
+hook:'The reproductive system produces gametes and supports fertilisation. Gametogenesis uses meiosis to reduce chromosome number.',
+steps:[
+{heading:'Male reproductive pathway',body:'Testes produce sperm in seminiferous tubules. Sperm mature in the epididymis, travel through the vas deferens and enter the urethra. Accessory glands add fluids that form semen.'},
+{heading:'Female reproductive organs',body:'Ovaries produce ova and hormones. The oviduct transports the ovum and is the usual site of fertilisation. The uterus supports embryo implantation and development; the vagina receives sperm and serves as the birth canal.'},
+{heading:'Compare spermatogenesis and oogenesis',body:'Spermatogenesis produces four functional haploid sperm from one primary spermatocyte. Oogenesis typically produces one large functional ovum and polar bodies because cytoplasm is divided unequally.'}
+],
+check:'Where does fertilisation usually occur in humans?',
+options:['Uterus','Oviduct (fallopian tube)','Vagina','Ovary surface'],answer:1,why:'Fertilisation usually occurs in the ampullary region of the oviduct.',
+trap:'The ovary releases the secondary oocyte; fertilisation usually occurs in the oviduct, not in the uterus.',
+memory:'Testis makes sperm; ovary makes ova; fertilisation usually occurs in the oviduct.'
+},
+'Ovarian cycle and menstrual cycle':{
+hook:'The ovarian and uterine cycles are coordinated by hormones. Track the changes from one menstrual period to the next.',
+steps:[
+{heading:'Follicular phase and menstruation',body:'At the start of the cycle, FSH supports development of ovarian follicles. Oestrogen from developing follicles helps rebuild the uterine endometrium after menstruation.'},
+{heading:'Ovulation',body:'A surge in luteinising hormone triggers ovulation, the release of a secondary oocyte from the dominant follicle. In a typical 28-day cycle this is often near day 14, but actual timing varies.'},
+{heading:'Luteal and secretory phase',body:'After ovulation, the corpus luteum secretes progesterone and some oestrogen. Progesterone maintains a secretory endometrium. If pregnancy does not occur, the corpus luteum regresses, hormone levels fall and menstruation begins.'}
+],
+check:'Which hormone surge triggers ovulation?',
+options:['FSH','LH','Progesterone','Prolactin'],answer:1,why:'A surge in luteinising hormone triggers ovulation.',
+trap:'Day 14 is an approximate example for a 28-day cycle, not a fixed date for every person.',
+memory:'FSH grows follicles; oestrogen rebuilds endometrium; LH surge = ovulation; progesterone maintains it.'
+},
+'Typhoid':{
+hook:'Typhoid is a systemic bacterial infection spread mainly through contaminated food and water.',
+steps:[
+{heading:'Identify the causative organism',body:'Typhoid fever is caused by Salmonella enterica serovar Typhi, a bacterium adapted to humans. It spreads by the faecal–oral route when food or water is contaminated.'},
+{heading:'Understand the disease pattern',body:'The infection can cause prolonged fever, headache, weakness and abdominal symptoms. Some people become chronic carriers, allowing the organism to spread even when they feel well.'},
+{heading:'Prevention is the key public-health idea',body:'Safe drinking water, sanitation, handwashing, food hygiene and vaccination reduce risk. Antibiotic treatment is selected by clinicians according to local resistance patterns.'}
+],
+check:'Typhoid is caused by:',
+options:['Vibrio cholerae','Salmonella Typhi','Mycobacterium tuberculosis','Plasmodium falciparum'],answer:1,why:'Salmonella enterica serovar Typhi causes typhoid fever.',
+trap:'Typhoid and cholera are both often water-associated, but their causative bacteria are different.',
+memory:'Typhoid = Salmonella Typhi; faecal–oral transmission; sanitation and vaccination help prevent it.'
+},
+'Tuberculosis (TB)':{
+hook:'Tuberculosis is an infectious disease most often affecting the lungs, but it can involve other organs.',
+steps:[
+{heading:'Know the bacterium and transmission',body:'TB is caused by Mycobacterium tuberculosis. It usually spreads through airborne particles released by a person with infectious pulmonary TB when they cough, speak or sing.'},
+{heading:'Latent infection versus active disease',body:'In latent TB infection, the immune system contains the bacteria and the person has no symptoms and is not infectious. Active TB causes disease; symptoms may include persistent cough, fever, night sweats, fatigue and weight loss.'},
+{heading:'Diagnosis and prevention',body:'Evaluation may use clinical assessment, chest imaging and laboratory tests of sputum or other samples. Treatment requires a combination of antibiotics for an extended period; completing the prescribed course helps prevent resistance.'}
+],
+check:'Which organism causes tuberculosis?',
+options:['Salmonella Typhi','Mycobacterium tuberculosis','Vibrio cholerae','Candida albicans'],answer:1,why:'Mycobacterium tuberculosis is the causative bacterium.',
+trap:'TB is usually airborne, unlike typhoid and cholera, which are commonly transmitted through contaminated food or water.',
+memory:'TB = Mycobacterium tuberculosis; airborne spread; latent and active infection are different.'
+},
+'HIV infection':{
+hook:'HIV is a virus that attacks immune-system cells. Understanding its target helps explain why untreated infection weakens immunity.',
+steps:[
+{heading:'What does HIV target?',body:'HIV mainly infects CD4 T lymphocytes, which coordinate immune responses. It uses reverse transcriptase to make DNA from its RNA genome and integrates viral DNA into the host cell genome.'},
+{heading:'HIV and AIDS are not identical terms',body:'HIV is the virus and infection. AIDS is the advanced stage of HIV infection, defined by severe immune suppression or particular opportunistic infections and conditions.'},
+{heading:'Testing, treatment and prevention',body:'Antiretroviral therapy suppresses viral replication and allows immune function to recover. Prevention includes safer practices, screened blood, sterile medical equipment and appropriate preventive medicines when indicated.'}
+],
+check:'Which immune cells are the main target of HIV?',
+options:['Red blood cells','CD4 T lymphocytes','Platelets','Neutrophils only'],answer:1,why:'HIV primarily infects CD4 T lymphocytes, central coordinators of immune responses.',
+trap:'HIV infection does not automatically mean a person has AIDS; AIDS is the advanced stage.',
+memory:'HIV targets CD4 cells; reverse transcriptase makes DNA from RNA; ART suppresses viral replication.'
+},
+'Cholera':{
+hook:'Cholera is an acute intestinal infection in which a bacterial toxin causes severe watery diarrhoea and fluid loss.',
+steps:[
+{heading:'Find the cause and route',body:'Cholera is caused by Vibrio cholerae and is usually acquired by ingesting contaminated water or food. Poor sanitation allows the organism to spread.'},
+{heading:'Why does diarrhoea become severe?',body:'Cholera toxin alters signalling in intestinal epithelial cells, increasing chloride secretion and reducing sodium absorption. Water follows electrolytes into the intestinal lumen, producing profuse watery diarrhoea.'},
+{heading:'Understand the public-health response',body:'The immediate priority is replacing water and electrolytes, commonly with oral rehydration solution; severe cases may need intravenous fluids. Safe water, sanitation, hygiene and vaccination help prevent outbreaks.'}
+],
+check:'Cholera is caused by:',
+options:['Vibrio cholerae','Salmonella Typhi','Shigella dysenteriae','HIV'],answer:0,why:'Vibrio cholerae produces the toxin responsible for cholera.',
+trap:'The dangerous feature is rapid dehydration from fluid loss, not invasion of the bloodstream by the bacteria.',
+memory:'Cholera = Vibrio cholerae; contaminated water; toxin-driven watery diarrhoea; rehydration saves lives.'
+},
+'Influenza':{
+hook:'Influenza is a contagious respiratory illness caused by influenza viruses. Its surface proteins help explain infection and variation.',
+steps:[
+{heading:'Know the virus',body:'Influenza viruses are enveloped viruses with segmented, negative-sense single-stranded RNA genomes. Types A and B cause most seasonal epidemics in humans.'},
+{heading:'How it spreads and changes',body:'The virus spreads mainly through respiratory particles. Antigenic drift results from gradual mutations; antigenic shift is a major change associated with reassortment of genome segments and can occur in influenza A.'},
+{heading:'Prevention and control',body:'Seasonal vaccination is updated to target expected circulating strains. Hand hygiene, staying home when ill and good ventilation help reduce spread. Antiviral medicines may be used in selected cases.'}
+],
+check:'Antigenic shift in influenza A is mainly associated with:',
+options:['Reassortment of genome segments','Loss of the viral envelope only','Bacterial conjugation','Formation of spores'],answer:0,why:'Influenza A has a segmented genome, allowing reassortment and major antigenic change.',
+trap:'Drift is gradual mutation; shift is a major change often due to reassortment.',
+memory:'Influenza: segmented RNA; drift = gradual; shift = reassortment and major change.'
+},
+'Hepatitis':{
+hook:'Hepatitis means inflammation of the liver. Several different viruses can cause it, and their transmission routes are not all the same.',
+steps:[
+{heading:'Compare the major viral types',body:'Hepatitis A and E commonly spread by the faecal–oral route, often through contaminated food or water. Hepatitis B, C and D are mainly transmitted through blood or certain body fluids; hepatitis D requires hepatitis B virus to replicate.'},
+{heading:'Acute and chronic infection',body:'Some viral hepatitis infections resolve, while hepatitis B and C can become chronic and cause progressive liver damage, cirrhosis or liver cancer. Yellowing of skin and eyes may occur because bilirubin accumulates.'},
+{heading:'Prevention depends on the virus',body:'Safe water and sanitation reduce hepatitis A and E transmission. Vaccines are available for hepatitis A and B; preventing hepatitis B also prevents hepatitis D. Blood screening and sterile equipment reduce blood-borne transmission.'}
+],
+check:'Which hepatitis virus requires hepatitis B virus for its life cycle?',
+options:['HAV','HCV','HDV','HEV'],answer:2,why:'Hepatitis D virus depends on hepatitis B surface antigen.',
+trap:'Do not group all hepatitis viruses under one transmission route: A/E are usually faecal–oral; B/C/D are mainly blood/body-fluid associated.',
+memory:'A and E—faecal–oral; B, C and D—mainly blood/body fluids; D needs B.'
+},
+'Candidiasis':{
+hook:'Candidiasis is an infection caused by Candida yeasts, which can normally live on the body without causing disease.',
+steps:[
+{heading:'Meet the organism',body:'Candida albicans is a common cause of candidiasis. It is a yeast-like fungus that can exist as budding yeast cells and, under some conditions, filamentous forms.'},
+{heading:'Why can overgrowth occur?',body:'Changes in normal microbial communities, immune suppression, certain medicines and local conditions can allow Candida to overgrow. Infection may affect the mouth, skin, genital area or, in serious cases, the bloodstream.'},
+{heading:'Classify the infection',body:'Superficial candidiasis affects mucosal surfaces or skin. Invasive candidiasis is a serious infection involving blood or internal organs, usually in people with major risk factors or healthcare exposure.'}
+],
+check:'Candida albicans belongs to which group?',
+options:['Bacteria','Fungi','Protozoa','Viruses'],answer:1,why:'Candida is a yeast, which is a fungus.',
+trap:'Candida is a fungus, not a bacterium. Antibiotics do not directly kill fungi and can sometimes disturb normal flora.',
+memory:'Candidiasis = Candida yeast; opportunistic overgrowth; superficial or invasive disease.'
+},
+'Innate and acquired immunity':{
+hook:'The immune system has a rapid general defence and a slower, highly specific defence that can remember previous encounters.',
+steps:[
+{heading:'Innate immunity acts first',body:'Innate immunity includes physical barriers such as skin and mucous membranes, chemical defences, phagocytic cells, natural killer cells, inflammation and complement. It responds rapidly and recognises broad patterns.'},
+{heading:'Acquired immunity is specific',body:'Adaptive immunity involves B lymphocytes and T lymphocytes. B cells can become plasma cells that secrete antibodies; T cells coordinate responses or kill infected cells. The first response is usually slower than a later response.'},
+{heading:'Memory improves future responses',body:'Memory B and T cells remain after an infection or vaccination. On re-exposure to the same antigen, the immune response is usually faster and stronger.'}
+],
+check:'Which type of immunity produces immunological memory?',
+options:['Innate only','Adaptive (acquired)','Physical barrier only','Inflammation only'],answer:1,why:'Adaptive immunity produces antigen-specific memory cells.',
+trap:'Innate immunity is fast and broad; adaptive immunity is specific and develops memory.',
+memory:'Innate = immediate, broad; adaptive = specific, B/T cells, memory.'
+},
+'Antigens and antibodies':{
+hook:'An antigen is recognised by the immune system; an antibody is a protein made by B-cell-derived plasma cells that binds a specific antigen.',
+steps:[
+{heading:'What is an antigen?',body:'An antigen is a molecule or molecular structure that can be specifically recognised by antibodies or immune receptors. Small recognised regions are called epitopes.'},
+{heading:'Understand antibody structure',body:'An antibody is a Y-shaped immunoglobulin made of two heavy and two light chains. Variable regions bind antigen; constant regions help determine antibody class and interact with immune components.'},
+{heading:'Connect binding to defence',body:'Antibodies can neutralise toxins or viruses, clump particles, mark pathogens for phagocytosis and activate complement. Different antibody classes have different roles and locations.'}
+],
+check:'Which cells secrete large amounts of antibodies?',
+options:['Plasma cells','Red blood cells','Platelets','Neurons'],answer:0,why:'Activated B lymphocytes can differentiate into plasma cells that secrete antibodies.',
+trap:'Antigens and antibodies are not the same: antigen is the target; antibody is a specific binding protein.',
+memory:'Antigen = recognised target; antibody = Y-shaped immunoglobulin made by plasma cells.'
+},
+'Vaccines: live attenuated, inactivated and toxoid':{
+hook:'Vaccines train the immune system to recognise a threat before a person encounters the disease-causing form.',
+steps:[
+{heading:'Live attenuated vaccines',body:'These contain a weakened form of a pathogen that can usually replicate to a limited extent without causing disease in healthy people. They often produce strong, long-lasting immune responses but are unsuitable for some immunocompromised people.'},
+{heading:'Inactivated vaccines',body:'These contain pathogens that have been killed or inactivated so they cannot replicate. They are generally safer for immunocompromised people but may require multiple doses or boosters.'},
+{heading:'Toxoid vaccines',body:'A toxoid is a bacterial toxin that has been inactivated so it cannot cause its toxic effect but can still stimulate immunity against the toxin. Tetanus and diphtheria vaccines are classic examples.'}
+],
+check:'A toxoid vaccine is designed to generate immunity against:',
+options:['A bacterial toxin','A parasite egg','A human chromosome','A fungal spore only'],answer:0,why:'Toxoid vaccines use an inactivated toxin to stimulate protective antitoxin immunity.',
+trap:'Toxoid vaccines target toxins, not the whole organism directly.',
+memory:'Live attenuated = weakened living pathogen; inactivated = killed pathogen; toxoid = inactivated toxin.'
+},
+'Tissue and organ transplantation':{
+hook:'Transplantation replaces damaged tissue or an organ with healthy donor material. The major biological challenge is immune compatibility.',
+steps:[
+{heading:'Know the transplant types',body:'Autografts use tissue from the same person; isografts occur between genetically identical individuals; allografts occur between different members of the same species; xenografts cross species.'},
+{heading:'Why can rejection occur?',body:'The immune system may recognise donor antigens, especially HLA molecules, as foreign. T cells and antibodies can contribute to graft rejection, so matching and immunosuppressive medicines are important.'},
+{heading:'Balance benefit and risk',body:'Transplantation can restore essential function, but recipients need monitoring for rejection, infection and medicine side effects. Donor screening and careful tissue matching improve outcomes.'}
+],
+check:'A transplant between two unrelated humans is usually a:',
+options:['Autograft','Allograft','Xenograft','Isograft'],answer:1,why:'An allograft is transferred between genetically different members of the same species.',
+trap:'Allograft = same species, genetically different; xenograft = different species.',
+memory:'Auto = self; iso = identical; allo = same species, different genetics; xeno = different species.'
+},
+'In-vitro fertilization (IVF)':{
+hook:'IVF is an assisted reproductive technology in which fertilisation occurs outside the body under controlled laboratory conditions.',
+steps:[
+{heading:'Prepare and collect',body:'Ovarian stimulation may support development of multiple follicles. Mature oocytes are collected, and sperm is prepared for fertilisation.'},
+{heading:'Fertilisation in the laboratory',body:'An oocyte and sperm are brought together in a laboratory dish, or a sperm may be injected into an oocyte using intracytoplasmic sperm injection. Fertilised eggs are monitored as embryos develop.'},
+{heading:'Embryo transfer',body:'An embryo may be transferred into the uterus. Implantation, if it occurs, takes place in the uterine lining. IVF can help with several causes of infertility, but success varies with age and medical factors.'}
+],
+check:'In IVF, where does fertilisation occur?',
+options:['Inside the uterus','Outside the body in a laboratory','Inside the ovary','Inside the cervix'],answer:1,why:'The egg and sperm are brought together outside the body in laboratory conditions.',
+trap:'Fertilisation occurs in the laboratory; embryo transfer is a later step into the uterus.',
+memory:'IVF sequence: ovarian stimulation → egg collection → fertilisation → embryo culture → embryo transfer.'
+},
+'Amniocentesis':{
+hook:'Amniocentesis is a prenatal diagnostic procedure that examines cells and substances in amniotic fluid.',
+steps:[
+{heading:'What is sampled?',body:'A clinician uses ultrasound guidance to collect a small sample of amniotic fluid from around the developing fetus. The fluid contains fetal cells and biochemical substances.'},
+{heading:'What can it help detect?',body:'Laboratory analysis can identify certain chromosomal or genetic conditions and may assess selected fetal conditions. It is a diagnostic test, unlike screening tests that estimate probability.'},
+{heading:'Understand the limitations',body:'Amniocentesis is invasive and carries a small risk of complications, so it is offered with counselling when clinically appropriate. It does not test for every possible condition.'}
+],
+check:'Amniocentesis involves sampling:',
+options:['Amniotic fluid','Maternal bone marrow','Placental blood only','Cerebrospinal fluid'],answer:0,why:'The procedure collects amniotic fluid surrounding the fetus.',
+trap:'Amniocentesis is diagnostic, not a routine method for selecting fetal sex or a replacement for all prenatal screening.',
+memory:'Amniocentesis = ultrasound-guided amniotic fluid sample for selected prenatal diagnosis.'
+},
+'Transgenic animals':{
+hook:'A transgenic animal carries a deliberately introduced gene from another source in its genetic material.',
+steps:[
+{heading:'What makes an animal transgenic?',body:'A transgene is introduced into an animal genome using genetic engineering. If it is incorporated into cells that contribute to reproduction, it may be inherited by offspring.'},
+{heading:'Why are transgenic animals made?',body:'They can help researchers study gene function and human disease, produce useful biological molecules, or investigate traits such as growth and disease resistance.'},
+{heading:'Consider ethics and biosafety',body:'Genetic modification requires assessment of animal welfare, environmental effects, food safety where relevant and responsible containment. A transgenic organism is not simply an organism exposed to a medicine.'}
+],
+check:'A transgenic animal is one that:',
+options:['Has an introduced foreign gene in its genome','Has no DNA','Is always a hybrid species','Cannot reproduce'],answer:0,why:'Transgenic animals carry an introduced gene in their genetic material.',
+trap:'Transgenic means genetically engineered with introduced DNA; it does not mean merely cross-bred.',
+memory:'Transgenic animal = introduced gene; uses include research and production of biological products.'
+},
+'Dairy and beverage microbes':{
+hook:'Microorganisms are useful in food production because their enzymes transform sugars and other ingredients into desired products.',
+steps:[
+{heading:'Milk fermentation',body:'Lactic acid bacteria such as Lactobacillus and Streptococcus thermophilus ferment lactose into lactic acid. The falling pH changes milk proteins and helps produce yoghurt and fermented dairy foods.'},
+{heading:'Cheese and other fermented foods',body:'Different starter cultures and ripening microbes create the texture and flavour of cheeses. Specific bacteria and moulds are selected for particular products.'},
+{heading:'Beverage production',body:'Yeasts such as Saccharomyces cerevisiae ferment sugars to ethanol and carbon dioxide. In bread-making carbon dioxide raises dough; in some beverages fermentation products are retained.'}
+],
+check:'Which microorganism is commonly used in bread and many beverage fermentations?',
+options:['Saccharomyces cerevisiae','Plasmodium vivax','Mycobacterium tuberculosis','Amoeba proteus'],answer:0,why:'Saccharomyces cerevisiae is a yeast used for alcoholic fermentation and bread-making.',
+trap:'Lactic acid bacteria are central to yoghurt; yeast is central to alcoholic fermentation and bread rising.',
+memory:'Lactobacillus / Streptococcus → yoghurt; Saccharomyces → ethanol + CO₂.'
+},
+'Sewage and drinking-water treatment':{
+hook:'Water treatment removes physical, chemical and biological contaminants to protect public health and aquatic environments.',
+steps:[
+{heading:'Drinking-water treatment',body:'A typical treatment train may include screening, coagulation and flocculation, sedimentation, filtration and disinfection. The exact process depends on the source-water quality.'},
+{heading:'Why disinfect?',body:'Disinfection reduces disease-causing microorganisms. Chlorination is widely used because it can provide a residual disinfectant in distribution systems; ultraviolet light and ozone are other methods.'},
+{heading:'Sewage treatment',body:'Primary treatment removes settleable solids. Secondary biological treatment uses microbes to break down organic matter, often in activated-sludge systems or biofilters. Further treatment may remove nutrients and pathogens before discharge or reuse.'}
+],
+check:'Which stage commonly uses microorganisms to break down organic matter in sewage?',
+options:['Secondary treatment','Screening only','Coagulation only','Storage only'],answer:0,why:'Secondary treatment uses microbial communities to degrade organic pollutants.',
+trap:'Drinking-water treatment and sewage treatment have different goals, although both may include filtration and disinfection.',
+memory:'Sewage: primary = physical solids removal; secondary = biological breakdown; tertiary = advanced polishing.'
+},
+'Biocontrol agents':{
+hook:'Biological control uses living organisms or their products to reduce pests and pathogens, often lowering dependence on chemical pesticides.',
+steps:[
+{heading:'Natural enemies control pests',body:'Predators, parasitoids and pathogens can suppress pest populations. For example, ladybird beetles feed on aphids, while some parasitic wasps develop in insect pests.'},
+{heading:'Microbial biocontrol',body:'Bacillus thuringiensis produces proteins toxic to certain insect larvae. Some fungi and viruses also infect specific pests and can be used as biological control agents.'},
+{heading:'Use the right organism carefully',body:'Effective biocontrol depends on host specificity, environmental conditions and ecological monitoring. Introducing a non-native control organism without assessment can create unintended ecological problems.'}
+],
+check:'Bacillus thuringiensis is used mainly as a:',
+options:['Biological insect control agent','Human vaccine','Nitrogen-fixing crop only','Fungal pathogen'],answer:0,why:'Bt produces insecticidal proteins that affect susceptible insect larvae.',
+trap:'Biocontrol is not automatically risk-free; specificity and ecological impact must be assessed.',
+memory:'Biocontrol: predators, parasitoids and pathogens; Bt is a well-known microbial insecticide.'
+},
+'Animal behaviour: reflex actions, taxis and migration':{
+hook:'Animal behaviour can be a rapid response, a directional movement or a seasonal journey. These terms describe different patterns.',
+steps:[
+{heading:'Reflex actions are rapid responses',body:'A reflex is a fast, automatic response to a stimulus. A reflex arc commonly includes a receptor, sensory neuron, integration centre, motor neuron and effector.'},
+{heading:'Taxis is directed movement',body:'Taxis is movement toward or away from a stimulus. Positive phototaxis means movement toward light; negative geotaxis means movement against gravity.'},
+{heading:'Migration is longer-distance movement',body:'Migration is regular movement between regions, often linked to breeding, food availability or seasonal conditions. It can involve navigation using environmental cues and inherited behavioural programmes.'}
+],
+check:'Movement of an organism toward light is called:',
+options:['Negative phototaxis','Positive phototaxis','Reflex action','Hibernation'],answer:1,why:'Positive phototaxis is directed movement toward a light source.',
+trap:'A reflex is a rapid automatic response; taxis is directed movement relative to a stimulus; migration is longer-distance movement.',
+memory:'Reflex = automatic response; taxis = directed movement; migration = seasonal or regular long-distance movement.'
+},
+'Air, water and soil pollution; pesticides':{
+hook:'Pollution occurs when substances or energy enter the environment at levels that harm organisms or disrupt ecosystems.',
+steps:[
+{heading:'Air and water pollution',body:'Air pollutants include particulate matter, nitrogen oxides, sulfur dioxide and ground-level ozone. Water pollution can involve pathogens, nutrients, toxic chemicals, plastics and sediment.'},
+{heading:'Soil pollution and pesticides',body:'Soil can be contaminated by heavy metals, industrial waste and persistent chemicals. Pesticides help control pests but may harm non-target organisms, persist in ecosystems or move through food webs.'},
+{heading:'Understand bioaccumulation and biomagnification',body:'Bioaccumulation is the build-up of a substance within an organism over time. Biomagnification is an increase in concentration at higher trophic levels for certain persistent substances.'}
+],
+check:'An increase in concentration of a persistent pollutant at higher trophic levels is:',
+options:['Biodegradation','Biomagnification','Nitrogen fixation','Eutrophication'],answer:1,why:'Biomagnification describes increasing concentration through successive trophic levels.',
+trap:'Bioaccumulation occurs within an organism; biomagnification occurs across trophic levels.',
+memory:'Pollution affects air, water and soil; bioaccumulation = within organism; biomagnification = up food chain.'
+},
+'Aquatic, terrestrial and volant adaptations':{
+hook:'Adaptations are inherited features that improve survival or reproduction in a particular environment.',
+steps:[
+{heading:'Aquatic adaptations',body:'Aquatic animals may have streamlined bodies, fins or flippers, buoyancy adaptations and mechanisms for extracting dissolved oxygen. Fish gills provide a large surface area for gas exchange in water.'},
+{heading:'Terrestrial adaptations',body:'Land animals need support against gravity, protection against water loss and ways to breathe air. Limbs, waterproof coverings, internal fertilisation in many groups and efficient excretory systems are examples.'},
+{heading:'Volant adaptations',body:'Flying animals often have wings, reduced body mass and strong flight muscles. Birds have feathers and lightweight skeletal features; bats have a flight membrane supported by elongated digits.'}
+],
+check:'Which feature is especially associated with flight in birds?',
+options:['Feathers','Water vascular system','Mantle','Nephridia only'],answer:0,why:'Feathers form the flight surface and also provide insulation and display functions.',
+trap:'Adaptations are not deliberate changes made because an individual needs them; they evolve across generations through heritable variation and selection.',
+memory:'Aquatic—streamlining and gills; terrestrial—support and water conservation; volant—wings and flight specialisations.'
+},
+'Biodiversity and conservation biology':{
+hook:'Biodiversity is the variety of life. Conservation biology studies how to protect species, genes and ecosystems.',
+steps:[
+{heading:'Three levels of biodiversity',body:'Genetic diversity is variation within a species; species diversity is the variety and relative abundance of species; ecosystem diversity is the variety of habitats and ecological communities.'},
+{heading:'Why biodiversity matters',body:'Biodiversity supports ecosystem functions such as pollination, nutrient cycling, soil formation, water purification and resilience. It also has cultural, scientific, economic and intrinsic value.'},
+{heading:'Conservation approaches',body:'In-situ conservation protects species in their natural habitats, such as national parks and reserves. Ex-situ conservation protects components of biodiversity outside natural habitats, such as seed banks, botanical gardens and captive breeding programmes.'}
+],
+check:'Conservation of a species within its natural habitat is called:',
+options:['Ex-situ conservation','In-situ conservation','Artificial selection','Domestication'],answer:1,why:'In-situ conservation protects organisms in their natural ecosystems.',
+trap:'National parks are in-situ; seed banks and zoos are ex-situ conservation approaches.',
+memory:'Biodiversity levels: genetic, species, ecosystem. In-situ = natural habitat; ex-situ = outside habitat.'
+},
+'Protected areas and biodiversity hotspots':{
+hook:'Protected areas conserve habitats and species, while biodiversity hotspots identify regions with exceptional endemism and high threat.',
+steps:[
+{heading:'What is a protected area?',body:'Protected areas are geographically defined places managed for long-term conservation. National parks, wildlife reserves and conservation areas are examples, with rules varying by category and country.'},
+{heading:'What makes a biodiversity hotspot?',body:'A hotspot must have at least 1,500 endemic vascular plant species and must have lost at least 70 percent of its original natural vegetation. The concept highlights places with high irreplaceability and threat.'},
+{heading:'Why does this matter in Nepal?',body:'Nepal spans major ecological zones and supports diverse habitats, from lowland forests to high mountains. Protected landscapes help conserve wildlife corridors, watersheds and threatened species.'}
+],
+check:'A biodiversity hotspot must have lost at least what proportion of its original natural vegetation?',
+options:['10%','30%','50%','70%'],answer:3,why:'The hotspot criterion includes at least 70 percent loss of original natural vegetation.',
+trap:'High species richness alone is not enough to qualify as a hotspot; endemism and habitat loss criteria both matter.',
+memory:'Hotspot criteria: ≥1,500 endemic vascular plants and ≥70% original habitat loss.'
+},
+'Ramsar sites and IUCN categories':{
+hook:'Wetlands and threatened-species categories are two important tools for conservation planning.',
+steps:[
+{heading:'Ramsar sites protect wetlands',body:'The Ramsar Convention is an international agreement focused on the conservation and wise use of wetlands. Wetlands support water birds, fish, flood regulation, water purification and livelihoods.'},
+{heading:'IUCN categories describe extinction risk',body:'The IUCN Red List uses categories such as Least Concern, Near Threatened, Vulnerable, Endangered, Critically Endangered, Extinct in the Wild and Extinct, alongside Data Deficient and Not Evaluated.'},
+{heading:'Use the categories accurately',body:'Vulnerable, Endangered and Critically Endangered are threatened categories. A Ramsar designation identifies an internationally important wetland; it is not an IUCN extinction-risk category for a species.'}
+],
+check:'Which three IUCN categories are collectively called threatened?',
+options:['LC, NT and DD','VU, EN and CR','EW, EX and NE','NT, LC and EX'],answer:1,why:'Vulnerable, Endangered and Critically Endangered are the threatened categories.',
+trap:'Ramsar is about wetlands; IUCN Red List categories assess species extinction risk.',
+memory:'Threatened = VU + EN + CR. Ramsar = internationally important wetlands.'
+},
+'Endangered species of Nepal':{
+hook:'Nepal’s varied habitats support distinctive wildlife, but habitat loss, poaching, conflict and environmental change threaten some species.',
+steps:[
+{heading:'Recognise threatened wildlife',body:'Species of conservation concern in Nepal include the Bengal tiger, greater one-horned rhinoceros, snow leopard, red panda, wild water buffalo and gharial. Their habitats range from Terai grasslands and wetlands to high mountain forests.'},
+{heading:'Understand the main threats',body:'Major pressures include habitat fragmentation, illegal wildlife trade, human–wildlife conflict, invasive species, pollution and climate change. Different species face different combinations of threats.'},
+{heading:'Connect conservation with action',body:'Protected areas, habitat corridors, anti-poaching work, community forestry, wetland protection and local participation support conservation. Monitoring populations helps assess whether actions are effective.'}
+],
+check:'Which of these is strongly associated with high-altitude Himalayan habitats in Nepal?',
+options:['Snow leopard','Gharial','Gangetic dolphin only','One-horned rhinoceros'],answer:0,why:'Snow leopards inhabit high mountain ecosystems of the Himalaya.',
+trap:'Do not mix species and habitats: rhinos are associated with Terai grasslands and wetlands; snow leopards with high mountains.',
+memory:'Nepal conservation examples: tiger and rhino—Terai; snow leopard—high Himalaya; red panda—temperate mountain forests.'
+}
+};
+
+for (const [topic, guide] of Object.entries(zoologyGuideSeeds)) {
+  if (!topicLessons[topic]) {
+    topicLessons[topic] = {
+      title: topic,
+      hook: guide.hook,
+      explanation: guide.steps.map(step => step.body),
+      comparison: guide.steps.map((step, index) => ({label:step.heading, value:step.body})),
+      analogy: guide.memory,
+      examFocus: guide.trap,
+      check: guide.check,
+      options: guide.options,
+      answer: guide.answer,
+      why: guide.why
+    };
+  }
+  if (!teacherLessons[topic]) {
+    teacherLessons[topic] = {
+      sections: guide.steps,
+      commonMistake: guide.trap,
+      memoryLine: guide.memory
+    };
+  }
+}
+
 };
