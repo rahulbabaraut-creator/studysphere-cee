@@ -2073,3 +2073,72 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 .study-app.dark .ss-ai-bubble :not(pre)>code{background:#3b4655}
 .study-app.dark .ss-ai-bubble th,.study-app.dark .ss-ai-bubble td{border-color:#536174}
 .study-app.dark .ss-ai-bubble a{color:#a9c8ef}
+
+
+/* Editorial reading experience: warm paper, clear hierarchy and visible study progress. */
+#root .study-app .reading-header{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  gap:24px!important;padding:30px 32px 28px!important;margin:0 0 22px!important;
+  border:1px solid var(--ss-border)!important;border-radius:18px!important;
+  background:linear-gradient(125deg,var(--ss-surface) 0%,var(--ss-surface) 72%,var(--ss-surface-2,#edf0e7) 100%)!important;
+  box-shadow:0 12px 34px rgba(48,57,43,.055)!important;
+}
+#root .study-app .reading-heading-copy{min-width:0;max-width:760px}
+#root .study-app .reading-header .lesson-breadcrumb{display:flex;align-items:center;gap:7px;margin-bottom:18px;font-size:12px;letter-spacing:.025em}
+#root .study-app .reading-kicker,.reading-eyebrow{
+  display:flex;align-items:center;gap:8px;color:var(--ss-accent,#647b5d);
+  font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase
+}
+#root .study-app .reading-kicker-dot{width:7px;height:7px;border-radius:50%;background:#8caa78;box-shadow:0 0 0 4px rgba(140,170,120,.14)}
+#root .study-app .reading-header h1{
+  margin:9px 0 9px!important;max-width:760px;font-family:'Newsreader',Georgia,serif!important;
+  font-size:clamp(29px,3.2vw,43px)!important;line-height:1.08!important;letter-spacing:-.035em!important;
+  color:var(--ss-heading)!important
+}
+#root .study-app .reading-heading-subtitle{max-width:690px;margin:0!important;font-size:14px;line-height:1.7;color:var(--ss-muted)!important}
+#root .study-app .reading-meta{display:flex;flex-wrap:wrap;gap:9px 17px;margin-top:18px;color:var(--ss-muted);font-size:11px}
+#root .study-app .reading-meta span{display:inline-flex;align-items:center;gap:6px}
+#root .study-app .reading-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;flex-shrink:0;max-width:290px}
+#root .study-app .reading-actions .lesson-save{min-height:37px;border-radius:9px!important;padding:8px 11px!important;font-size:11px!important}
+#root .study-app .reading-actions .reading-mode-toggle{background:var(--ss-surface-2,#edf0e7)!important;border-color:var(--ss-border)!important;color:var(--ss-body)!important}
+#root .study-app .reading-actions .reading-mode-toggle.is-active{background:#e5eddf!important;border-color:#a9bea0!important;color:#405d3e!important}
+#root .study-app .reading-actions .reading-complete.is-complete{background:#e5eddf!important;border-color:#a9bea0!important;color:#405d3e!important}
+#root .study-app .reading-progress-card{
+  margin:0 0 34px;padding:18px 20px 15px;border:1px solid var(--ss-border);
+  border-radius:13px;background:var(--ss-surface);box-shadow:0 5px 18px rgba(48,57,43,.035)
+}
+#root .study-app .reading-progress-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#root .study-app .reading-progress-top>div{display:grid;gap:5px}
+#root .study-app .reading-progress-top b{font-size:13px;color:var(--ss-heading);font-weight:700}
+#root .study-app .reading-progress-top>strong{font-family:'Newsreader',Georgia,serif;font-size:25px;color:var(--ss-accent,#647b5d)}
+#root .study-app .reading-progress-track{height:6px;margin:13px 0 9px;border-radius:20px;overflow:hidden;background:var(--ss-border)}
+#root .study-app .reading-progress-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#819b72,#b4c59d);transition:width .45s ease}
+#root .study-app .reading-progress-bottom{display:flex;justify-content:space-between;gap:10px;color:var(--ss-muted);font-size:10px}
+#root .study-app .reading-revision-note{display:flex;align-items:flex-start;gap:10px;margin:-16px 0 30px;padding:12px 15px;border:1px solid #d5e0cd;border-radius:10px;background:#f0f5eb;color:#526b49;font-size:12px;line-height:1.55}
+#root .study-app .reading-revision-note svg{flex-shrink:0;margin-top:1px}
+#root .study-app .reading-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 19px;padding-bottom:15px;border-bottom:1px solid var(--ss-border)}
+#root .study-app .reading-section-heading h2{margin:5px 0 0;font-family:'Newsreader',Georgia,serif;font-size:27px;line-height:1.1;color:var(--ss-heading)}
+#root .study-app .reading-section-number{padding-bottom:3px;color:var(--ss-muted);font-size:10px;font-weight:800;letter-spacing:.12em}
+#root .study-app .reading-revision-mode .lesson-key-highlight{background:#e5eddf!important;color:#395b35!important;border-bottom:2px solid #9bb38e!important;border-radius:3px;padding:0 2px;font-weight:700}
+#root .study-app .reading-revision-mode .cee-important-box{outline:2px solid rgba(133,160,113,.18);outline-offset:3px}
+#root .study-app .reading-revision-mode .step-label{color:#557b4d!important}
+#root .study-app.dark .reading-header{background:linear-gradient(125deg,var(--ss-surface),#30392e)!important;box-shadow:none!important}
+#root .study-app.dark .reading-actions .reading-mode-toggle.is-active,
+#root .study-app.dark .reading-actions .reading-complete.is-complete{background:#354631!important;border-color:#627c58!important;color:#dce9d3!important}
+#root .study-app.dark .reading-revision-note{background:#303c2d;border-color:#4b6244;color:#d1e0c8}
+#root .study-app.dark .reading-revision-mode .lesson-key-highlight{background:#394b34!important;color:#e0edd7!important;border-color:#809c72!important}
+@media(max-width:900px){
+  #root .study-app .reading-header{padding:23px 22px!important;flex-direction:column}
+  #root .study-app .reading-actions{justify-content:flex-start;max-width:none}
+}
+@media(max-width:560px){
+  #root .study-app .reading-header{padding:20px 17px!important;border-radius:13px!important}
+  #root .study-app .reading-header h1{font-size:29px!important}
+  #root .study-app .reading-heading-subtitle{font-size:13px}
+  #root .study-app .reading-meta{gap:8px 12px}
+  #root .study-app .reading-actions{gap:6px}
+  #root .study-app .reading-actions .lesson-save{padding:7px 9px!important}
+  #root .study-app .reading-progress-card{padding:15px}
+  #root .study-app .reading-section-heading h2{font-size:24px}
+  #root .study-app .reading-progress-bottom{font-size:9px}
+}
