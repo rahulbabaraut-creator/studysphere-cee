@@ -29,7 +29,7 @@ const highlightLessonText=(value:string,topic:string)=>{
  return value.split(pattern).map((part,index)=>terms.some(term=>term.toLowerCase()===part.toLowerCase())?<mark className="lesson-key-highlight" key={index}>{part}</mark>:part);
 };
 
-const routeFromHash=()=>{try{
+const routeFromHash=():{p:Page;s:(typeof subjects)[number];c:Chapter;t:string}|null=>{try{
  const parts=window.location.hash.slice(1).split('/').filter(Boolean).map(part=>decodeURIComponent(part))
  const validPages:Page[]=['dashboard','chapter','practice','notes','progress','settings']
  if(!parts.length||!validPages.includes(parts[0] as Page))return null
