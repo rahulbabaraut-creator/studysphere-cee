@@ -58,13 +58,13 @@ const routeFromHash=():{p:Page;s:(typeof subjects)[number];c:Chapter;t:string}|n
   if(s&&c&&t)return{p,s,c,t}
  }
  const stableSubject=subjects.find(x=>slugifyRouteId(x.name)===parts[1]),stableChapter=stableSubject?.chapters.find(x=>x.id===parts[2])
- if(stableSubject&&stableChapter){const stableTopic=parts.slice(3).join('/'),selectedTopic=stableChapter.topics.includes(stableTopic)?stableTopic:stableChapter.topics[0];return{p,s:stableSubject,c:stableChapter,t:selectedTopic}}
+ if(stableSubject&&stableChapter){const stableTopic=parts.slice(3).join('/'),selectedTopic=stableChapter.topics.find(item=>slugifyRouteId(item)===stableTopic)??stableChapter.topics[0];return{p,s:stableSubject,c:stableChapter,t:selectedTopic}}
  const s=subjects.find(x=>x.name===parts[1]),c=s?.chapters.find(x=>x.title===parts[2])
  const chosenSubject=s??subjects[0],chosenChapter=c??chosenSubject.chapters[0],topicPath=parts.slice(3).join('/')
  const t=chosenChapter.topics.includes(topicPath)?topicPath:chosenChapter.topics[0]
  return{p,s:chosenSubject,c:chosenChapter,t}
  }catch{return null}}
-const routeToHash=(p:Page,s:Subject,c:Chapter,t:string)=>{const subjectEntry=subjects.find(item=>item.name===s),si=subjects.findIndex(item=>item.name===s),ci=subjectEntry?.chapters.findIndex(item=>item.id===c.id)??-1,ti=c.topics.indexOf(t);return '#/'+[p,si,Math.max(0,ci),Math.max(0,ti)].join('/')}
+const routeToHash=(p:Page,s:Subject,c:Chapter,t:string)=>'#/'+[p,slugifyRouteId(s),c.id,slugifyRouteId(t)].join('/')
 const start=(()=>{const route=routeFromHash(),l=read<{page?:Page;s?:string;c?:string;t?:string}>('ss-location',read<{s?:string;c?:string}|null>('ss-last',null)??{}),s=subjects.find(x=>x.name===l.s),c=s?.chapters.find(x=>x.title===l.c),chosenSubject=route?.s??s??subjects[0],chosenChapter=route?.c??c??chosenSubject.chapters[0],validPages:Page[]=['dashboard','chapter','practice','notes','progress','profile','settings'];return{s:chosenSubject,c:chosenChapter,t:route?.t??(chosenChapter.topics.includes(l.t??'')?l.t!:chosenChapter.topics[0]),p:route?.p??(validPages.includes(l.page as Page)?l.page as Page:'dashboard')}})()
 export default function App(){
 const [page,setPage]=useState<Page>(start.p),[focusMode,setFocusMode]=useState(false),[subject,setSubject]=useState<Subject>(start.s.name),[chapter,setChapter]=useState<Chapter>(start.c),[topic,setTopic]=useState(start.t)
