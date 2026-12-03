@@ -1139,3 +1139,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .study-app.lesson-mode mark.word-finder-hit.active-word-hit{background:#e99a42;outline:2px solid rgba(173,91,36,.35);outline-offset:1px}
 .study-app.lesson-mode .word-finder-toggle{white-space:nowrap}
 @media(max-width:640px){.study-app.lesson-mode .word-finder-panel{gap:7px}.study-app.lesson-mode .word-finder-panel input{flex-basis:100%;order:2}.study-app.lesson-mode .word-finder-count{margin-left:auto}}
+
+/* Prominent lesson search + CEE priority notes */
+.study-app.lesson-mode .lesson-reader-tools{display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;margin:0 0 14px!important;padding:12px 14px!important;border:1px solid #d9c8b3!important;border-radius:12px!important;background:#f3ecdf!important;color:#493b30!important}
+.study-app.lesson-mode .word-finder-main{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:44px!important;padding:10px 17px!important;border:1px solid #8e533b!important;border-radius:9px!important;background:#8e533b!important;color:#fffaf3!important;font-weight:750!important;font-size:14px!important;cursor:pointer!important;box-shadow:0 2px 5px #4a2d1d22!important}
+.study-app.lesson-mode .word-finder-main:hover{background:#74412f!important}
+.study-app.lesson-mode .lesson-reader-tools>span{font-size:13px!important;color:#65584b!important}
+.study-app.lesson-mode .cee-important-box{margin:0 0 18px!important;padding:16px 18px!important;border:1px solid #d8b96f!important;border-left:5px solid #bd8732!important;border-radius:10px!important;background:#fff3cf!important;color:#493719!important}
+.study-app.lesson-mode .cee-important-label{display:flex!important;align-items:center!important;gap:8px!important;margin-bottom:8px!important;color:#81551b!important;font-size:12px!important;font-weight:850!important;letter-spacing:.08em!important}
+.study-app.lesson-mode .cee-important-box p{margin:0!important;color:#493719!important;line-height:1.7!important}
+.study-app.lesson-mode .cee-trap-line{margin-top:11px!important;padding-top:10px!important;border-top:1px solid #e4ce9b!important;color:#68451e!important;font-size:14px!important;line-height:1.6!important}
+.study-app.dark.lesson-mode .lesson-reader-tools{background:#263548!important;border-color:#53677e!important;color:#eaf0f6!important}
+.study-app.dark.lesson-mode .lesson-reader-tools>span{color:#d2deea!important}
+.study-app.dark.lesson-mode .word-finder-main{background:#c17a4f!important;border-color:#d49368!important;color:#171f28!important}
+.study-app.dark.lesson-mode .cee-important-box{background:#443b27!important;border-color:#927444!important;border-left-color:#e0b45d!important;color:#fff0c8!important}
+.study-app.dark.lesson-mode .cee-important-label{color:#f0c77b!important}
+.study-app.dark.lesson-mode .cee-important-box p,.study-app.dark.lesson-mode .cee-trap-line{color:#f4e7c7!important}
+.study-app.dark.lesson-mode .cee-trap-line{border-top-color:#766443!important}
+@media(max-width:640px){.study-app.lesson-mode .lesson-reader-tools{align-items:flex-start!important}.study-app.lesson-mode .word-finder-main{width:100%!important}.study-app.lesson-mode .cee-important-box{padding:14px!important}}
