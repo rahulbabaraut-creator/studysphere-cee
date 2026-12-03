@@ -1757,3 +1757,49 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Mobile: give the COURSE CONTENT syllabus enough room to browse */
+@media(max-width:760px){
+  .study-app .syllabus-panel{
+    min-height:310px!important;
+    height:42dvh!important;
+    max-height:390px!important;
+    padding:17px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    gap:10px!important;
+  }
+  .study-app .syllabus-summary{flex:0 0 auto;padding-bottom:5px}
+  .study-app .subject-title{font-size:16px!important;line-height:1.35}
+  .study-app .exam-link{min-height:42px!important;font-size:13px!important}
+  .study-app .syllabus-heading{font-size:11px!important;letter-spacing:1.25px}
+  .study-app .syllabus-scroll{
+    flex:1 1 auto!important;
+    min-height:110px!important;
+    max-height:none!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    padding-right:4px;
+  }
+  .study-app .syllabus-subject{
+    min-height:42px!important;
+    padding:9px 8px!important;
+    font-size:14px!important;
+  }
+  .study-app .syllabus-chapter{
+    min-height:40px!important;
+    padding:9px 12px!important;
+    font-size:13px!important;
+    line-height:1.35;
+  }
+  .study-app .syllabus-topic{
+    min-height:38px!important;
+    padding:8px 12px!important;
+    font-size:12px!important;
+    line-height:1.4;
+  }
+}
+@media(max-width:390px){
+  .study-app .syllabus-panel{min-height:290px!important;height:40dvh!important;padding:14px!important}
+}
