@@ -18,3 +18,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .file-pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 @media (max-width:640px){.settings-row{flex-direction:column;align-items:flex-start}.backup-actions{justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+/* Fix: keep the side rail and workspace in one full-height row on every page */
+.study-app{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:0!important;min-height:100vh;min-height:100dvh;width:100%;padding:0!important;margin:0!important}
+.study-app>.rail{flex:0 0 76px;height:100vh;height:100dvh;min-height:100vh;min-height:100dvh;position:sticky;top:0;align-self:stretch}
+.study-app>.workspace{display:flex;flex:1 1 0%;flex-direction:column;width:auto;min-width:0;max-width:none;min-height:100vh;min-height:100dvh;margin:0;padding:0}
+.study-app>.workspace>.dash-top{flex:0 0 76px;margin:0}
+.study-app>.workspace>.dashboard-grid,.study-app>.workspace>.lesson-grid{width:100%;margin:0;box-sizing:border-box}
+.study-app.lesson-mode>.workspace>.lesson-grid{min-height:calc(100vh - 76px);min-height:calc(100dvh - 76px)}
+@media(max-width:760px){
+ .study-app>.rail{position:fixed;left:-85px;top:8px;bottom:8px;height:auto;min-height:0;z-index:10}
+ .study-app>.rail.open{left:8px}
+ .study-app>.workspace{width:100%;min-height:100vh;min-height:100dvh}
+ .study-app>.workspace>.dash-top{flex-basis:64px;height:64px}
+ .study-app>.workspace>.dashboard-grid,.study-app>.workspace>.lesson-grid{width:100%}
+}
