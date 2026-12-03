@@ -1555,3 +1555,122 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
   .study-app .profile-actions>*{width:100%;justify-content:center}
   .study-app .page-title h1{font-size:27px}
 }
+
+
+/* Mobile-first navigation and layout refinement */
+.mobile-bottom-nav{display:none}
+@media(max-width:760px){
+  html,body,#root{width:100%;max-width:100%;overflow-x:hidden}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .study-app{width:100%;max-width:100%;min-height:100dvh;overflow-x:hidden}
+  .study-app.dashboard-mode,.study-app.lesson-mode{display:block;min-height:100dvh;padding:0!important}
+  .study-app .rail{
+    position:fixed!important;left:-88px!important;top:10px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;
+    width:68px!important;height:auto!important;padding:14px 0!important;border-radius:17px!important;
+    box-shadow:0 12px 35px #0003!important;transition:left .2s ease!important;z-index:1102!important
+  }
+  .study-app .rail.open{left:10px!important}
+  .study-app .rail .brand-symbol{width:42px;height:42px;margin-bottom:20px}
+  .study-app .rail .rail-btn{width:42px;height:42px}
+  .study-app .mobile-scrim{z-index:1101!important;inset:0!important;background:#07101db3!important;backdrop-filter:blur(2px)}
+  .study-app .workspace{width:100%!important;max-width:100%!important;min-height:100dvh;padding:0 0 calc(82px + env(safe-area-inset-bottom))!important;margin:0!important}
+  .study-app .dash-top{
+    position:sticky;top:0;z-index:20;width:100%;height:60px!important;min-height:60px;
+    padding:0 12px!important;gap:8px;background:var(--hub-panel,#fff);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--hub-line,#e3e8ed)
+  }
+  .study-app .mobile-brand{display:flex!important;flex:1;min-width:0;gap:7px;font-size:13px}
+  .study-app .mobile-brand b{white-space:nowrap}
+  .study-app .mobile-toggle{display:grid!important;flex:0 0 34px;width:34px;height:34px}
+  .study-app .mobile-brand-mark{width:27px;height:27px}
+  .study-app .dash-links{display:none!important}
+  .study-app .global-search-trigger{width:36px;height:36px;flex:0 0 36px;justify-content:center;padding:0;border-radius:11px}
+  .study-app .global-search-trigger span{display:none}
+  .study-app .dash-user{flex:0 0 auto;gap:5px;font-size:11px}
+  .study-app .dash-user .xp-dot,.study-app .dash-user .pro-label{display:none}
+  .study-app .round-action{width:35px;height:35px;flex:0 0 35px}
+  .study-app .mobile-bottom-nav{
+    position:fixed!important;left:0;right:0;bottom:0;z-index:1100;
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;
+    min-height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    background:var(--hub-panel,#fff);border-top:1px solid var(--hub-line,#e3e8ed);
+    box-shadow:0 -8px 24px #101c2a12
+  }
+  .study-app .mobile-bottom-nav button{
+    min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    border:0;border-radius:12px;background:transparent;color:var(--hub-muted,#758195);
+    font:600 10px/1.1 Arial,Helvetica,sans-serif;cursor:pointer;touch-action:manipulation
+  }
+  .study-app .mobile-bottom-nav button.active{background:var(--hub-soft,#edf2f7);color:var(--hub-text,#243247);font-weight:800}
+  .study-app .mobile-bottom-nav button svg{flex:0 0 auto}
+  .study-app .dashboard-grid{display:flex!important;flex-direction:column!important;gap:12px!important;padding:12px!important;min-height:0!important;height:auto!important}
+  .study-app .dash-left,.study-app .dash-centre{display:contents!important}
+  .study-app .dash-right{display:flex!important;flex-direction:column!important;gap:12px!important}
+  .study-app .course-card,.study-app .feature-card,.study-app .chapters-card,.study-app .progress-list,.study-app .review-card,.study-app .ai-card{width:100%;max-width:100%;min-width:0}
+  .study-app .feature-image{height:clamp(190px,42vw,280px)!important}
+  .study-app .feature-bottom h1{font-size:clamp(25px,7vw,34px)!important}
+  .study-app .course-card,.study-app .chapters-card,.study-app .review-card,.study-app .ai-card{padding:16px!important}
+  .study-app .progress-row{padding:13px!important}
+  .study-app .lesson-top{height:56px!important;padding:0 12px!important}
+  .study-app .lesson-grid{display:flex!important;flex-direction:column!important;gap:12px!important;padding:12px!important;min-height:0!important}
+  .study-app .syllabus-panel{order:0;width:100%;min-height:0!important;max-height:260px!important;padding:14px!important}
+  .study-app .syllabus-scroll{max-height:160px!important;overflow:auto}
+  .study-app .lesson-content{order:1;width:100%;max-height:none!important;min-width:0;overflow:visible!important;padding:0!important}
+  .study-app .lesson-tools{order:2;width:100%;display:grid;grid-template-columns:1fr;gap:12px!important}
+  .study-app .lesson-heading{gap:10px;align-items:flex-start}
+  .study-app .lesson-heading h1{font-size:clamp(22px,6vw,29px)!important;line-height:1.2}
+  .study-app .lesson-notes-content{font-size:15px;line-height:1.75;overflow-wrap:anywhere}
+  .study-app .lesson-notes-content img,.study-app .lesson-notes-content svg,.study-app .topic-figure-grid svg{max-width:100%;height:auto}
+  .study-app .topic-figure-grid,.study-app .law-cards{grid-template-columns:1fr!important}
+  .study-app .concept-flow{flex-wrap:wrap}
+  .study-app .concept-flow article{min-width:28%}
+  .study-app .page-panel{width:100%!important;max-width:100%!important;margin:0!important;padding:20px 14px!important;overflow:visible!important}
+  .study-app .page-title{align-items:flex-start;gap:12px;margin-bottom:20px}
+  .study-app .page-title h1{font-size:clamp(26px,7vw,34px)!important;line-height:1.15}
+  .study-app .page-title p{font-size:14px;line-height:1.55}
+  .study-app .profile-overview-grid{grid-template-columns:1fr!important}
+  .study-app .profile-hero{align-items:flex-start}
+  .study-app .practice-controls,.study-app .backup-actions,.study-app .profile-actions{display:flex;flex-wrap:wrap;gap:9px}
+  .study-app .practice-controls>* ,.study-app .backup-actions>* ,.study-app .profile-actions>*{max-width:100%}
+  .study-app button,.study-app a,.study-app input,.study-app textarea,.study-app select{touch-action:manipulation}
+  .study-app button{min-height:38px}
+  .study-app .ss-ai-widget{right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;z-index:1090}
+  .study-app .ss-ai-launcher{min-height:46px}
+  .study-app .ss-ai-panel{
+    position:fixed!important;inset:8px!important;right:8px!important;bottom:8px!important;
+    width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;
+    border-radius:17px!important;flex-direction:column!important;z-index:1200
+  }
+  .study-app .ss-ai-recents{
+    width:100%!important;flex:0 0 auto!important;height:68px!important;min-height:68px;
+    flex-direction:column!important;border-right:0!important;border-bottom:1px solid var(--hub-line,#e3e8ed)!important
+  }
+  .study-app .ss-ai-recents-head{min-height:28px!important;height:28px;padding:0 10px!important}
+  .study-app .ss-ai-recents-list{
+    flex:1;min-height:0;display:flex;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;
+    padding:3px 7px!important;gap:5px!important
+  }
+  .study-app .ss-ai-recent{width:auto!important;max-width:155px;flex:0 0 auto;padding:5px 8px!important}
+  .study-app .ss-ai-main{flex:1;min-height:0}
+  .study-app .ss-ai-head{padding:10px!important;gap:7px}
+  .study-app .ss-ai-context{padding:7px 10px}
+  .study-app .ss-ai-messages{padding:12px 10px}
+  .study-app .ss-ai-compose{padding:9px}
+  .study-app .ss-ai-compose textarea{font-size:16px!important}
+  .study-app .ss-ai-new{min-height:34px}
+  .study-app .ss-ai-close{min-width:36px;min-height:36px}
+}
+@media(max-width:390px){
+  .study-app .dash-user>b{display:none}
+  .study-app .mobile-brand{gap:5px}
+  .study-app .mobile-brand b{font-size:12px}
+  .study-app .page-panel{padding:16px 11px!important}
+  .study-app .ss-ai-new{font-size:0!important;gap:0!important}
+  .study-app .ss-ai-new span{font-size:17px}
+}
+@media(min-width:761px){
+  .study-app .mobile-bottom-nav{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .study-app .rail,.study-app .ss-ai-panel{transition:none!important}
+}
