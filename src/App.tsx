@@ -26,9 +26,19 @@ const courseGroups=(s:(typeof subjects)[number]):CourseGroup[]=>{
  for(const c of s.chapters){
   let title='Core topics'
   if(s.name==='Biology')title=c.tag.startsWith('Zoology')?'Zoology':'Botany'
-  else if(s.name==='Chemistry')title=c.title==='Physical Chemistry'?'Physical Chemistry':c.title==='Inorganic Chemistry'?'Inorganic Chemistry':c.title==='Organic Chemistry'?'Organic Chemistry':'Applied & Analytical Chemistry'
-  else if(s.name==='Physics'){
-   title=c.title==='Mechanics'?'Mechanics':c.title==='Heat and Thermodynamics'?'Thermal Physics':c.title==='Waves and Optics'?'Waves & Optics':c.title==='Current Electricity and Magnetism'||c.title==='Electrostatics and Capacitors'?'Electricity & Magnetism':'Modern Physics'
+  else if(s.name==='Chemistry'){
+   title=c.title==='Physical Chemistry'?'Physical Chemistry':
+    c.title==='Inorganic Chemistry'?'Inorganic Chemistry':
+    c.title==='Organic Chemistry'?'Organic Chemistry':
+    c.title==='Applied Chemistry'?'Applied Chemistry':
+    c.title==='Analytical Chemistry'?'Analytical Chemistry':'Other Chemistry'
+  }else if(s.name==='Physics'){
+   title=c.title==='Mechanics'?'Mechanics':
+    c.title==='Heat and Thermodynamics'?'Heat & Thermodynamics':
+    c.title==='Waves and Optics'?'Waves & Optics':
+    c.title==='Current Electricity and Magnetism'?'Electricity & Magnetism':
+    c.title==='Electrostatics and Capacitors'?'Electrostatics & Capacitors':
+    c.title==='Modern Physics'?'Modern Physics':'Other Physics'
   }else title=c.title
   if(!groups.has(title))groups.set(title,[])
   groups.get(title)!.push(c)
@@ -292,7 +302,7 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
     {groupOpen&&<div className="course-chapters">{group.chapters.map(c=>{
      const chapterKey=chapterExpandKey(s.name,c.title),chapterOpen=expanded.includes(chapterKey),isCurrent=s.name===subject&&chapter.title===c.title,chapterDone=checked.filter(item=>item.startsWith(s.name+':'+c.title+':')).length;
      return <div className="course-chapter-node" key={c.title}>
-      <button type="button" className={'syllabus-chapter '+(isCurrent?'current':'')} aria-expanded={chapterOpen} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(c.topics[0]);setPage('chapter');toggleExpanded(chapterKey);setMobileNav(false)}}>
+      <button type="button" className={'syllabus-chapter '+(isCurrent?'current':'')} aria-expanded={chapterOpen} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(c.topics[0]);setPage('chapter');setExpanded(v=>[...new Set([...v,subjectExpandKey(s.name),groupExpandKey(s.name,group.title),chapterKey])]);setMobileNav(false)}}>
        <span>{c.title}</span><small>{chapterDone}/{c.topics.length}</small>
       </button>
       {chapterOpen&&<div className="course-topic-list">{c.topics.map(t=><button type="button" key={t} className={'syllabus-topic '+(s.name===subject&&chapter.title===c.title&&topic===t?'current-topic':'')} onClick={()=>openChapter(s.name,c,t)}>{t}</button>)}</div>}
