@@ -36,12 +36,12 @@ const routeFromHash=()=>{try{
  const p=parts[0] as Page
  if(parts.length>=4&&/^\\d+$/.test(parts[1])&&/^\\d+$/.test(parts[2])&&/^\\d+$/.test(parts[3])){
   const s=subjects[Number(parts[1])],c=s?.chapters[Number(parts[2])],t=c?.topics[Number(parts[3])]
-  if(s&&c&&t)return{p,s:s.name,c,t}
+  if(s&&c&&t)return{p,s,c,t}
  }
  const s=subjects.find(x=>x.name===parts[1]),c=s?.chapters.find(x=>x.title===parts[2])
  const chosenSubject=s??subjects[0],chosenChapter=c??chosenSubject.chapters[0],topicPath=parts.slice(3).join('/')
  const t=chosenChapter.topics.includes(topicPath)?topicPath:chosenChapter.topics[0]
- return{p,s:chosenSubject.name,c:chosenChapter,t}
+ return{p,s:chosenSubject,c:chosenChapter,t}
  }catch{return null}}
 const routeToHash=(p:Page,s:Subject,c:Chapter,t:string)=>{
  const si=subjects.findIndex(x=>x.name===s),ci=subjects[si]?.chapters.findIndex(x=>x.title===c.title)??0,ti=subjects[si]?.chapters[ci]?.topics.indexOf(t)??0
