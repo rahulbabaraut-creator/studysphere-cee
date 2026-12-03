@@ -2383,3 +2383,27 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
  #root .study-app .reading-page-header{padding:22px 20px 18px!important}
  #root .study-app .reading-page-content{padding:20px!important}
 }
+
+
+/* Keep lesson controls grouped at the far right beneath the lesson heading. */
+#root .study-app .reading-page-header{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+}
+#root .study-app .reading-page-copy{
+  width:100%!important;
+  max-width:none!important;
+}
+#root .study-app .reading-actions{
+  width:100%!important;
+  max-width:none!important;
+  align-self:stretch!important;
+  justify-content:flex-end!important;
+  margin-top:4px!important;
+}
+@media(max-width:760px){
+  #root .study-app .reading-actions{
+    justify-content:flex-end!important;
+  }
+}
