@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Activity, Atom, BookOpen, Bookmark, BrainCircuit, Calculator, Check, ChevronRight, CircleHelp, Clock3, FlaskConical, GraduationCap, LayoutDashboard, Leaf, Menu, Moon, Search, Settings, Sparkles, Sun, Target, X } from 'lucide-react'
+import { Activity, Atom, BookOpen, Bookmark, BrainCircuit, Brain, Check, ChevronRight, CircleHelp, Clock3, FlaskConical, GraduationCap, LayoutDashboard, Leaf, Menu, Moon, Search, Settings, Sparkles, Sun, Target, X } from 'lucide-react'
 
-type Subject = 'Biology' | 'Chemistry' | 'Physics' | 'Mathematics'
+type Subject = 'Biology' | 'Chemistry' | 'Physics' | 'Mental Ability Test'
 type Chapter = { title: string; topics: string[]; progress: number; tag: string }
 const subjects: { name: Subject; short: string; icon: typeof Leaf; color: string; chapters: Chapter[] }[] = [
   { name: 'Biology', short: 'BIO', icon: Leaf, color: 'mint', chapters: [
@@ -23,11 +23,11 @@ const subjects: { name: Subject; short: string; icon: typeof Leaf; color: string
     { title: 'Electricity', topics: ['Electrostatics', 'Current electricity', 'Magnetism', 'Electromagnetic induction'], progress: 0, tag: 'High priority' },
     { title: 'Modern Physics', topics: ['Photoelectric effect', 'Atomic models', 'Nuclear physics', 'Semiconductors'], progress: 0, tag: 'Core concept' }
   ]},
-  { name: 'Mathematics', short: 'MATH', icon: Calculator, color: 'amber', chapters: [
-    { title: 'Algebra', topics: ['Sets and functions', 'Complex numbers', 'Sequences and series', 'Matrices and determinants'], progress: 0, tag: 'Core concept' },
-    { title: 'Calculus', topics: ['Limits and continuity', 'Differentiation', 'Applications of derivatives', 'Integration'], progress: 0, tag: 'High priority' },
-    { title: 'Coordinate Geometry', topics: ['Straight lines', 'Circle', 'Conic sections', 'Three-dimensional geometry'], progress: 0, tag: 'Core concept' },
-    { title: 'Trigonometry', topics: ['Identities', 'Trigonometric equations', 'Inverse functions', 'Properties of triangles'], progress: 0, tag: 'Core concept' }
+  { name: 'Mental Ability Test', short: 'MAT', icon: Brain, color: 'amber', chapters: [
+    { title: 'Verbal Reasoning', topics: ['Analogy and classification', 'Word relationships', 'Coding and decoding', 'Alphabet and number series'], progress: 0, tag: 'Core concept' },
+    { title: 'Logical Reasoning', topics: ['Statements and conclusions', 'Syllogisms', 'Logical sequences', 'Cause and effect'], progress: 0, tag: 'High priority' },
+    { title: 'Numerical Reasoning', topics: ['Number series', 'Basic arithmetic reasoning', 'Ratios and proportions', 'Data interpretation'], progress: 0, tag: 'Core concept' },
+    { title: 'Non-verbal Reasoning', topics: ['Pattern recognition', 'Figure series', 'Mirror and water images', 'Spatial reasoning'], progress: 0, tag: 'High priority' }
   ]}
 ]
 const iconFor = (name: Subject) => subjects.find(s => s.name === name)!.icon
@@ -59,7 +59,7 @@ export default function App() {
     {sidebar && <button className="scrim" onClick={() => setSidebar(false)} aria-label="Close menu"/>}
     <main className="main">
       <header className="topbar"><div className="top-left"><button className="icon-btn mobile-menu" onClick={() => setSidebar(true)}><Menu size={20}/></button><span className="crumb">Workspace</span><ChevronRight size={14}/><b>{active}</b></div><div className="top-actions"><div className="searchbox"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search chapters..." /><kbd>⌘ K</kbd>{query && <button onClick={() => setQuery('')}><X size={13}/></button>}</div><button className="icon-btn" onClick={() => setDark(!dark)} title="Toggle theme">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><div className="avatar top-avatar">S</div></div></header>
-      {query ? <section className="content"><div className="eyebrow">SEARCH RESULTS</div><h1>Find your next topic</h1><p className="subtext">Matching chapters across your four CEE subjects.</p><div className="chapter-grid">{filtered.map(c => <button className="chapter-card" key={c.subject+c.title} onClick={() => openChapter(c.subject, c)}><span className={'subject-icon '+subjects.find(s=>s.name===c.subject)!.color}>{subjects.find(s=>s.name===c.subject)!.short.slice(0,1)}</span><b>{c.title}</b><small>{c.subject} · {c.topics.length} topics</small><ChevronRight size={16}/></button>)}</div>{filtered.length===0 && <div className="empty">No chapters found. Try another keyword.</div>}</section> :
+      {query ? <section className="content"><div className="eyebrow">SEARCH RESULTS</div><h1>Find your next topic</h1><p className="subtext">Matching chapters across your CEE study areas.</p><div className="chapter-grid">{filtered.map(c => <button className="chapter-card" key={c.subject+c.title} onClick={() => openChapter(c.subject, c)}><span className={'subject-icon '+subjects.find(s=>s.name===c.subject)!.color}>{subjects.find(s=>s.name===c.subject)!.short.slice(0,1)}</span><b>{c.title}</b><small>{c.subject} · {c.topics.length} topics</small><ChevronRight size={16}/></button>)}</div>{filtered.length===0 && <div className="empty">No chapters found. Try another keyword.</div>}</section> :
       active === 'Study library' ? <section className="content">
         <div className="eyebrow">YOUR LEARNING LIBRARY</div><h1>Study library</h1><p className="subtext">Build strong concepts, one chapter at a time.</p>
         <div className="subject-tabs">{subjects.map(s=><button className={subject===s.name?'tab active-tab':'tab'} onClick={()=>{setSubject(s.name);setSelected(s.chapters[0])}} key={s.name}><s.icon size={16}/>{s.name}</button>)}</div>
