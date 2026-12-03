@@ -309,15 +309,17 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
     <button type="button" className="course-category-toggle" aria-expanded={groupOpen} onClick={()=>toggleExpanded(groupKey,'group',s.name)}>
      <span>{group.title}</span><small>{group.chapters.length} ch · {groupTopics} topics</small><ChevronDown size={14} className={'course-tree-chevron '+(groupOpen?'is-open':'')}/>
     </button>
-    {groupOpen&&<div className="course-chapters">{group.chapters.map(c=>{
-     const chapterKey=chapterExpandKey(s.name,c.title),chapterOpen=expanded.includes(chapterKey),isCurrent=s.name===subject&&chapter.title===c.title,chapterDone=checked.filter(item=>item.startsWith(s.name+':'+c.title+':')).length;
-     return <div className="course-chapter-node" key={c.title}>
-      <button type="button" className={'syllabus-chapter '+(isCurrent?'current':'')} aria-expanded={chapterOpen} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(c.topics[0]);setPage('chapter');setExpanded([subjectExpandKey(s.name),groupExpandKey(s.name,group.title),chapterKey]);setMobileNav(false)}}>
-       <span>{c.title}</span><small>{chapterDone}/{c.topics.length}</small>
-      </button>
-      {chapterOpen&&<div className="course-topic-list">{c.topics.map(t=><button type="button" key={t} className={'syllabus-topic '+(s.name===subject&&chapter.title===c.title&&topic===t?'current-topic':'')} onClick={()=>openChapter(s.name,c,t)}>{t}</button>)}</div>}
-     </div>
-    })}</div>}
+    {groupOpen&&<div className="course-chapters">{s.name==='Biology'?group.chapters.map(c=>{
+     const isCurrent=s.name===subject&&chapter.title===c.title,chapterDone=checked.filter(item=>item.startsWith(s.name+':'+c.title+':')).length;
+     return <button type="button" key={c.title} className={'syllabus-chapter '+(isCurrent?'current':'')} onClick={()=>openChapter(s.name,c,c.topics[0])}>
+      <span>{c.title}</span><small>{chapterDone}/{c.topics.length}</small>
+     </button>
+    }):group.chapters.flatMap(c=>c.topics.map(t=>{
+     const isCurrent=s.name===subject&&chapter.title===c.title&&topic===t,isDone=checked.includes(s.name+':'+c.title+':'+t);
+     return <button type="button" key={c.title+':'+t} className={'syllabus-chapter '+(isCurrent?'current':'')} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(t);setPage('chapter');setExpanded([subjectExpandKey(s.name),groupExpandKey(s.name,group.title)]);setMobileNav(false)}}>
+      <span>{t}</span><small>{isDone?'Revised':''}</small>
+     </button>
+    }))}</div>}
    </div>
   })}</div>}
  </section>
