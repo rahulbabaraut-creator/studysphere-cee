@@ -41,19 +41,13 @@ self.addEventListener('fetch',event=>{
   return;
  }
 
- event.respondWith((async()=>{
-  const cache=await caches.open(CACHE_NAME);
-  const cached=await cache.match(request);
-  const refresh=fetch(request).then(async response=>{
-   if(response.ok||response.type==='opaque')await cache.put(request,response.clone());
-   return response;
-  });
-  if(cached){
-   event.waitUntil(refresh.then(()=>undefined).catch(()=>undefined));
-   return cached;
-  }
-  return refresh;
- })());
+ const cachePromise=caches.open(CACHE_NAME);
+ const refreshPromise=cachePromise.then(cache=>fetch(request).then(async response=>{
+  if(response.ok||response.type==='opaque')await cache.put(request,response.clone());
+  return response;
+ }));
+ event.waitUntil(refreshPromise.then(()=>undefined).catch(()=>undefined));
+ event.respondWith(cachePromise.then(cache=>cache.match(request)).then(cached=>cached||refreshPromise));
 });
 
 self.addEventListener('message',event=>{
