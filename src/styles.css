@@ -1263,3 +1263,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .study-app.dark .hub-art-sparkle{color:#c4e7a5}
 .study-app.dark .mobile-brand-mark{background:#294b3b;color:#c8edb5}
 @media(max-width:700px){.mobile-brand-mark{flex-shrink:0}}
+
+
+/* Photographic StudySphere brand and subject artwork */
+.brand-symbol{overflow:hidden!important;padding:0!important;border-radius:15px!important}
+.brand-symbol img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.mobile-brand-mark{overflow:hidden!important;padding:0!important}
+.mobile-brand-mark img{display:block;width:100%;height:100%;object-fit:cover}
+.hub-art-core{overflow:hidden;border-radius:50%;width:180px;height:180px;display:grid;place-items:center;border:5px solid rgba(255,255,255,.72);box-shadow:0 18px 48px rgba(20,37,57,.25)}
+.hub-art-core>img{width:100%;height:100%;object-fit:cover;display:block}
+.hub-art-core .hub-art-sparkle{z-index:2;filter:drop-shadow(0 2px 4px #0008)}
+.hub-subject-icon{display:block!important;overflow:hidden!important;padding:0!important;border-radius:15px!important}
+.hub-subject-icon img{display:block;width:100%;height:100%;object-fit:cover}
+.hub-subject-card{overflow:hidden}
+.hub-subject-top{align-items:flex-start}
+@media(max-width:700px){.hub-art-core{width:138px;height:138px}}
