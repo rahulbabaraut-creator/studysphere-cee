@@ -2042,3 +2042,12 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 }
 .study-app .ss-ai-typing span,.study-app .ss-ai-typing i{animation:ss-chat-dot 1.05s ease-in-out infinite!important}
 .study-app :focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
+
+
+/* Keep the AI tutor anchored to the viewport.
+   The workspace entrance animation applies a transform to this ancestor,
+   which otherwise makes fixed-position descendants scroll with the page. */
+.study-app .workspace{
+  animation:none!important;
+  transform:none!important;
+}
