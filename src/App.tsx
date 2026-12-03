@@ -12,7 +12,7 @@ const subjectImages:Record<Subject,string>={
  'Physics':'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85',
  'Mental Ability Test':'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=85'
 }
-const studySphereLogo='https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=700&q=85'
+const studySphereLogo='/studysphere-icon.svg'
 const subjects:{name:Subject;short:string;icon:any;chapters:Chapter[]}[]=syllabusSubjects.map(s=>({...s,icon:subjectIcons[s.name]}))
 type Page='dashboard'|'chapter'|'practice'|'notes'|'progress'|'profile'|'settings'
 type ChatMessage={role:'user'|'assistant';content:string}
