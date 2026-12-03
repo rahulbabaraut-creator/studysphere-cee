@@ -220,8 +220,18 @@ useEffect(()=>{
  return()=>{highlightApi?.delete('word-finder-hit');highlightApi?.delete('word-finder-active')}
 },[wordMatchIndex,wordFinderOpen,wordQuery,wordMatchCount])
 
-const openChapter=(s:Subject,c:Chapter,t?:string)=>{setSubject(s);setChapter(c);setTopic(t||c.topics[0]);setPage('chapter');setExpanded(v=>[...new Set([...v,subjectExpandKey(s),groupExpandKey(s,groupForChapter(s,c)),chapterExpandKey(s,c.title)])]);setMobileNav(false)}
-const toggleExpanded=(key:string)=>setExpanded(v=>v.includes(key)?v.filter(item=>item!==key):[...v,key])
+const openChapter=(s:Subject,c:Chapter,t?:string)=>{setSubject(s);setChapter(c);setTopic(t||c.topics[0]);setPage('chapter');setExpanded([subjectExpandKey(s),groupExpandKey(s,groupForChapter(s,c)),chapterExpandKey(s,c.title)]);setMobileNav(false)}
+const toggleExpanded=(key:string,level:'subject'|'group'|'chapter',subjectName?:Subject)=>{
+ setExpanded(current=>{
+  if(current.includes(key))return current.filter(item=>item!==key)
+  const keep=current.filter(item=>{
+   if(level==='subject')return !item.startsWith('subject:')&&!item.startsWith('group:')&&!item.startsWith('chapter:')
+   if(level==='group')return !item.startsWith('group:')&&!item.startsWith('chapter:')
+   return !item.startsWith('chapter:')
+  })
+  return [...keep,key]
+ })
+}
 const toggle=(v:string)=>setChecked(old=>old.includes(v)?old.filter(x=>x!==v):[...old,v])
 const go=(p:Page)=>{setPage(p);setMobileNav(false)}
 const updateMessages=(updater:ChatMessage[]|((current:ChatMessage[])=>ChatMessage[]))=>setConversations(current=>{
@@ -288,7 +298,7 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
 </div>}{page==='chapter'&&<div className={"lesson-grid "+(focusMode?"focus-mode":"")}><aside className="syllabus-panel"><div className="syllabus-summary"><div><b>{current.chapters.length} Chapters</b><small>{current.chapters.reduce((n,c)=>n+c.topics.length,0)} Lessons</small></div><span>CEE</span></div><div className="subject-title">{subject==='Mental Ability Test'?'Mental Ability':subject}</div><button className="exam-link" onClick={()=>go('practice')}>Start topic practice <ArrowUpRight size={17}/></button><div className="syllabus-rule"/><div className="syllabus-heading">Course content</div><div className="syllabus-scroll syllabus-course-tree">{subjects.map(s=>{
  const subjectKey=subjectExpandKey(s.name),subjectOpen=expanded.includes(subjectKey),groups=courseGroups(s),topicCount=s.chapters.reduce((n,c)=>n+c.topics.length,0),done=checked.filter(item=>item.startsWith(s.name+':')).length;
  return <section className={'course-subject-group '+(s.name===subject?'active-subject-group':'')} key={s.name}>
-  <button type="button" className="syllabus-subject" aria-expanded={subjectOpen} onClick={()=>toggleExpanded(subjectKey)}>
+  <button type="button" className="syllabus-subject" aria-expanded={subjectOpen} onClick={()=>toggleExpanded(subjectKey,'subject',s.name)}>
    <span className="course-tree-icon">{s.name==='Biology'?<Dna size={16}/>:s.name==='Chemistry'?<Atom size={16}/>:s.name==='Physics'?<Orbit size={16}/>:<BrainCircuit size={16}/>}</span>
    <span className="course-tree-label"><b>{s.name==='Mental Ability Test'?'Mental Ability':s.name}</b><small>{s.chapters.length} chapters · {done}/{topicCount} revised</small></span>
    <ChevronDown size={16} className={'course-tree-chevron '+(subjectOpen?'is-open':'')}/>
@@ -296,13 +306,13 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
   {subjectOpen&&<div className="course-subject-children">{groups.map(group=>{
    const groupKey=groupExpandKey(s.name,group.title),groupOpen=expanded.includes(groupKey),groupTopics=group.chapters.reduce((n,c)=>n+c.topics.length,0);
    return <div className="course-category" key={group.title}>
-    <button type="button" className="course-category-toggle" aria-expanded={groupOpen} onClick={()=>toggleExpanded(groupKey)}>
+    <button type="button" className="course-category-toggle" aria-expanded={groupOpen} onClick={()=>toggleExpanded(groupKey,'group',s.name)}>
      <span>{group.title}</span><small>{group.chapters.length} ch · {groupTopics} topics</small><ChevronDown size={14} className={'course-tree-chevron '+(groupOpen?'is-open':'')}/>
     </button>
     {groupOpen&&<div className="course-chapters">{group.chapters.map(c=>{
      const chapterKey=chapterExpandKey(s.name,c.title),chapterOpen=expanded.includes(chapterKey),isCurrent=s.name===subject&&chapter.title===c.title,chapterDone=checked.filter(item=>item.startsWith(s.name+':'+c.title+':')).length;
      return <div className="course-chapter-node" key={c.title}>
-      <button type="button" className={'syllabus-chapter '+(isCurrent?'current':'')} aria-expanded={chapterOpen} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(c.topics[0]);setPage('chapter');setExpanded(v=>[...new Set([...v,subjectExpandKey(s.name),groupExpandKey(s.name,group.title),chapterKey])]);setMobileNav(false)}}>
+      <button type="button" className={'syllabus-chapter '+(isCurrent?'current':'')} aria-expanded={chapterOpen} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(c.topics[0]);setPage('chapter');setExpanded([subjectExpandKey(s.name),groupExpandKey(s.name,group.title),chapterKey]);setMobileNav(false)}}>
        <span>{c.title}</span><small>{chapterDone}/{c.topics.length}</small>
       </button>
       {chapterOpen&&<div className="course-topic-list">{c.topics.map(t=><button type="button" key={t} className={'syllabus-topic '+(s.name===subject&&chapter.title===c.title&&topic===t?'current-topic':'')} onClick={()=>openChapter(s.name,c,t)}>{t}</button>)}</div>}
