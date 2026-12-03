@@ -65,3 +65,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .light .teaching-step p{color:#303a30!important}
 .light .teaching-step small{color:#687465}
 @media(max-width:650px){.teaching-step{grid-template-columns:36px minmax(0,1fr);gap:11px;padding:14px}.teaching-step-number{width:34px;height:34px}.teacher-route span{font-size:9px}}
+
+
+/* Deep-dive topic lessons */
+.topic-class{margin:18px 0 28px;border:1px solid var(--line,#394338);border-radius:18px;overflow:hidden;background:var(--panel,#202820)}
+.topic-class-head{padding:24px;background:linear-gradient(135deg,#253b2b,#1d2922);color:#f5f8f2}
+.topic-class-head h2{font-size:clamp(23px,2.4vw,31px);margin:12px 0 8px;color:#fff}
+.topic-class-head p{font-size:15px;line-height:1.75;color:#e3ebdf;margin:0;max-width:850px}
+.topic-learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px}
+.topic-learning-grid article{padding:19px;border:1px solid var(--line,#394338);border-radius:14px;background:var(--surface,#252d26)}
+.topic-learning-grid h3{margin:10px 0;font-size:19px}
+.topic-learning-grid article p{font-size:14px;line-height:1.8}
+.topic-compare{display:grid;gap:8px}
+.topic-compare-row{display:grid;gap:5px;padding:11px;border-radius:10px;background:#8881}
+.topic-compare-row b{font-size:13px;color:var(--accent,#b9d99b)}
+.topic-compare-row span{font-size:13px;line-height:1.6}
+.topic-example,.topic-check{margin:0 18px 14px;padding:17px 19px;border:1px solid var(--line,#394338);border-radius:14px;background:var(--surface,#252d26)}
+.topic-example>b,.topic-check>b{display:flex;align-items:center;gap:8px;font-size:14px}
+.topic-example p,.topic-check p{font-size:14px;line-height:1.8;margin:9px 0 0}
+.topic-check .mcq-options{margin-bottom:5px}
+.topic-feedback{padding:10px;border-radius:10px;background:#8cae7420}
+.light .topic-class{background:#fff}
+.light .topic-class-head{background:linear-gradient(135deg,#e7f2df,#dcebd3)}
+.light .topic-class-head h2,.light .topic-class-head p{color:#273426}
+.light .topic-learning-grid article,.light .topic-example,.light .topic-check{background:#fff}
+@media(max-width:760px){.topic-learning-grid{grid-template-columns:1fr;padding:12px}.topic-class-head{padding:19px}.topic-example,.topic-check{margin:0 12px 12px;padding:14px}}
