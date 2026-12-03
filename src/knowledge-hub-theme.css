@@ -1234,3 +1234,76 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
   outline:2px solid #66676e!important;
   outline-offset:2px!important;
 }
+
+
+/* LAST-PASS DARK THEME FIX: override older, more-specific dark accent rules */
+#root .study-app.dark.lesson-mode .word-finder-main,
+#root .study-app.dark.lesson-mode .cee-important-box,
+#root .study-app.dark.lesson-mode .cee-important-label,
+#root .study-app.dark.lesson-mode .cee-important-box p,
+#root .study-app.dark.lesson-mode .cee-trap-line,
+#root .study-app.dark.lesson-mode .lesson-key-highlight,
+#root .study-app.dark .global-search-trigger,
+#root .study-app.dark .global-search-dialog,
+#root .study-app.dark .global-search-input,
+#root .study-app.dark .global-result-icon,
+#root .study-app.dark .brand-symbol,
+#root .study-app.dark .mobile-brand-mark,
+#root .study-app.dark .hub-subject-icon,
+#root .study-app.dark .subject-chemistry .hub-subject-icon,
+#root .study-app.dark .subject-physics .hub-subject-icon,
+#root .study-app.dark .subject-mat .hub-subject-icon,
+#root .study-app.dark .hub-art-core,
+#root .study-app.dark .topic-example,
+#root .study-app.dark .topic-check,
+#root .study-app.dark .teacher-intro,
+#root .study-app.dark .teacher-route,
+#root .study-app.dark .teaching-step-number,
+#root .study-app.dark .teacher-board,
+#root .study-app.dark .teacher-common-mistake,
+#root .study-app.dark .teacher-memory-line,
+#root .study-app.dark .key-concept,
+#root .study-app.dark .step-label,
+#root .study-app.dark .topic-feedback,
+#root .study-app.dark .mcq-options button,
+#root .study-app.dark .secondary-action,
+#root .study-app.dark .primary-action,
+#root .study-app.dark .hub-primary,
+#root .study-app.dark .hub-secondary {
+  background:#202127!important;
+  background-image:none!important;
+  color:#85868c!important;
+  -webkit-text-fill-color:#85868c!important;
+  border-color:#303138!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+#root .study-app.dark .word-finder-main,
+#root .study-app.dark .primary-action,
+#root .study-app.dark .hub-primary {
+  background:#292a30!important;
+  color:#999aa1!important;
+  -webkit-text-fill-color:#999aa1!important;
+}
+#root .study-app.dark .cee-important-label,
+#root .study-app.dark .step-label,
+#root .study-app.dark .teacher-kicker,
+#root .study-app.dark .topic-example b,
+#root .study-app.dark .topic-check b,
+#root .study-app.dark .key-concept b {
+  color:#999aa1!important;
+  -webkit-text-fill-color:#999aa1!important;
+}
+#root .study-app.dark svg,
+#root .study-app.dark svg *,
+#root .study-app.dark [class*="icon"] {
+  color:#85868c!important;
+  fill:none!important;
+  stroke:#85868c!important;
+}
+#root .study-app.dark .hub-subject-card img,
+#root .study-app.dark .brand-symbol img,
+#root .study-app.dark .mobile-brand-mark img,
+#root .study-app.dark .hub-art-core img {
+  filter:grayscale(1) brightness(.55)!important;
+}
