@@ -1167,16 +1167,19 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
   border-color:var(--ss-border)!important;
   color:var(--ss-body)!important;
 }
-#root .study-app.dark :is(article,section,aside,.course-card,.chapters-card,.review-card,.ai-card,.progress-row,
-.hub-stats article,.hub-subject-card,.hub-continue,.hub-current-lesson,.hub-chapter-list>button,
-.topic-example,.topic-check,.teacher-intro,.teacher-route,.teacher-board,.teacher-common-mistake,
-.teacher-memory-line,.key-concept,.cee-important-box,.lesson-key-highlight,.global-search-result){
+/* Keep card styling only on actual dashboard cards, not every semantic section */
+#root .study-app.dark :is(.hub-stats article,.hub-subject-card,.hub-continue,.hub-current-lesson,
+.course-card,.chapters-card,.review-card,.ai-card,.progress-row,.hub-chapter-list>button,
+.topic-example,.topic-check,.teacher-intro,.teacher-route,.teacher-board,
+.teacher-common-mistake,.teacher-memory-line,.key-concept,.cee-important-box,
+.lesson-key-highlight,.global-search-result){
   background:var(--ss-surface)!important;
   border:1px solid var(--ss-border)!important;
   color:var(--ss-body)!important;
-  box-shadow:0 8px 24px rgba(0,0,0,.16)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.12)!important;
 }
-#root .study-app.dark :is(.hub-stats article,.hub-subject-card,.hub-continue,.hub-current-lesson,.course-card,.review-card):hover{
+#root .study-app.dark :is(.hub-stats article,.hub-subject-card,.hub-continue,.hub-current-lesson,
+.course-card,.review-card):hover{
   background:var(--ss-surface-raised)!important;
   border-color:var(--ss-border-strong)!important;
   transform:translateY(-2px);
@@ -1195,13 +1198,20 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
   color:var(--ss-muted)!important;
   -webkit-text-fill-color:var(--ss-muted)!important;
 }
-#root .study-app.dark :is(button,[role="button"],input,textarea,select,.rail-btn,.secondary-action,.hub-secondary,
-.lesson-save,.word-finder-icon,.focus-toggle){
+/* Style true controls without wrapping every button in a visible tile */
+#root .study-app.dark :is(input,textarea,select){
   background:var(--ss-surface-raised)!important;
   color:var(--ss-body)!important;
   -webkit-text-fill-color:var(--ss-body)!important;
   border:1px solid var(--ss-border)!important;
-  box-shadow:0 2px 8px rgba(0,0,0,.12)!important;
+  box-shadow:none!important;
+}
+#root .study-app.dark :is(.rail-btn,.secondary-action,.hub-secondary,.lesson-save,.word-finder-icon,.focus-toggle){
+  background:transparent!important;
+  color:var(--ss-body)!important;
+  -webkit-text-fill-color:var(--ss-body)!important;
+  border:1px solid transparent!important;
+  box-shadow:none!important;
 }
 #root .study-app.dark :is(button,[role="button"],.rail-btn,.secondary-action,.hub-secondary):hover{
   background:var(--ss-surface-hover)!important;
