@@ -430,3 +430,89 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .concept-flow article small{color:#aebfd2!important}
 .study-app.dark .series-differences span{color:#aebfd2!important}
 .study-app.dark .topic-figure-grid figure figcaption{color:#aebfd2!important}
+
+
+/* Contrast pass: cover secondary dashboard labels and teacher lesson panels */
+.study-app.light .hub-stats article,
+.study-app.light .hub-subject-card,
+.study-app.light .hub-ai-panel,
+.study-app.light .hub-section-card,
+.study-app.light .hub-stat-card{background:#fff!important;border-color:#dce4ee!important;color:#243247!important}
+.study-app.light .hub-stats article b,
+.study-app.light .hub-subject-card h3,
+.study-app.light .hub-section-head h2,
+.study-app.light .hub-ai-panel h2,
+.study-app.light .hub-stat-card b{color:#243247!important}
+.study-app.light .hub-stats article small,
+.study-app.light .hub-subject-card>p,
+.study-app.light .hub-subject-foot small,
+.study-app.light .hub-section-head p,
+.study-app.light .hub-ai-panel p,
+.study-app.light .hub-stat-card small{color:#58697c!important}
+.study-app.light .hub-text-link,
+.study-app.light .hub-subject-foot button{color:#286b53!important}
+.study-app.light .hub-subject-progress{background:#e8edf2!important}
+.study-app.light .hub-subject-progress i{background:#4b9b75!important}
+.study-app.light .hub-welcome-art .hub-float-card{background:#fff!important;border:1px solid #dce4ee!important;color:#243247!important}
+.study-app.light .hub-welcome-art .hub-float-card small{color:#58697c!important}
+.study-app.light .hub-eyebrow,.study-app.light .hub-stat-icon{color:#286b53!important}
+
+/* Light theme: readable text in every teaching panel */
+.study-app.light.lesson-mode .teacher-lesson-copy h3,
+.study-app.light.lesson-mode .teacher-lesson-copy>p{color:#343b36!important}
+.study-app.light.lesson-mode .teacher-worked-example,
+.study-app.light.lesson-mode .teacher-pause,
+.study-app.light.lesson-mode .teacher-board,
+.study-app.light.lesson-mode .teacher-common-mistake,
+.study-app.light.lesson-mode .teacher-memory-line{background:#fffaf1!important;border-color:#e4d8c6!important;color:#343b36!important}
+.study-app.light.lesson-mode .teacher-board h3{color:#40372e!important}
+.study-app.light.lesson-mode .teacher-board .topic-compare-row b{color:#805039!important}
+.study-app.light.lesson-mode .teacher-board .topic-compare-row span,
+.study-app.light.lesson-mode .teacher-worked-example p,
+.study-app.light.lesson-mode .teacher-pause p,
+.study-app.light.lesson-mode .teacher-common-mistake p,
+.study-app.light.lesson-mode .teacher-memory-line p{color:#403b34!important}
+.study-app.light.lesson-mode .teacher-worked-example>b,
+.study-app.light.lesson-mode .teacher-pause>b,
+.study-app.light.lesson-mode .teacher-common-mistake>b,
+.study-app.light.lesson-mode .teacher-memory-line>b{color:#854b35!important}
+.study-app.light.lesson-mode .teaching-step{background:#fff!important;border-color:#dce4ee!important;color:#29384a!important}
+.study-app.light.lesson-mode .teaching-step h3,
+.study-app.light.lesson-mode .teaching-step p{color:#34465d!important}
+.study-app.light.lesson-mode .teacher-route span{color:#d9ebcb!important}
+
+/* Dark theme: remove remaining light-text-on-light-panel combinations */
+.study-app.dark.lesson-mode .teacher-lesson-copy h3,
+.study-app.dark.lesson-mode .teacher-lesson-copy>p{color:#e6edf5!important}
+.study-app.dark.lesson-mode .teacher-worked-example,
+.study-app.dark.lesson-mode .teacher-pause,
+.study-app.dark.lesson-mode .teacher-board,
+.study-app.dark.lesson-mode .teacher-common-mistake,
+.study-app.dark.lesson-mode .teacher-memory-line{background:#17283a!important;border-color:#3a5068!important;color:#e6edf5!important}
+.study-app.dark.lesson-mode .teacher-board h3,
+.study-app.dark.lesson-mode .teacher-board .topic-compare-row span,
+.study-app.dark.lesson-mode .teacher-worked-example p,
+.study-app.dark.lesson-mode .teacher-pause p,
+.study-app.dark.lesson-mode .teacher-common-mistake p,
+.study-app.dark.lesson-mode .teacher-memory-line p{color:#d8e3ef!important}
+.study-app.dark.lesson-mode .teacher-board .topic-compare-row b,
+.study-app.dark.lesson-mode .teacher-worked-example>b,
+.study-app.dark.lesson-mode .teacher-pause>b,
+.study-app.dark.lesson-mode .teacher-common-mistake>b,
+.study-app.dark.lesson-mode .teacher-memory-line>b{color:#e6bd91!important}
+.study-app.dark.lesson-mode .teaching-step{background:#17283a!important;border-color:#3a5068!important;color:#e6edf5!important}
+.study-app.dark.lesson-mode .teaching-step h3,
+.study-app.dark.lesson-mode .teaching-step p{color:#d8e3ef!important}
+.study-app.dark.lesson-mode .step-label{color:#c6dfa9!important}
+
+/* Utility pages: keep muted labels comfortably readable in both themes */
+.study-app.light .stat-grid>div span,
+.study-app.light .subject-progress-row span,
+.study-app.light .settings-row small,
+.study-app.light .note-entry small,
+.study-app.light .flash-card p{color:#58697c!important}
+.study-app.dark .stat-grid>div span,
+.study-app.dark .subject-progress-row span,
+.study-app.dark .settings-row small,
+.study-app.dark .note-entry small,
+.study-app.dark .flash-card p{color:#b8c7d8!important}
