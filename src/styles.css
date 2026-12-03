@@ -34,3 +34,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .study-app>.workspace>.dash-top{flex-basis:64px;height:64px}
  .study-app>.workspace>.dashboard-grid,.study-app>.workspace>.lesson-grid{width:100%}
 }
+
+
+.mcq-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.mcq-options .secondary-action{justify-content:flex-start;text-align:left;white-space:normal;min-height:44px}
+.mcq-options .secondary-action.selected{border-color:var(--accent,#8b7cff);background:rgba(139,124,255,.14)}
+.lesson-notes-content .key-concept{margin:18px 0;padding:20px;border-radius:16px}
+.lesson-notes-content .key-concept ul{padding-left:22px}
+.lesson-notes-content .key-concept li{margin:9px 0;line-height:1.65}
+@media(max-width:650px){.mcq-options{grid-template-columns:1fr}}
