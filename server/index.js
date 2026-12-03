@@ -124,6 +124,9 @@ const server = http.createServer(async (req, res) => {
 
   // Render's health checker does not send an Origin header, so keep this
   // lightweight health endpoint public and outside the AI route's CORS gate.
+  if (req.method === 'GET' && req.url === '/health') {
+    return send(res, 200, { ok: true, service: 'StudySphere AI' }, origin)
+  }
 
   if (origin !== ALLOWED_ORIGIN) return send(res, 403, { error: 'Origin not allowed.' }, '')
   if (req.method === 'OPTIONS') {
