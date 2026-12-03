@@ -46,10 +46,7 @@ const routeFromHash=():{p:Page;s:(typeof subjects)[number];c:Chapter;t:string}|n
  const t=chosenChapter.topics.includes(topicPath)?topicPath:chosenChapter.topics[0]
  return{p,s:chosenSubject,c:chosenChapter,t}
  }catch{return null}}
-const routeToHash=(p:Page,s:Subject,c:Chapter,t:string)=>{
- const si=subjects.findIndex(x=>x.name===s),ci=subjects[si]?.chapters.findIndex(x=>x.title===c.title)??0,ti=subjects[si]?.chapters[ci]?.topics.indexOf(t)??0
- return '#/'+[p,slugifyRouteId(s),c.id,encodeURIComponent(t)].join('/')
-}
+const routeToHash=(p:Page,s:Subject,c:Chapter,t:string)=>'#/'+[p,slugifyRouteId(s),c.id,encodeURIComponent(t)].join('/')
 const start=(()=>{const route=routeFromHash(),l=read<{page?:Page;s?:string;c?:string;t?:string}>('ss-location',read<{s?:string;c?:string}|null>('ss-last',null)??{}),s=subjects.find(x=>x.name===l.s),c=s?.chapters.find(x=>x.title===l.c),chosenSubject=route?.s??s??subjects[0],chosenChapter=route?.c??c??chosenSubject.chapters[0],validPages:Page[]=['dashboard','chapter','practice','notes','progress','profile','settings'];return{s:chosenSubject,c:chosenChapter,t:route?.t??(chosenChapter.topics.includes(l.t??'')?l.t!:chosenChapter.topics[0]),p:route?.p??(validPages.includes(l.page as Page)?l.page as Page:'dashboard')}})()
 export default function App(){
 const [page,setPage]=useState<Page>(start.p),[focusMode,setFocusMode]=useState(false),[subject,setSubject]=useState<Subject>(start.s.name),[chapter,setChapter]=useState<Chapter>(start.c),[topic,setTopic]=useState(start.t)
