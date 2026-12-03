@@ -50,11 +50,11 @@ const send = (res, status, data, origin) => {
 }
 
 const getClientIp = (req) => {
-  // On Render, use the single client-IP header supplied by the edge proxy.
-  // Do not trust the first X-Forwarded-For value: callers can supply a forged
-  // chain before it reaches an upstream proxy.
-  const realIp = req.headers['x-real-ip']?.toString().trim()
-  const candidate = realIp && isIP(realIp) ? realIp : req.socket.remoteAddress || 'unknown'
+  // Render routes public traffic through Cloudflare. Prefer Cloudflare's
+  // single-value client-IP header rather than the spoofable leftmost
+  // X-Forwarded-For entry.
+  const cloudflareIp = req.headers['cf-connecting-ip']?.toString().trim()
+  const candidate = cloudflareIp && isIP(cloudflareIp) ? cloudflareIp : req.socket.remoteAddress || 'unknown'
   return candidate.slice(0, 100)
 }
 
