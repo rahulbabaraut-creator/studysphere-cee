@@ -1420,3 +1420,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .practice-correct{color:#28764b}
 .practice-incorrect{color:#a45a42}
 @media(max-width:620px){.practice-question .mcq-options{grid-template-columns:1fr}.practice-score{align-items:flex-start}.practice-score>span{min-width:130px}}
+
+
+.notes-panel .autosave.save-error{color:#b4533c}
+.notes-panel .autosave{white-space:normal}
