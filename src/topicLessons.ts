@@ -563,6 +563,46 @@ sections:[
 ],
 commonMistake:'Do not mix up genotype and phenotype ratios, and do not assume all genes assort independently regardless of linkage.',
 memoryLine:'Aa × Aa → genotype 1:2:1; phenotype 3:1 under complete dominance.'
+},
+'Miller–Urey experiment':{
+sections:[
+{heading:'Turn a hypothesis into an experiment',body:'Oparin and Haldane proposed that simple chemistry on early Earth might produce organic building blocks. Miller and Urey designed an apparatus to test whether some organic molecules could form under a simulated environment.'},
+{heading:'Follow the apparatus',body:'Water was heated to create vapour. The vapour circulated through a chamber containing gases and an electrical discharge. A condenser cooled the mixture, and a trap collected products for analysis.'},
+{heading:'Understand the result',body:'The collected mixture contained amino acids and other organic compounds. This showed that some organic building blocks can form abiotically under the chosen experimental conditions.'},
+{heading:'State the limitation',body:'The experiment did not create living cells or prove the exact atmosphere of early Earth. The original gas mixture is not considered a settled description of the early atmosphere.'}
+],
+commonMistake:'Do not claim that Miller and Urey created life. They produced some organic compounds, including amino acids, not a living cell.',
+memoryLine:'1953 · Miller + Urey · electrical discharge · amino acids · no life created.'
+},
+'Evidence of evolution: morphological, anatomical, paleontological, embryological and biochemical':{
+sections:[
+{heading:'Look for evidence from different fields',body:'Evolution is supported by several independent lines of evidence. Similar patterns across anatomy, fossils, development and molecules are especially persuasive when considered together.'},
+{heading:'Compare homologous and analogous structures',body:'Homologous structures share an underlying evolutionary origin, even when their functions differ. Analogous structures perform similar functions but evolved independently from different ancestral structures.'},
+{heading:'Read the fossil record',body:'Fossils document organisms from different geological periods, extinction and changes through time. Transitional fossils can show combinations of features seen in older and later groups.'},
+{heading:'Use embryos and molecules carefully',body:'Comparative embryology can reveal shared developmental patterns. Similarities in DNA and protein sequences can help infer evolutionary relationships; more sequence similarity often supports a closer relationship, when comparable genes are examined.'}
+],
+commonMistake:'Do not use “homologous” and “analogous” as synonyms. Homology concerns shared ancestry; analogy concerns similar function arising independently.',
+memoryLine:'Morphology · anatomy · fossils · embryos · molecules: independent evidence that converges.'
+},
+'Darwinism':{
+sections:[
+{heading:'Variation exists within populations',body:'Individuals in a population are not identical. Darwin recognised variation, although modern genetics later explained how many forms of variation are inherited.'},
+{heading:'More offspring are produced than can survive',body:'Populations can produce more offspring than available resources can support. This creates competition and differences in survival and reproduction.'},
+{heading:'Natural selection changes populations',body:'Individuals with heritable traits that improve reproductive success in a particular environment tend, on average, to leave more offspring. Those traits can become more common over generations.'},
+{heading:'Keep the level of evolution clear',body:'Natural selection acts on individuals, but populations evolve across generations as the frequencies of heritable traits change. Individuals do not evolve genetically during their own lifetime.'}
+],
+commonMistake:'Do not say organisms develop a needed trait because they try or need it. Natural selection acts on heritable variation that already exists.',
+memoryLine:'Heritable variation + differential reproductive success → population change over generations.'
+},
+'Neo-Darwinism':{
+sections:[
+{heading:'Combine selection with genetics',body:'The modern evolutionary synthesis joins Darwinian natural selection with Mendelian genetics and population genetics. Evolution can be described as a change in allele frequencies in populations across generations.'},
+{heading:'Mutation and recombination create variation',body:'Mutation produces new alleles. Recombination during meiosis reshuffles existing alleles into new combinations. These processes provide variation on which evolutionary forces can act.'},
+{heading:'Know the major evolutionary forces',body:'Natural selection causes non-random differences in reproductive success. Genetic drift changes allele frequencies by chance, especially in small populations. Gene flow moves alleles between populations.'},
+{heading:'Connect the mechanisms',body:'Mutation, recombination, selection, drift and gene flow can interact. Their combined effects influence genetic variation and how populations diverge over time.'}
+],
+commonMistake:'Do not confuse genetic drift with natural selection: drift is random with respect to fitness, while selection is associated with differences in reproductive success.',
+memoryLine:'Modern synthesis = Mendelian genetics + natural selection + population-level mechanisms.'
 }
 
 };
