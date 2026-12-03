@@ -389,6 +389,52 @@ examFocus:'Practise separating genotype ratio from phenotype ratio. For Aa × Aa
 check:'For Aa × Aa under complete dominance, what is the expected phenotypic ratio?',
 options:['1:2:1','3:1','1:1','9:3:3:1'],answer:1,
 why:'Three offspring combinations (AA, Aa and Aa) show the dominant phenotype, while aa shows the recessive phenotype.'
+},
+'Photosynthesis: significance and photosynthetic pigments':{
+title:'Photosynthesis — capturing light energy',
+hook:'Photosynthesis converts light energy into chemical energy stored in organic molecules. It supports most food chains and releases oxygen in oxygenic photosynthesis.',
+explanation:[
+'In plants, photosynthesis mainly occurs in chloroplasts. Chlorophyll and accessory pigments absorb light at different wavelengths. The absorbed energy drives reactions that ultimately support the synthesis of carbohydrates.',
+'The light-dependent reactions occur in the thylakoid membranes. Light excites electrons in photosystems II and I. Water is split at photosystem II, releasing oxygen, protons and electrons. Electron transport helps establish a proton gradient used by ATP synthase to make ATP.',
+'In non-cyclic electron flow, electrons ultimately reduce NADP⁺ to NADPH. ATP and NADPH are then used in the Calvin–Benson cycle in the stroma. The Calvin cycle fixes carbon dioxide and uses energy to produce triose phosphate, which can be used to form carbohydrates.',
+'Chlorophyll a is the primary reaction-centre pigment in oxygenic photosynthesis. Chlorophyll b and carotenoids act as accessory pigments by absorbing additional wavelengths and transferring energy to reaction centres. Carotenoids also help protect photosynthetic structures from excess light.',
+'Photosynthesis is affected by light intensity, carbon dioxide concentration, temperature, water availability and pigment condition. A limiting factor can restrict the rate even when other factors are favourable.'
+],
+comparison:[
+{label:'Light reactions',value:'Thylakoid membranes · produce ATP and NADPH · release O₂ from water'},
+{label:'Calvin–Benson cycle',value:'Chloroplast stroma · fixes CO₂ · uses ATP and NADPH'},
+{label:'Chlorophyll a',value:'Primary photosynthetic pigment in reaction centres'},
+{label:'Accessory pigments',value:'Chlorophyll b and carotenoids broaden light absorption'},
+{label:'Oxygen source',value:'O₂ released in oxygenic photosynthesis comes from water splitting'}
+],
+analogy:'The light reactions charge reusable energy carriers, ATP and NADPH. The Calvin cycle uses that stored energy to build carbon-containing molecules from carbon dioxide.',
+examFocus:'Know the location and products of the two stages, the role of photosystems I and II, the origin of released oxygen, and the difference between chlorophyll a and accessory pigments.',
+check:'The oxygen released during oxygenic photosynthesis comes directly from:',
+options:['Carbon dioxide','Glucose','Water','Chlorophyll'],answer:2,
+why:'Water is split during the light-dependent reactions at photosystem II, releasing molecular oxygen.'
+},
+'Chemical equilibrium, law of mass action, Kc and Kp':{
+title:'Chemical equilibrium — a dynamic balance',
+hook:'At equilibrium, a reversible reaction has not stopped. Forward and reverse reactions continue at equal rates, so macroscopic concentrations remain constant.',
+explanation:[
+'A reversible reaction can proceed in both directions. In a closed system, the forward reaction may initially be faster, but as products accumulate the reverse reaction rate increases. Equilibrium is reached when the two rates become equal.',
+'For aA + bB ⇌ cC + dD, the concentration equilibrium constant is Kc = [C]^c[D]^d / ([A]^a[B]^b), with equilibrium concentrations raised to their stoichiometric coefficients. Pure solids and pure liquids are omitted from this expression.',
+'For gaseous equilibria, Kp is written using equilibrium partial pressures. For an ideal-gas reaction, Kp = Kc(RT)^Δn, where Δn is the total gaseous product coefficients minus the total gaseous reactant coefficients.',
+'A large K value indicates that products are favoured at equilibrium; a small K value indicates reactants are favoured. The value does not tell how quickly equilibrium is reached.',
+'Le Chatelier’s principle predicts how an equilibrium position responds to a disturbance. Adding a reactant tends to shift the system toward products; increasing pressure favours the side with fewer moles of gas. A catalyst speeds both directions and helps equilibrium be reached sooner, but does not change K or the equilibrium composition at a fixed temperature.'
+],
+comparison:[
+{label:'Dynamic equilibrium',value:'Forward rate = reverse rate; concentrations remain constant'},
+{label:'Kc',value:'Equilibrium expression using molar concentrations'},
+{label:'Kp',value:'Equilibrium expression using partial pressures of gases'},
+{label:'Temperature',value:'Changes the equilibrium constant'},
+{label:'Catalyst',value:'Changes the rate of reaching equilibrium, not K'}
+],
+analogy:'Imagine two escalators moving people between floors. If people move upward and downward at equal rates, the number of people on each floor stays constant even though movement continues.',
+examFocus:'Write the equilibrium expression carefully using coefficients as powers. Omit pure solids and liquids. Remember: only temperature changes the value of the equilibrium constant for a given reaction; a catalyst does not.',
+check:'What happens to the equilibrium constant when a catalyst is added at constant temperature?',
+options:['It increases','It decreases','It remains unchanged','It becomes zero'],answer:2,
+why:'A catalyst lowers activation energy for both forward and reverse reactions. It changes how quickly equilibrium is reached, not the equilibrium constant.'
 }
 
 }
@@ -563,6 +609,26 @@ sections:[
 ],
 commonMistake:'Do not mix up genotype and phenotype ratios, and do not assume all genes assort independently regardless of linkage.',
 memoryLine:'Aa × Aa → genotype 1:2:1; phenotype 3:1 under complete dominance.'
+},,
+'Photosynthesis: significance and photosynthetic pigments':{
+sections:[
+{heading:'Locate the process',body:'In plants, photosynthesis mainly takes place in chloroplasts. The light-dependent reactions occur in thylakoid membranes, while the Calvin–Benson cycle occurs in the stroma.'},
+{heading:'Capture light energy',body:'Chlorophyll a is the primary reaction-centre pigment. Chlorophyll b and carotenoids are accessory pigments that broaden the range of light absorbed. Carotenoids also help protect the photosynthetic apparatus.'},
+{heading:'Make ATP and NADPH',body:'Light excites electrons in photosystems II and I. Water is split at photosystem II, releasing oxygen. Electron transport establishes a proton gradient that drives ATP synthesis, and electrons ultimately help reduce NADP⁺ to NADPH.'},
+{heading:'Fix carbon dioxide',body:'The Calvin–Benson cycle uses ATP and NADPH to fix carbon dioxide and produce triose phosphate. The products can be used to make carbohydrates and other organic molecules.'}
+],
+commonMistake:'Do not say oxygen comes from carbon dioxide. In oxygenic photosynthesis, the released oxygen comes from water split during the light reactions.',
+memoryLine:'Thylakoid: light reactions → ATP + NADPH + O₂. Stroma: Calvin cycle fixes CO₂.'
 },
+'Chemical equilibrium, law of mass action, Kc and Kp':{
+sections:[
+{heading:'Equilibrium is dynamic',body:'Forward and reverse reactions continue at equal rates. The concentrations remain constant, but they are not necessarily equal to one another.'},
+{heading:'Build the Kc expression',body:'For aA + bB ⇌ cC + dD, place product concentrations over reactant concentrations and use the coefficients as powers. Use equilibrium concentrations, and omit pure solids and pure liquids.'},
+{heading:'Understand Kp and Kc',body:'Kp uses partial pressures for gaseous species. For ideal gases, Kp = Kc(RT)^Δn, where Δn is gaseous product coefficients minus gaseous reactant coefficients.'},
+{heading:'Apply Le Chatelier’s principle',body:'A system responds to a disturbance in a way that tends to oppose it. Added reactant generally favours products; higher pressure favours the side with fewer gas molecules. Temperature changes K, while a catalyst does not change K.'}
+],
+commonMistake:'Do not claim that a catalyst shifts equilibrium or changes K. It speeds up both directions and reduces the time needed to reach equilibrium.',
+memoryLine:'Equilibrium: equal rates. K: products over reactants. Temperature changes K; catalyst does not.'
+}
 
 };
