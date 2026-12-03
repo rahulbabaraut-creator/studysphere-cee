@@ -94,15 +94,15 @@ const messages=conversations.find(item=>item.id===activeChatId)?.messages??conve
 const current=subjects.find(s=>s.name===subject)!,all=subjects.flatMap(s=>s.chapters.map(c=>({...c,subject:s.name}))),total=all.reduce((n,c)=>n+c.topics.length,0),completed=checked.length
 const key=subject+':'+chapter.title,topicKey=key+':'+topic
 const topicSearchResults=globalSearchQuery.trim()?subjects.flatMap(s=>s.chapters.flatMap(ch=>ch.topics.filter(t=>normalizeSearch(t+' '+ch.title+' '+s.name).includes(normalizeSearch(globalSearchQuery.trim()))).map(t=>({subject:s.name,chapter:ch,topic:t})))).slice(0,30):[]
-useEffect(()=>write('ss-checks',checked),[checked])
-useEffect(()=>write('ss-practice-answers',practiceAnswers),[practiceAnswers])
+useEffect(()=>{write('ss-checks',checked)},[checked])
+useEffect(()=>{write('ss-practice-answers',practiceAnswers)},[practiceAnswers])
 useEffect(()=>{setNotesSaveStatus('saving');const timer=window.setTimeout(()=>setNotesSaveStatus(write('ss-notes',notes)?'saved':'error'),350);return()=>window.clearTimeout(timer)},[notes])
-useEffect(()=>write('ss-later',later),[later])
-useEffect(()=>write('ss-dark',dark),[dark])
-useEffect(()=>write('ss-profile-name',profileName.trim()||'Student'),[profileName])
-useEffect(()=>write('ss-profile-goal',profileGoal),[profileGoal])
-useEffect(()=>write('ss-last',{s:subject,c:chapter.title}),[subject,chapter])
-useEffect(()=>write('ss-location',{page,s:subject,c:chapter.title,t:topic}),[page,subject,chapter,topic])
+useEffect(()=>{write('ss-later',later)},[later])
+useEffect(()=>{write('ss-dark',dark)},[dark])
+useEffect(()=>{write('ss-profile-name',profileName.trim()||'Student')},[profileName])
+useEffect(()=>{write('ss-profile-goal',profileGoal)},[profileGoal])
+useEffect(()=>{write('ss-last',{s:subject,c:chapter.title})},[subject,chapter])
+useEffect(()=>{write('ss-location',{page,s:subject,c:chapter.title,t:topic})},[page,subject,chapter,topic])
 useEffect(()=>{write('ss-ai-conversations',conversations.slice(0,40));write('ss-ai-active-id',activeChatId);write('ss-ai-messages',messages.slice(-50))},[conversations,activeChatId,messages])
 useEffect(()=>{
  const route=routeToHash(page,subject,chapter,topic)
