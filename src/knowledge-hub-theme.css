@@ -1008,3 +1008,44 @@ html,body,#root{background:var(--hub-bg)!important;color:var(--hub-text);font-fa
 .study-app.dark .global-search-result small,.study-app.dark .global-search-footer,
 .study-app.dark .global-search-empty{color:#707178!important;}
 .study-app.dark .global-search-heading>button{background:#24252b!important;color:#92939a!important;}
+
+
+/* Final override: keep the entire lesson title/header muted in dark mode */
+.study-app.dark.lesson-mode .lesson-heading,
+.study-app.dark.lesson-mode .lesson-heading>div,
+.study-app.dark.lesson-mode .lesson-heading .lesson-breadcrumb,
+.study-app.dark.lesson-mode .lesson-heading h1,
+.study-app.dark.lesson-mode .lesson-heading h2,
+.study-app.dark.lesson-mode .lesson-heading span,
+.study-app.dark.lesson-mode .lesson-heading p{
+  background:transparent!important;
+  color:#85868c!important;
+  text-shadow:none!important;
+  box-shadow:none!important;
+}
+.study-app.dark.lesson-mode .lesson-heading{
+  background:#191a1f!important;
+  border-color:#303138!important;
+}
+.study-app.dark.lesson-mode .lesson-heading h1{
+  color:#a0a1a8!important;
+  font-weight:600!important;
+}
+.study-app.dark.lesson-mode .lesson-heading .lesson-save,
+.study-app.dark.lesson-mode .lesson-heading .word-finder-icon,
+.study-app.dark.lesson-mode .lesson-heading .focus-toggle,
+.study-app.dark.lesson-mode .lesson-heading button{
+  background:#202127!important;
+  color:#85868c!important;
+  border:1px solid #35363e!important;
+  box-shadow:none!important;
+}
+.study-app.dark.lesson-mode .lesson-heading button:hover{
+  background:#25262c!important;
+  color:#92939a!important;
+  border-color:#41424a!important;
+}
+.study-app.dark.lesson-mode .lesson-heading svg{
+  color:#85868c!important;
+  filter:none!important;
+}
