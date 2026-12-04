@@ -315,17 +315,20 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
     <button type="button" className="course-category-toggle" aria-expanded={groupOpen} onClick={()=>toggleExpanded(groupKey,'group',s.name)}>
      <span>{group.title}</span><small>{s.name==='Biology'?group.chapters.length:groupTopics} chapters</small><ChevronDown size={14} className={'course-tree-chevron '+(groupOpen?'is-open':'')}/>
     </button>
-    {groupOpen&&<div className="course-chapters">{s.name==='Biology'?group.chapters.map(c=>{
-     const isCurrent=s.name===subject&&chapter.title===c.title,chapterDone=checked.filter(item=>item.startsWith(s.name+':'+c.title+':')).length;
-     return <button type="button" key={c.title} className={'syllabus-chapter '+(isCurrent?'current':'')} onClick={()=>openChapter(s.name,c,c.topics[0])}>
-      <span>{c.title}</span><small>{chapterDone}/{c.topics.length}</small>
-     </button>
-    }):group.chapters.flatMap(c=>c.topics.map(t=>{
-     const isCurrent=s.name===subject&&chapter.title===c.title&&topic===t,isDone=checked.includes(s.name+':'+c.title+':'+t);
-     return <button type="button" key={c.title+':'+t} className={'syllabus-chapter '+(isCurrent?'current':'')} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(t);setPage('chapter');setExpanded([subjectExpandKey(s.name),groupExpandKey(s.name,group.title)]);setMobileNav(false)}}>
-      <span>{t}</span><small>{isDone?'Revised':''}</small>
-     </button>
-    }))}</div>}
+    {groupOpen&&<div className="course-chapters">{group.chapters.map(c=>{
+     const isCurrent=s.name===subject&&chapter.title===c.title,chapterDone=checked.filter(item=>item.startsWith(s.name+':'+c.title+':')).length,chapterOpen=expanded.includes(chapterExpandKey(s.name,c.title));
+     return <div className="course-chapter-node" key={c.title}>
+      <button type="button" className={'syllabus-chapter '+(isCurrent?'current':'')} aria-expanded={chapterOpen} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(c.topics[0]);setPage('chapter');setExpanded(v=>v.includes(chapterExpandKey(s.name,c.title))?v.filter(x=>x!==chapterExpandKey(s.name,c.title)):[...v,subjectExpandKey(s.name),groupExpandKey(s.name,group.title),chapterExpandKey(s.name,c.title)]);setMobileNav(false)}}>
+       <span>{c.title}</span><small>{chapterDone}/{c.topics.length}</small><ChevronDown size={13} className={'course-tree-chevron '+(chapterOpen?'is-open':'')}/>
+      </button>
+      {chapterOpen&&<div className="course-topic-children">{c.topics.map((t,index)=>{
+       const isCurrent=s.name===subject&&chapter.title===c.title&&topic===t,isDone=checked.includes(s.name+':'+c.title+':'+t);
+       return <button type="button" key={t} className={'course-topic-link '+(isCurrent?'current':'')} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(t);setPage('chapter');setExpanded([subjectExpandKey(s.name),groupExpandKey(s.name,group.title),chapterExpandKey(s.name,c.title)]);setMobileNav(false)}}>
+        <span>{String(index+1).padStart(2,'0')}</span><b>{t}</b>{isDone&&<Check size={13}/>}
+       </button>
+      })}</div>}
+     </div>
+    })}</div>}
    </div>
   })}</div>}
  </section>
@@ -354,10 +357,7 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
   <div className="reading-progress-track"><i style={{width:chapterProgress+'%'}}/></div>
   <div className="reading-progress-bottom"><span>Keep moving one concept at a time.</span><span>{Math.max(0,chapter.topics.length-chapterRevised)} left to revise</span></div>
 </div>
-{subject==='Biology'&&<nav className="chapter-topic-nav" aria-label="Topics in this chapter">
-  <div className="chapter-topic-nav-heading"><b>Topics in this chapter</b><span>{chapter.topics.indexOf(topic)+1} of {chapter.topics.length}</span></div>
-  <div className="chapter-topic-nav-list">{chapter.topics.map((item,index)=><button type="button" key={item} className={'chapter-topic-nav-item '+(topic===item?'active':'')} aria-current={topic===item?'page':undefined} onClick={()=>{setTopic(item);setWordQuery('');setWordFinderOpen(false)}}><span>{String(index+1).padStart(2,'0')}</span><b>{item}</b>{topic===item&&<Check size={15}/>}</button>)}</div>
-</nav>}
+
 {revisionMode&&<div className="reading-revision-note"><Brain size={17}/><span><b>Revision mode is on.</b> Review the key concepts and exam points as you work through this lesson.</span></div>}
 {topicLessons[topic]&&<details className="lesson-quick-cee"><summary><Sparkles size={15}/> CEE exam tip (open when revising)</summary><p>{topicLessons[topic].examFocus}</p>{teacherLessons[topic]&&<p><b>Common trap:</b> {teacherLessons[topic].commonMistake}</p>}</details>}{topicLessons[topic]&&<div className="topic-class"><div className="topic-class-head"><h2>{topicLessons[topic].title}</h2><p>{teachingPreview(topicLessons[topic].hook).preview}</p></div><details className="lesson-visual-details"><summary>Show me a visual explanation</summary><div className="topic-diagram">
 <div className="topic-diagram-heading"><b><BookOpen size={17}/> Labelled study diagram</b><span>SCHEMATIC · NOT TO SCALE</span></div>
