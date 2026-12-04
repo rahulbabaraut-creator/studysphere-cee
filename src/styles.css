@@ -1430,3 +1430,33 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* Word Finder uses the CSS Custom Highlight API so React keeps ownership of the DOM. */
 .study-app.lesson-mode ::highlight(word-finder-hit){background:#f5d77b;color:#302315;text-decoration:underline;text-decoration-color:#c58a28;text-decoration-thickness:2px}
 .study-app.lesson-mode ::highlight(word-finder-active){background:#e99a42;color:#24180f;text-decoration:underline;text-decoration-color:#8e4d20;text-decoration-thickness:3px}
+
+
+/* Keep primary navigation anchored while the lesson content scrolls. */
+#root .study-app>.rail{
+  position:fixed!important;left:0!important;top:0!important;bottom:0!important;
+  height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;
+  z-index:120!important;border-radius:0 18px 18px 0!important;
+}
+#root .study-app>.workspace{
+  margin-left:66px!important;width:calc(100% - 66px)!important;
+  min-height:100vh!important;
+}
+#root .study-app>.workspace>.dash-top{
+  position:sticky!important;top:0!important;z-index:110!important;
+  flex-shrink:0!important;backdrop-filter:blur(16px);
+}
+/* Expanded reading is distraction-free: hide both navigation bars entirely. */
+#root .study-app.focus-reading-mode>.rail,
+#root .study-app.focus-reading-mode>.workspace>.dash-top{
+  display:none!important;
+}
+#root .study-app.focus-reading-mode>.workspace{
+  margin-left:0!important;width:100%!important;
+}
+@media(max-width:760px){
+  #root .study-app>.rail{position:fixed!important;left:0!important;top:0!important;bottom:0!important}
+  #root .study-app>.workspace{margin-left:0!important;width:100%!important}
+  #root .study-app>.workspace>.dash-top{position:sticky!important;top:0!important}
+  #root .study-app.focus-reading-mode>.rail{display:none!important}
+}
