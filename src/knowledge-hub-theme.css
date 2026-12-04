@@ -2782,3 +2782,17 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 @media(max-width:760px){
   .study-app.lesson-mode .floating-reading-toggle{left:14px!important;right:auto!important;bottom:14px!important;min-height:46px!important;padding:0 16px!important}
 }
+
+
+/* Independent fixed Expand pill: rendered beside the AI widget, not inside the lesson header. */
+#root .study-app .ss-expand-launcher{
+  position:fixed!important;left:24px!important;right:auto!important;bottom:24px!important;top:auto!important;
+  z-index:2147483000!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  width:auto!important;height:52px!important;min-height:52px!important;padding:0 20px!important;margin:0!important;
+  border:0!important;border-radius:999px!important;background:#243b58!important;color:#f7fbff!important;
+  -webkit-text-fill-color:#f7fbff!important;font-size:14px!important;font-weight:700!important;line-height:1!important;
+  box-shadow:0 10px 32px rgba(20,35,58,.24)!important;cursor:pointer!important;transform:none!important;
+}
+#root .study-app .ss-expand-launcher:hover{transform:translateY(-2px)!important;box-shadow:0 14px 36px rgba(20,35,58,.3)!important}
+#root .study-app.dark .ss-expand-launcher{background:#536b89!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media(max-width:600px){#root .study-app .ss-expand-launcher{left:14px!important;bottom:14px!important;height:48px!important;min-height:48px!important;padding:0 16px!important}}
