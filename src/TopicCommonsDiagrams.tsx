@@ -42,9 +42,9 @@ export default function TopicCommonsDiagrams({ topic }: { topic: string }) {
         format: 'json',
         origin: '*',
         generator: 'search',
-        gsrsearch: `filetype:bitmap "${topic}" diagram`,
+        gsrsearch: `filetype:bitmap ${topic}`,
         gsrnamespace: '6',
-        gsrlimit: '12',
+        gsrlimit: '20',
         prop: 'imageinfo',
         iiprop: 'url|extmetadata',
         iiurlwidth: '1100'
