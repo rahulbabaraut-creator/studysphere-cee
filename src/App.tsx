@@ -318,7 +318,7 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
     {groupOpen&&<div className="course-chapters">{group.chapters.map(c=>{
      const isCurrent=s.name===subject&&chapter.title===c.title,chapterDone=checked.filter(item=>item.startsWith(s.name+':'+c.title+':')).length,chapterOpen=expanded.includes(chapterExpandKey(s.name,c.title));
      return <div className="course-chapter-node" key={c.title}>
-      <button type="button" className={'syllabus-chapter '+(isCurrent?'current':'')} aria-expanded={chapterOpen} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(c.topics[0]);setPage('chapter');setExpanded(v=>v.includes(chapterExpandKey(s.name,c.title))?v.filter(x=>x!==chapterExpandKey(s.name,c.title)):[...v,subjectExpandKey(s.name),groupExpandKey(s.name,group.title),chapterExpandKey(s.name,c.title)]);setMobileNav(false)}}>
+      <button type="button" className={'syllabus-chapter '+(isCurrent?'current':'')} aria-expanded={chapterOpen} onClick={()=>{setSubject(s.name);setChapter(c);setTopic(c.topics[0]);setPage('chapter');setExpanded(v=>Array.from(new Set([...v,subjectExpandKey(s.name),groupExpandKey(s.name,group.title),chapterExpandKey(s.name,c.title)])));setMobileNav(false)}}>
        <span>{c.title}</span><small>{chapterDone}/{c.topics.length}</small><ChevronDown size={13} className={'course-tree-chevron '+(chapterOpen?'is-open':'')}/>
       </button>
       {chapterOpen&&<div className="course-topic-children">{c.topics.map((t,index)=>{
