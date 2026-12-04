@@ -2774,3 +2774,15 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 @media(max-width:760px){
   .study-app.lesson-mode .floating-reading-toggle{right:14px!important;bottom:78px!important}
 }
+
+/* Consistent subject > unit > chapter > lesson tree across every subject. */
+.study-app .course-chapter-node{display:block}
+.study-app .course-chapter-node>.syllabus-chapter{width:100%;display:flex;align-items:center;gap:8px}
+.study-app .course-chapter-node>.syllabus-chapter>span{flex:1;min-width:0}
+.study-app .course-topic-children{display:grid;gap:3px;padding:4px 0 7px 13px;margin-left:10px;border-left:1px solid var(--line)}
+.study-app .course-topic-link{width:100%;display:flex;align-items:flex-start;gap:8px;text-align:left;padding:8px 9px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:12px;line-height:1.4;cursor:pointer}
+.study-app .course-topic-link>span{flex:0 0 19px;font-size:10px;opacity:.7;padding-top:1px}
+.study-app .course-topic-link>b{font-weight:550;flex:1;min-width:0}
+.study-app .course-topic-link.current{background:var(--accent-soft);color:var(--ink)}
+.study-app .course-topic-link.current>b{color:var(--accent);font-weight:750}
+.study-app .course-topic-link:hover{background:var(--surface-muted);color:var(--ink)}
