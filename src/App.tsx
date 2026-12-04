@@ -438,6 +438,6 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
 </section>}
 <button className={'ss-ai-launcher '+(chatOpen?'is-open':'')} onClick={()=>setChatOpen(v=>!v)} aria-label={chatOpen?'Close AI tutor':'Open AI tutor'}>{chatOpen?<X size={22}/>:<><MessageCircle size={21}/><span>Ask AI</span></>}</button>
 </div>
-{page==='chapter'&&<button type="button" className="ss-expand-launcher" onClick={()=>setFocusMode(v=>!v)} title={focusMode?"Exit expanded reading view":"Expand reading view"} aria-label={focusMode?"Exit expanded reading view":"Expand reading view"}>{focusMode?<Minimize2 size={20}/>:<Maximize2 size={20}/>}<span>{focusMode?"Exit":"Expand"}</span></button>}
+<button type="button" className="ss-expand-launcher" onClick={()=>setFocusMode(v=>!v)} title={focusMode?"Exit expanded reading view":"Expand reading view"} aria-label={focusMode?"Exit expanded reading view":"Expand reading view"}>{focusMode?<Minimize2 size={20}/>:<Maximize2 size={20}/>}<span>{focusMode?"Exit":"Expand"}</span></button>
 </main></div>
 }
