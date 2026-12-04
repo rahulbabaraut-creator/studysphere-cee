@@ -2732,3 +2732,21 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
  #root .study-app .origin-topic-outline a{font-size:10px;padding:6px 8px}
  #root .study-app .origin-core-card{padding:14px!important}
 }
+
+
+/* Biology chapter topic navigation: keep every syllabus topic reachable in the reader. */
+.chapter-topic-nav{margin:18px 0 24px;padding:16px 18px;border:1px solid var(--line,#e6e8eb);border-radius:16px;background:var(--surface,#fff)}
+.chapter-topic-nav-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:var(--text,#20242b);font-size:13px}
+.chapter-topic-nav-heading span{color:var(--muted,#77808c);font-size:12px;font-weight:600}
+.chapter-topic-nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chapter-topic-nav-item{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border:1px solid var(--line,#e6e8eb);border-radius:10px;background:transparent;color:var(--text,#20242b);text-align:left;cursor:pointer;transition:background .16s ease,border-color .16s ease}
+.chapter-topic-nav-item>span{flex:0 0 24px;color:var(--muted,#77808c);font-size:11px;font-variant-numeric:tabular-nums}
+.chapter-topic-nav-item b{flex:1;min-width:0;font-size:12px;font-weight:550;line-height:1.45}
+.chapter-topic-nav-item>svg{flex:0 0 auto;color:var(--accent,#477d65)}
+.chapter-topic-nav-item:hover{border-color:var(--accent,#477d65);background:var(--surface-soft,#f7f9f8)}
+.chapter-topic-nav-item.active{border-color:var(--accent,#477d65);background:var(--accent-soft,#edf5ef)}
+.dark .chapter-topic-nav{background:var(--surface,#171a1f);border-color:var(--line,#30353d)}
+.dark .chapter-topic-nav-item{border-color:var(--line,#30353d);color:var(--text,#edf0f3)}
+.dark .chapter-topic-nav-item:hover{background:var(--surface-soft,#20252b)}
+.dark .chapter-topic-nav-item.active{background:var(--accent-soft,#1d3028)}
+@media(max-width:680px){.chapter-topic-nav{padding:13px;margin:14px 0 20px}.chapter-topic-nav-list{grid-template-columns:1fr}.chapter-topic-nav-item{padding:11px 12px}}
