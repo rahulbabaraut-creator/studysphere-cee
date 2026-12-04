@@ -8,7 +8,7 @@ import { syllabusSubjects } from './syllabus'
 import { lessonContent } from './lessonContent'
 import { topicLessons, teacherLessons } from './topicLessons'
 import TopicCommonsDiagrams from './TopicCommonsDiagrams'
-import { MessageCircle, Activity, ArrowLeft, ArrowUpRight, Atom, BookOpen, BookOpenCheck, Brain, BrainCircuit, Check, ChevronDown, ChevronRight, Clock3, Dna, FileText, FlaskConical, GraduationCap, Home, LayoutGrid, Leaf, Menu, Moon, Orbit, Play, Maximize2, Minimize2, Search, Send, Settings, Sparkles, Sun, Target, Bookmark, ListChecks, X, UserRound } from 'lucide-react'
+import { MessageCircle, Activity, ArrowLeft, ArrowUpRight, Atom, BookOpen, BookOpenCheck, Brain, BrainCircuit, Check, ChevronDown, ChevronRight, Clock3, Dna, FileText, FlaskConical, GraduationCap, Home, LayoutGrid, Leaf, Menu, Moon, Orbit, Play, Maximize2, Minimize2, Search, Send, Settings, Sparkles, Sun, Target, Bookmark, ListChecks, X, UserRound, Trash2 } from 'lucide-react'
 type Subject='Biology'|'Chemistry'|'Physics'|'Mental Ability Test'
 type Chapter={id:string;title:string;topics:string[];tag:string}
 const subjectIcons:Record<Subject,any>={'Biology':Dna,'Chemistry':Atom,'Physics':Orbit,'Mental Ability Test':BrainCircuit}
@@ -247,6 +247,17 @@ const createNewChat=()=>{
  const fresh:ChatConversation={id,title:'New chat',updatedAt:Date.now(),messages:[welcomeChatMessage]}
  setConversations(current=>[fresh,...current].slice(0,40));setActiveChatId(id);setChat('')
 }
+const deleteChat=(id:string)=>{
+ const target=conversations.find(item=>item.id===id)
+ if(!target||chatLoading)return
+ if(!window.confirm('Delete "'+(target.title||'New chat')+'"? This permanently removes the conversation from this device.'))return
+ const remaining=conversations.filter(item=>item.id!==id)
+ if(id===activeChatId){
+  if(remaining.length){setConversations(remaining);setActiveChatId(remaining[0].id)}
+  else{const fresh:ChatConversation={id:'chat-'+Date.now().toString(36),title:'New chat',updatedAt:Date.now(),messages:[welcomeChatMessage]};setConversations([fresh]);setActiveChatId(fresh.id)}
+  setChat('')
+ }else setConversations(remaining)
+}
 const recentConversations=[...conversations].sort((a,b)=>b.updatedAt-a.updatedAt)
 const send=async()=>{const text=chat.trim();if(!text||chatLoading)return;if(!navigator.onLine){updateMessages(v=>[...v,{role:'user',content:text},{role:'assistant',content:'You are offline. Your chat is saved on this device, but the AI tutor needs an internet connection to generate a reply.'}]);setChat('');return}const next=[...messages,{role:'user' as const,content:text}];updateMessages(next);setChat('');setChatLoading(true);setChatWaking(false);const wakeTimer=window.setTimeout(()=>setChatWaking(true),1800);const controller=new AbortController();const requestTimer=window.setTimeout(()=>controller.abort(),35000);try{const response=await fetch('https://studysphere-ai-api.onrender.com/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({subject,chapter:chapter.title,topic,messages:trimChatHistory(next)})});const contentType=response.headers.get('content-type')||'';const data=contentType.includes('application/json')?await response.json():{};if(!response.ok)throw new Error(data.error||'The AI tutor could not answer right now. Please try again.');if(typeof data.answer!=='string'||!data.answer.trim())throw new Error('The AI tutor returned an empty reply. Please try again.');updateMessages(v=>[...v,{role:'assistant',content:data.answer}]);}catch(error){const friendly=error instanceof Error&&error.name==='AbortError'?'The AI tutor is taking longer than expected. Please try again.':error instanceof TypeError?'Could not reach the AI tutor. Check your connection and try again.':error instanceof Error?error.message:'Something went wrong. Please try again.';updateMessages(v=>[...v,{role:'assistant',content:friendly}]);}finally{window.clearTimeout(wakeTimer);window.clearTimeout(requestTimer);setChatWaking(false);setChatLoading(false)}}
 const flashTopics=chapter.topics
@@ -423,7 +434,7 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
 {chatOpen&&<section className="ss-ai-panel" aria-label="StudySphere AI tutor">
 <aside className="ss-ai-recents" aria-label="Recent conversations">
 <div className="ss-ai-recents-head"><span>Recents</span><button type="button" onClick={createNewChat} title="Start a new chat" aria-label="Start a new chat"><span>+</span></button></div>
-<div className="ss-ai-recents-list">{recentConversations.map(item=><button type="button" key={item.id} className={'ss-ai-recent '+(item.id===activeChatId?'active':'')} onClick={()=>{setActiveChatId(item.id);setChat('')}} title={item.title}><MessageCircle size={13}/><span>{item.title||'New chat'}</span></button>)}</div>
+<div className="ss-ai-recents-list">{recentConversations.map(item=><div className={'ss-ai-recent-row '+(item.id===activeChatId?'active':'')} key={item.id}><button type="button" className="ss-ai-recent" onClick={()=>{setActiveChatId(item.id);setChat('')}} title={item.title}><MessageCircle size={13}/><span>{item.title||'New chat'}</span></button><button type="button" className="ss-ai-delete" onClick={()=>deleteChat(item.id)} disabled={chatLoading} title="Delete conversation" aria-label={'Delete conversation: '+(item.title||'New chat')}><Trash2 size={13}/></button></div>)}</div>
 </aside>
 <div className="ss-ai-main">
 <div className="ss-ai-head"><div className="ss-ai-avatar"><img src="/studysphere-mascot.svg" alt="StudySphere owl mascot"/></div><div className="ss-ai-heading"><b>StudySphere AI</b><span className={!isOnline?'ss-ai-offline-status':''}><i/> {isOnline?'CEE learning assistant':'Offline · AI needs internet'}</span></div><button className="ss-ai-new" type="button" onClick={createNewChat}><span>+</span> New chat</button><button className="ss-ai-close" onClick={()=>setChatOpen(false)} aria-label="Close AI tutor"><X size={19}/></button></div>
