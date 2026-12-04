@@ -2822,3 +2822,174 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
   #root .study-app .reading-topic-selector{align-items:stretch;flex-direction:column;gap:10px;padding:12px}
   #root .study-app .reading-topic-selector select{width:100%;max-width:none;min-width:0}
 }
+
+
+/* Immersive reading surface inspired by the supplied learning-layout reference. */
+#root .study-app.lesson-mode .lesson-content.reading-page{
+  min-width:0!important;
+  padding:18px 22px 48px!important;
+  border:1px solid #e9e3d9!important;
+  border-radius:20px!important;
+  background:#fffdf9!important;
+  box-shadow:0 10px 34px rgba(68,54,36,.055)!important;
+  color:#262a2d!important;
+}
+#root .study-app.lesson-mode .reading-page-header{
+  display:flex!important;align-items:flex-start!important;gap:18px!important;
+  padding:8px 4px 18px!important;margin:0 0 14px!important;
+  border-bottom:1px solid #eee8df!important;
+}
+#root .study-app.lesson-mode .reading-page-header .reading-page-copy{min-width:0;flex:1}
+#root .study-app.lesson-mode .reading-page-header .lesson-breadcrumb{
+  color:#9a8975!important;font-size:12px!important;font-weight:650!important;
+}
+#root .study-app.lesson-mode .reading-page-header h1{
+  color:#242a2b!important;font-size:clamp(25px,2.4vw,34px)!important;
+  line-height:1.2!important;letter-spacing:-.7px!important;margin:10px 0 9px!important;
+}
+#root .study-app.lesson-mode .reading-page-header .reading-intro{
+  max-width:760px;color:#6d716f!important;font-size:14px!important;line-height:1.7!important;
+}
+#root .study-app.lesson-mode .reading-page-header .reading-meta{
+  display:flex!important;flex-wrap:wrap!important;gap:8px 16px!important;margin-top:13px!important;
+  color:#8b8b83!important;font-size:11px!important;
+}
+#root .study-app.lesson-mode .reading-page-header .reading-actions{display:flex;flex-wrap:wrap;gap:7px}
+#root .study-app.lesson-mode .reading-page-header .lesson-save{
+  min-height:36px!important;padding:8px 11px!important;border-radius:999px!important;
+  background:#faf6ef!important;border:1px solid #e8dfd2!important;color:#6b5b49!important;
+  font-size:11px!important;
+}
+#root .study-app.lesson-mode .reading-page-header .lesson-save.is-active,
+#root .study-app.lesson-mode .reading-page-header .reading-complete.is-complete{
+  background:#edf4e8!important;border-color:#cddfc1!important;color:#4f7547!important;
+}
+#root .study-app.lesson-mode .reading-topic-selector{
+  margin:0 0 18px!important;padding:11px 14px!important;
+  border:1px solid #eee5d9!important;border-radius:13px!important;
+  background:#fbf8f2!important;
+}
+#root .study-app.lesson-mode .reading-topic-selector-label{color:#8c9a7c!important}
+#root .study-app.lesson-mode .reading-topic-selector-label b{color:#3b413b!important;font-size:12px!important}
+#root .study-app.lesson-mode .reading-topic-selector-label small{color:#929087!important}
+#root .study-app.lesson-mode .reading-topic-selector select{
+  background:#fff!important;border-color:#e5ddcf!important;color:#343a36!important;
+  border-radius:999px!important;max-width:380px!important;
+}
+#root .study-app.lesson-mode .lesson-notes-content.reading-page-content{
+  padding:6px 3px 42px!important;color:#343a37!important;
+}
+#root .study-app.lesson-mode .reading-progress-card{
+  margin:0 0 22px!important;padding:14px 16px!important;
+  border:1px solid #eee8df!important;border-radius:13px!important;background:#fff!important;
+  box-shadow:none!important;
+}
+#root .study-app.lesson-mode .reading-progress-card .reading-eyebrow{color:#9a8b78!important}
+#root .study-app.lesson-mode .reading-progress-card b,
+#root .study-app.lesson-mode .reading-progress-card strong{color:#475b43!important}
+#root .study-app.lesson-mode .reading-progress-track{background:#f0eee9!important}
+#root .study-app.lesson-mode .reading-progress-track i{background:#91b47b!important}
+#root .study-app.lesson-mode .reading-progress-bottom{color:#898b84!important}
+#root .study-app.lesson-mode .topic-class-head{
+  padding:20px 21px!important;margin:0 0 16px!important;
+  background:#fff!important;border:1px solid #ece7df!important;
+  border-radius:15px!important;color:#343a37!important;
+}
+#root .study-app.lesson-mode .topic-class-head h2{
+  color:#2c3430!important;font-size:20px!important;letter-spacing:-.2px!important;
+}
+#root .study-app.lesson-mode .topic-class-head p,
+#root .study-app.lesson-mode .lesson-notes-content p,
+#root .study-app.lesson-mode .lesson-notes-content li{
+  color:#505955!important;font-size:14px!important;line-height:1.78!important;
+}
+#root .study-app.lesson-mode .lesson-notes-content h2,
+#root .study-app.lesson-mode .lesson-notes-content h3,
+#root .study-app.lesson-mode .lesson-notes-content h4{color:#303934!important}
+#root .study-app.lesson-mode .lesson-visual-details{
+  margin:14px 0!important;border:1px solid #eae4da!important;border-radius:12px!important;
+  background:#fcfaf6!important;color:#665c4d!important;overflow:hidden;
+}
+#root .study-app.lesson-mode .lesson-visual-details>summary{
+  padding:12px 15px!important;color:#6f805e!important;font-weight:700!important;
+}
+#root .study-app.lesson-mode .topic-diagram,
+#root .study-app.lesson-mode .topic-figure-grid figure,
+#root .study-app.lesson-mode .topic-learning-grid article,
+#root .study-app.lesson-mode .topic-example,
+#root .study-app.lesson-mode .topic-check,
+#root .study-app.lesson-mode .key-concept,
+#root .study-app.lesson-mode .teacher-intro{
+  background:#fff!important;border:1px solid #eae6df!important;
+  border-radius:14px!important;color:#343a37!important;
+  box-shadow:0 3px 12px rgba(54,48,38,.035)!important;
+}
+#root .study-app.lesson-mode .topic-diagram-heading,
+#root .study-app.lesson-mode .topic-diagram-heading b{color:#485b48!important}
+#root .study-app.lesson-mode .topic-diagram-heading span,
+#root .study-app.lesson-mode .diagram-note{color:#929087!important}
+#root .study-app.lesson-mode .topic-compare-row{border-color:#eee8df!important}
+#root .study-app.lesson-mode .topic-compare-row b{color:#66835c!important}
+#root .study-app.lesson-mode .topic-compare-row span{color:#505955!important}
+#root .study-app.lesson-mode .lesson-quick-cee{
+  margin:14px 0!important;padding:13px 15px!important;border:1px solid #eadfcb!important;
+  border-radius:12px!important;background:#fff9ed!important;color:#67563e!important;
+}
+#root .study-app.lesson-mode .lesson-quick-cee summary{color:#80653e!important;font-weight:700!important}
+#root .study-app.lesson-mode .practice-question-bank{
+  padding:22px 20px!important;border:1px solid #ece7df!important;
+  border-radius:16px!important;background:#fff!important;
+}
+#root .study-app.lesson-mode .practice-question-bank .page-title h2{color:#303934!important}
+#root .study-app.lesson-mode .practice-question{
+  padding:15px!important;border:1px solid #eee9e1!important;border-radius:12px!important;
+  background:#fffdf9!important;
+}
+#root .study-app.lesson-mode .practice-question .mcq-options button{
+  border-radius:10px!important;background:#fff!important;border-color:#e8e3da!important;
+  color:#454c47!important;
+}
+#root .study-app.lesson-mode .practice-question .mcq-options button.selected{
+  background:#edf4e8!important;border-color:#b9d1ab!important;color:#405c39!important;
+}
+#root .study-app.lesson-mode .reading-revision-note{
+  border-radius:12px!important;background:#f2f6ee!important;color:#50664b!important;
+}
+#root .study-app.dark.lesson-mode .lesson-content.reading-page{
+  background:#111f30!important;border-color:#2b4055!important;color:#e8f0f8!important;
+}
+#root .study-app.dark.lesson-mode .reading-page-header{border-color:#2b4055!important}
+#root .study-app.dark.lesson-mode .reading-page-header h1,
+#root .study-app.dark.lesson-mode .topic-class-head h2,
+#root .study-app.dark.lesson-mode .lesson-notes-content h2,
+#root .study-app.dark.lesson-mode .lesson-notes-content h3,
+#root .study-app.dark.lesson-mode .lesson-notes-content h4{color:#edf4fc!important}
+#root .study-app.dark.lesson-mode .reading-page-header .reading-intro,
+#root .study-app.dark.lesson-mode .topic-class-head p,
+#root .study-app.dark.lesson-mode .lesson-notes-content p,
+#root .study-app.dark.lesson-mode .lesson-notes-content li{color:#c1cedd!important}
+#root .study-app.dark.lesson-mode .reading-topic-selector,
+#root .study-app.dark.lesson-mode .reading-progress-card,
+#root .study-app.dark.lesson-mode .topic-class-head,
+#root .study-app.dark.lesson-mode .topic-diagram,
+#root .study-app.dark.lesson-mode .topic-figure-grid figure,
+#root .study-app.dark.lesson-mode .topic-learning-grid article,
+#root .study-app.dark.lesson-mode .topic-example,
+#root .study-app.dark.lesson-mode .topic-check,
+#root .study-app.dark.lesson-mode .key-concept,
+#root .study-app.dark.lesson-mode .teacher-intro,
+#root .study-app.dark.lesson-mode .practice-question-bank,
+#root .study-app.dark.lesson-mode .practice-question{background:#17283a!important;border-color:#30465d!important;color:#e8f0f8!important}
+#root .study-app.dark.lesson-mode .reading-topic-selector-label b,
+#root .study-app.dark.lesson-mode .reading-progress-card b,
+#root .study-app.dark.lesson-mode .reading-progress-card strong{color:#e5f0e2!important}
+#root .study-app.dark.lesson-mode .reading-topic-selector select,
+#root .study-app.dark.lesson-mode .reading-page-header .lesson-save{background:#203349!important;border-color:#3a5068!important;color:#e7eff8!important}
+#root .study-app.dark.lesson-mode .lesson-visual-details,
+#root .study-app.dark.lesson-mode .lesson-quick-cee{background:#1b2d40!important;border-color:#3b5064!important;color:#dce7f3!important}
+@media(max-width:760px){
+  #root .study-app.lesson-mode .lesson-content.reading-page{padding:14px 13px 35px!important;border-radius:15px!important}
+  #root .study-app.lesson-mode .reading-page-header{gap:10px!important}
+  #root .study-app.lesson-mode .reading-page-header .reading-actions{width:100%}
+  #root .study-app.lesson-mode .reading-page-header .reading-intro{font-size:13px!important}
+}
