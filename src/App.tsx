@@ -348,7 +348,7 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
   <div className="reading-actions">
     <button className={'lesson-save reading-mode-toggle '+(revisionMode?'is-active':'')} onClick={()=>setRevisionMode(v=>!v)} aria-pressed={revisionMode}><Brain size={16}/>{revisionMode?'Revision mode on':'Revision mode'}</button>
     <button className="lesson-save word-finder-icon" onClick={()=>setWordFinderOpen(v=>!v)} title={wordFinderOpen?"Close word finder":"Find a word in this lesson"} aria-label={wordFinderOpen?"Close word finder":"Find a word in this lesson"}><Search size={16}/></button>
-    <button className="lesson-save focus-toggle floating-reading-toggle" onClick={()=>setFocusMode(v=>!v)} title={focusMode?"Exit expanded reading view":"Expand reading view"} aria-label={focusMode?"Exit expanded reading view":"Expand reading view"}>{focusMode?<Minimize2 size={18}/>:<Maximize2 size={18}/>}<span>{focusMode?"Exit":"Expand"}</span></button>
+    
     <button className={'lesson-save reading-complete '+(checked.includes(topicKey)?'is-complete':'')} onClick={()=>toggle(topicKey)}>{checked.includes(topicKey)?<Check size={17}/>:<Bookmark size={17}/>}<span>{checked.includes(topicKey)?'Mark revised':'Mark revised'}</span></button>
   </div>
 </div>{wordFinderOpen&&<div className="word-finder-panel"><Search size={17}/><input autoFocus value={wordQuery} onChange={e=>setWordQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&wordMatchCount)setWordMatchIndex(i=>(i+1)%wordMatchCount);if(e.key==="Escape")setWordFinderOpen(false)}} placeholder="Find a term in this lesson..."/><span className="word-finder-count">{wordQuery.trim()?wordMatchCount?`${Math.min(wordMatchIndex+1,wordMatchCount)} / ${wordMatchCount}`:"No matches":"Type to search"}</span><button disabled={!wordMatchCount} onClick={()=>setWordMatchIndex(i=>(i-1+wordMatchCount)%wordMatchCount)} aria-label="Previous match">↑</button><button disabled={!wordMatchCount} onClick={()=>setWordMatchIndex(i=>(i+1)%wordMatchCount)} aria-label="Next match">↓</button><button onClick={()=>{setWordQuery("");setWordFinderOpen(false)}} aria-label="Close word finder"><X size={16}/></button></div>}<div className={'lesson-notes-content reading-page-content '+(revisionMode?'reading-revision-mode':'')}>
@@ -438,5 +438,6 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
 </section>}
 <button className={'ss-ai-launcher '+(chatOpen?'is-open':'')} onClick={()=>setChatOpen(v=>!v)} aria-label={chatOpen?'Close AI tutor':'Open AI tutor'}>{chatOpen?<X size={22}/>:<><MessageCircle size={21}/><span>Ask AI</span></>}</button>
 </div>
+{page==='chapter'&&<button type="button" className="ss-expand-launcher" onClick={()=>setFocusMode(v=>!v)} title={focusMode?"Exit expanded reading view":"Expand reading view"} aria-label={focusMode?"Exit expanded reading view":"Expand reading view"}>{focusMode?<Minimize2 size={20}/>:<Maximize2 size={20}/>}<span>{focusMode?"Exit":"Expand"}</span></button>}
 </main></div>
 }
