@@ -2697,3 +2697,38 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
     touch-action:pan-y!important;
   }
 }
+
+
+/* Oparin–Haldane topic map: compact in-page navigation and clear core summary */
+#root .study-app .origin-topic-outline{
+  position:sticky;top:10px;z-index:5;display:flex;align-items:center;gap:8px;
+  flex-wrap:wrap;margin:0 0 22px;padding:10px 12px;border:1px solid var(--line,#e3e8ef);
+  border-radius:12px;background:var(--surface,#fff);box-shadow:0 5px 18px rgba(20,35,55,.06);
+}
+#root .study-app .origin-topic-outline b{font-size:12px;margin-right:4px;color:var(--ink,#243044)}
+#root .study-app .origin-topic-outline a{
+  display:inline-flex;align-items:center;padding:6px 9px;border-radius:8px;
+  color:var(--muted,#66758a);font-size:11px;font-weight:650;text-decoration:none;
+  background:var(--surface-soft,#f3f6fa)
+}
+#root .study-app .origin-topic-outline a:hover,
+#root .study-app .origin-topic-outline a:focus-visible{color:var(--accent-strong,#455ca6);outline:2px solid var(--accent,#7b8de0);outline-offset:1px}
+#root .study-app .origin-chat-section[id]{scroll-margin-top:88px}
+#root .study-app .origin-core-card{
+  padding:18px!important;border:1px solid var(--line,#e3e8ef)!important;
+  border-radius:14px;background:var(--surface-soft,#f7f9fc)
+}
+#root .study-app .origin-core-card h2{max-width:680px}
+#root .study-app .origin-coverage{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#e3e8ef)}
+#root .study-app .origin-coverage>b{font-size:13px}
+#root .study-app .origin-coverage ul{margin:8px 0 0;padding-left:20px}
+#root .study-app .origin-coverage li{margin:5px 0;font-size:13px;line-height:1.55}
+#root .study-app.dark .origin-topic-outline{background:var(--surface,#141d2a);border-color:var(--line,#303b4a)}
+#root .study-app.dark .origin-topic-outline a{background:var(--surface-soft,#202a38);color:var(--ink,#dce5f1)}
+#root .study-app.dark .origin-core-card{background:var(--surface-soft,#202a38);border-color:var(--line,#303b4a)!important}
+@media(max-width:640px){
+ #root .study-app .origin-topic-outline{position:relative;top:auto;gap:6px;padding:9px}
+ #root .study-app .origin-topic-outline b{width:100%}
+ #root .study-app .origin-topic-outline a{font-size:10px;padding:6px 8px}
+ #root .study-app .origin-core-card{padding:14px!important}
+}
