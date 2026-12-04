@@ -284,7 +284,7 @@ const originLifeQuestions=[
 ]
 const practiceQuestions=[...(lessonContent[chapter.title]?.mcqs??[]),...chapter.topics.flatMap(topicName=>{const lesson=topicLessons[topicName];return lesson?[{q:lesson.check,options:lesson.options,answer:lesson.answer,why:lesson.why}]:[]})]
 const pct=Math.round(completed/total*100)
-return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard'?'dashboard-mode':'lesson-mode')}>
+return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard'?'dashboard-mode':'lesson-mode')+(focusMode&&page==='chapter'?' focus-reading-mode':'')}>
 <aside className={'rail '+(mobileNav?'open':'')}><button className="brand-symbol" onClick={()=>go('dashboard')} title="StudySphere" aria-label="StudySphere home"><img src={studySphereLogo} alt="StudySphere globe logo"/></button><div className="rail-main">
 {([{p:'dashboard',icon:Home,label:'Dashboard'},{p:'chapter',icon:BookOpen,label:'Learn'},{p:'practice',icon:Target,label:'Practice'},{p:'notes',icon:FileText,label:'My notes'},{p:'progress',icon:Activity,label:'Progress'},{p:'profile',icon:UserRound,label:'Profile'}] as const).map(x=><button key={x.p} className={'rail-btn '+(page===x.p?'selected':'')} onClick={()=>go(x.p)} title={x.label} aria-label={x.label} aria-current={page===x.p?'page':undefined}><x.icon size={20}/></button>)}
 </div><div className="rail-bottom"><button className="rail-btn" onClick={()=>go('settings')} title="Settings" aria-label="Settings"><Settings size={19}/></button><button className="profile-pic profile-pic-button" onClick={()=>go('profile')} title="Open profile" aria-label="Open profile">{(profileName.trim()[0]||'S').toUpperCase()}</button></div></aside>
