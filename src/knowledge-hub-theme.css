@@ -2751,37 +2751,26 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 .dark .chapter-topic-nav-item.active{background:var(--accent-soft,#1d3028)}
 @media(max-width:680px){.chapter-topic-nav{padding:13px;margin:14px 0 20px}.chapter-topic-nav-list{grid-template-columns:1fr}.chapter-topic-nav-item{padding:11px 12px}}
 
-
-/* Floating expand / exit control stays reachable while reading or scrolling. */
+/* Stack the reading control above the Ask AI launcher, using the same floating-pill style. */
 .study-app.lesson-mode .floating-reading-toggle{
   position:fixed!important;
-  right:max(22px,env(safe-area-inset-right))!important;
-  bottom:max(22px,env(safe-area-inset-bottom))!important;
-  z-index:10050!important;
+  right:22px!important;
+  bottom:82px!important;
+  z-index:10049!important;
+  min-height:46px!important;
+  padding:0 17px!important;
+  border:1px solid var(--line)!important;
+  border-radius:999px!important;
+  background:var(--accent)!important;
+  color:#fff!important;
+  box-shadow:0 4px 14px #26332620!important;
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
-  gap:9px!important;
-  min-height:48px!important;
-  padding:0 19px!important;
-  border:1px solid rgba(25,40,25,.16)!important;
-  border-radius:999px!important;
-  background:#a9d77f!important;
-  color:#182016!important;
-  box-shadow:0 8px 26px rgba(0,0,0,.24)!important;
-  font-size:14px!important;
-  font-weight:800!important;
-  cursor:pointer!important;
+  gap:8px!important;
+  font-weight:650!important;
 }
-.study-app.lesson-mode .floating-reading-toggle:hover{
-  transform:translateY(-2px);
-  box-shadow:0 11px 30px rgba(0,0,0,.28)!important;
-}
+.study-app.dark.lesson-mode .floating-reading-toggle{color:#20231f!important}
 @media(max-width:760px){
-  .study-app.lesson-mode .floating-reading-toggle{
-    right:max(14px,env(safe-area-inset-right))!important;
-    bottom:max(14px,env(safe-area-inset-bottom))!important;
-    min-height:46px!important;
-    padding:0 16px!important;
-  }
+  .study-app.lesson-mode .floating-reading-toggle{right:14px!important;bottom:78px!important}
 }
