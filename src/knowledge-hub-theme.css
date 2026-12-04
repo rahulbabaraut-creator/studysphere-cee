@@ -3072,3 +3072,30 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
  .study-app .ss-ai-recent-row{min-width:125px;max-width:165px;flex:0 0 auto}
  .study-app.dark .ss-ai-recents{border-bottom-color:#303744!important}
 }
+
+
+/* CEE countdown — dashboard feature */
+.hub-countdown{position:relative;display:grid;grid-template-columns:minmax(230px,1fr) auto;gap:18px 28px;align-items:center;margin:0 clamp(18px,2.7vw,42px);padding:24px 26px;border:1px solid #2b465c;border-radius:22px;background:radial-gradient(ellipse at 82% 0%,#284b6380,transparent 48%),linear-gradient(120deg,#111f31,#12283a 65%,#18253c);box-shadow:0 18px 45px #0003;overflow:hidden}
+.hub-countdown:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #59d5d01c;border-radius:50%;right:19%;top:-150px;box-shadow:0 0 0 22px #59d5d00b,0 0 0 45px #59d5d008;pointer-events:none}
+.hub-countdown-copy,.hub-countdown-timer,.hub-countdown-foot{position:relative;z-index:1}
+.hub-countdown-title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.hub-countdown-title-row h2{margin:0;color:#f1f7ff;font-size:clamp(20px,2.2vw,27px);letter-spacing:-.7px}
+.hub-countdown-status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #a68b4b66;border-radius:20px;background:#a68b4b18;color:#f0cc83;font-size:9px;font-weight:800;letter-spacing:.8px}
+.hub-countdown-status i{width:6px;height:6px;border-radius:50%;background:#e8bc64;box-shadow:0 0 10px #e8bc64}
+.hub-countdown-copy>p{margin:8px 0;color:#aabbd0;font-size:12px;line-height:1.55}
+.hub-countdown-date{color:#d8e6f4;font-size:11px;font-weight:700}
+.hub-countdown-date span{color:#6d849e;padding:0 4px}
+.hub-countdown-timer{display:flex;align-items:center;gap:clamp(6px,1.1vw,15px)}
+.hub-countdown-timer>div{min-width:55px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 9px;border:1px solid #ffffff13;border-radius:13px;background:#07132170;box-shadow:inset 0 1px #ffffff0b}
+.hub-countdown-timer b{font-variant-numeric:tabular-nums;color:#f4f8ff;font-size:clamp(23px,2.5vw,32px);line-height:1;font-weight:800;letter-spacing:-1px}
+.hub-countdown-timer small{color:#829ab2;font-size:9px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+.hub-countdown-timer>span{color:#5c8499;font-size:20px;font-weight:700;margin-top:-13px}
+.hub-countdown-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #ffffff13;color:#8095aa;font-size:10px}
+.hub-countdown-foot>span{display:flex;align-items:center;gap:7px}
+.hub-countdown-dot{width:6px;height:6px;border-radius:50%;background:#e8bc64}
+.hub-countdown-foot button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:#75dcd5;font-size:10px;font-weight:700;cursor:pointer}
+.cee-date-setting{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.cee-date-setting label,.cee-date-setting small{color:#8fa4ba;font-size:10px}
+.cee-date-setting input{color-scheme:dark;background:#14253a;border:1px solid #30445c;border-radius:9px;padding:9px 11px;color:#eff6ff;font:inherit}
+@media(max-width:900px){.hub-countdown{grid-template-columns:1fr;margin:0 18px}.hub-countdown-timer{justify-content:flex-start}.hub-countdown-foot{grid-column:auto}}
+@media(max-width:520px){.hub-countdown{padding:19px 16px;gap:16px;margin:0 13px}.hub-countdown-timer{gap:6px;justify-content:space-between}.hub-countdown-timer>div{min-width:0;flex:1;padding:12px 5px}.hub-countdown-timer b{font-size:clamp(20px,7vw,27px)}.hub-countdown-timer>span{font-size:15px}.hub-countdown-foot{font-size:9px}.cee-date-setting{align-items:flex-start;width:100%}.settings-row:has(.cee-date-setting){align-items:flex-start;flex-direction:column}.cee-date-setting input{width:100%}}
