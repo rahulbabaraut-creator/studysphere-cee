@@ -2796,3 +2796,29 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 #root .study-app .ss-expand-launcher:hover{transform:translateY(-2px)!important;box-shadow:0 14px 36px rgba(20,35,58,.3)!important}
 #root .study-app.dark .ss-expand-launcher{background:#536b89!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 @media(max-width:600px){#root .study-app .ss-expand-launcher{left:14px!important;bottom:14px!important;height:48px!important;min-height:48px!important;padding:0 16px!important}}
+
+
+/* Topic selection belongs to the reading window, not the Course content tree. */
+#root .study-app .reading-topic-selector{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin:0 0 22px;padding:13px 16px;
+  border:1px solid var(--line,#e1e6ed);border-radius:13px;
+  background:var(--surface,#fff);
+}
+#root .study-app .reading-topic-selector-label{display:flex;align-items:center;gap:10px;min-width:0;color:var(--accent-strong,#5268a5)}
+#root .study-app .reading-topic-selector-label>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+#root .study-app .reading-topic-selector-label b{font-size:13px;color:var(--ink,#263247)}
+#root .study-app .reading-topic-selector-label small{font-size:11px;color:var(--muted,#8290a1)}
+#root .study-app .reading-topic-selector select{
+  flex:1;min-width:180px;max-width:440px;min-height:42px;padding:8px 12px;
+  border:1px solid var(--line,#dce2ea);border-radius:9px;
+  background:var(--surface-soft,#f5f7fa);color:var(--ink,#263247);
+  font:inherit;font-size:13px;cursor:pointer;
+}
+#root .study-app.dark .reading-topic-selector{background:var(--surface,#141d2a);border-color:var(--line,#303b4a)}
+#root .study-app.dark .reading-topic-selector-label b{color:var(--ink,#e6edf7)}
+#root .study-app.dark .reading-topic-selector select{background:var(--surface-soft,#202a38);border-color:var(--line,#303b4a);color:var(--ink,#e6edf7)}
+@media(max-width:640px){
+  #root .study-app .reading-topic-selector{align-items:stretch;flex-direction:column;gap:10px;padding:12px}
+  #root .study-app .reading-topic-selector select{width:100%;max-width:none;min-width:0}
+}
