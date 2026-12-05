@@ -3112,6 +3112,10 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 .ss-video-head-copy b{font-size:11px;letter-spacing:.2px;color:#eff8ff}
 .ss-video-head-copy small{max-width:205px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9eb3c7;font-size:9px}
 .ss-video-controls{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.ss-video-youtube-link{flex-shrink:0;padding:5px 7px;border:1px solid #47657b;border-radius:7px;color:#a9d8f4;font-size:9px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ss-video-youtube-link:hover{background:#294257;color:#fff}
+.study-app.light .ss-video-youtube-link{color:#245b7b;border-color:#b9ccdc}
+.study-app.light .ss-video-youtube-link:hover{background:#dce8f2;color:#173c57}
 .ss-video-controls button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:7px;background:transparent;color:#a8bed0;cursor:pointer}
 .ss-video-controls button:hover{background:#294257;color:#fff}
 .ss-topic-video-frame{width:100%;aspect-ratio:16/9;background:#000}
