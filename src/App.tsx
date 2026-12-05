@@ -24,7 +24,9 @@ const topicVideoLibrary:Record<string,{id:string;title:string;source:string}>={
  'DNA replication':{id:'to6fXp6PTxo',title:'DNA replication',source:'Khan Academy Medicine'},
  'Calvin–Benson (C3) cycle':{id:'slm6D2VEXYs',title:'Photosynthesis: Calvin Cycle',source:'Khan Academy'},
  'Ohm’s law and Joule’s law':{id:'FuIn1L3qeqI',title:'Ohm’s law',source:'Khan Academy'},
- 'Limiting reactant and percentage yield':{id:'5l4JEoPhnuQ',title:'Stoichiometry: mole-to-mole and percent yield',source:'Khan Academy'}
+ 'Limiting reactant and percentage yield':{id:'5l4JEoPhnuQ',title:'Stoichiometry: mole-to-mole and percent yield',source:'Khan Academy'},
+ 'Linear motion and projectile motion; graphs':{id:'txJP95lBv98',title:'Projectile motion',source:'Khan Academy'},
+ 'Glycolysis, oxidative decarboxylation and Krebs cycle':{id:'9zoS5WGsmpc',title:'Overview of cellular respiration',source:'Khan Academy'}
 }
 const studySphereLogo='/studysphere-icon.svg'
 const slugifyRouteId=(value:string)=>value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
