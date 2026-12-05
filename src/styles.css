@@ -1460,3 +1460,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   #root .study-app>.workspace>.dash-top{position:sticky!important;top:0!important}
   #root .study-app.focus-reading-mode>.rail{display:none!important}
 }
+
+/* Mobile navigation: keep the icon rail fully off-canvas until the menu is opened.
+   This overrides the desktop fixed-rail rule above. */
+@media(max-width:760px){
+  #root .study-app>.rail{
+    position:fixed!important;
+    left:-90px!important;
+    top:8px!important;
+    bottom:8px!important;
+    width:76px!important;
+    height:auto!important;
+    max-height:none!important;
+    z-index:120!important;
+    border-radius:0 16px 16px 0!important;
+    transition:left .22s ease!important;
+  }
+  #root .study-app>.rail.open{left:8px!important}
+  #root .study-app>.workspace{margin-left:0!important;width:100%!important}
+  #root .study-app>.workspace>.dash-top{position:sticky!important;top:0!important}
+  #root .study-app .mobile-scrim{display:block!important;z-index:115!important}
+  #root .study-app.focus-reading-mode>.rail{display:none!important}
+}
