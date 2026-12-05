@@ -8,7 +8,7 @@ import { syllabusSubjects } from './syllabus'
 import { lessonContent } from './lessonContent'
 import { topicLessons, teacherLessons } from './topicLessons'
 import TopicCommonsDiagrams from './TopicCommonsDiagrams'
-import { MessageCircle, Activity, ArrowLeft, ArrowUpRight, Atom, BookOpen, BookOpenCheck, Brain, BrainCircuit, Check, ChevronDown, ChevronRight, Clock3, Dna, FileText, FlaskConical, GraduationCap, Home, LayoutGrid, Leaf, Menu, Moon, Orbit, Search, Send, Settings, Sparkles, Sun, Target, Bookmark, ListChecks, X, UserRound, Trash2 } from 'lucide-react'
+import { MessageCircle, Activity, ArrowLeft, ArrowUpRight, Atom, BookOpen, BookOpenCheck, Brain, BrainCircuit, Check, ChevronDown, ChevronRight, Clock3, Dna, FileText, FlaskConical, GraduationCap, Home, LayoutGrid, Leaf, Menu, Moon, Orbit, Play, Search, Send, Settings, Sparkles, Sun, Target, Bookmark, ListChecks, X, UserRound, Trash2 } from 'lucide-react'
 type Subject='Biology'|'Chemistry'|'Physics'|'Mental Ability Test'
 type Chapter={id:string;title:string;topics:string[];tag:string}
 const subjectIcons:Record<Subject,any>={'Biology':Dna,'Chemistry':Atom,'Physics':Orbit,'Mental Ability Test':BrainCircuit}
@@ -24,7 +24,7 @@ const topicVideoLibrary:Record<string,{id:string;title:string;source:string;star
  'DNA replication':{id:'TNKWgcFPHqw',title:'DNA replication animation',source:'YourGenome'},
  'Calvin–Benson (C3) cycle':{id:'CMiPYHNNg28',title:'Photosynthesis (Calvin Cycle section)',source:'Amoeba Sisters',startAt:276},
  'Ohm’s law and Joule’s law':{id:'_rSHqvjDksg',title:'Ohm’s Law',source:'The Organic Chemistry Tutor'},
- 'Limiting reactant and percentage yield':{id:'0ggypz4OFI0',title:'Limiting Reactant & Percent Yield Explained',source:'Chemistry with Dr. Memari'},
+ 'Limiting reactant and percentage yield':{id:'CK2yK_JTUH4',title:'Stoichiometry: Limiting & Excess Reactant, Theoretical & Percent Yield',source:'The Organic Chemistry Tutor'},
  'Linear motion and projectile motion; graphs':{id:'0na1JdPE_JY',title:'Projectile Motion Equations and Theory',source:'The Organic Chemistry Tutor'},
  'Glycolysis, oxidative decarboxylation and Krebs cycle':{id:'X-ZZETT6F-s',title:'Cellular Respiration Overview Animation',source:'Dagger Biology'}
 }
