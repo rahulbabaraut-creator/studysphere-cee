@@ -156,6 +156,17 @@ useEffect(()=>{write('ss-cee-exam-date',ceeExamDate)},[ceeExamDate])
 useEffect(()=>{const timer=window.setInterval(()=>setCountdownNow(Date.now()),1000);return()=>window.clearInterval(timer)},[])
 useEffect(()=>{write('ss-last',{s:subject,c:chapter.title})},[subject,chapter])
 useEffect(()=>{write('ss-location',{page,s:subject,c:chapter.title,t:topic})},[page,subject,chapter,topic])
+useEffect(()=>{
+ const onKeyDown=(event:KeyboardEvent)=>{
+  if(event.key.toLowerCase()!=='l'||event.ctrlKey||event.metaKey||event.altKey||event.repeat||page!=='chapter')return
+  const target=event.target
+  if(target instanceof HTMLElement&&(target.isContentEditable||target.closest('input,textarea,select,[contenteditable="true"],[role="textbox"]')))return
+  event.preventDefault()
+  setFocusMode(value=>!value)
+ }
+ window.addEventListener('keydown',onKeyDown)
+ return()=>window.removeEventListener('keydown',onKeyDown)
+},[page])
 useEffect(()=>{write('ss-ai-conversations',conversations.slice(0,40));write('ss-ai-active-id',activeChatId);write('ss-ai-messages',messages.slice(-50))},[conversations,activeChatId,messages])
 useEffect(()=>{
  const route=routeToHash(page,subject,chapter,topic)
