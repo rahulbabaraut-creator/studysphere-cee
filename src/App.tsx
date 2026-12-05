@@ -8,7 +8,7 @@ import { syllabusSubjects } from './syllabus'
 import { lessonContent } from './lessonContent'
 import { topicLessons, teacherLessons } from './topicLessons'
 import TopicCommonsDiagrams from './TopicCommonsDiagrams'
-import { MessageCircle, Activity, ArrowLeft, ArrowUpRight, Atom, BookOpen, BookOpenCheck, Brain, BrainCircuit, Check, ChevronDown, ChevronRight, Clock3, Dna, FileText, FlaskConical, GraduationCap, Home, LayoutGrid, Leaf, Menu, Moon, Orbit, Play, Search, Send, Settings, Sparkles, Sun, Target, Bookmark, ListChecks, X, UserRound, Trash2 } from 'lucide-react'
+import { MessageCircle, Activity, ArrowLeft, ArrowUpRight, Atom, BookOpen, BookOpenCheck, Brain, BrainCircuit, Check, ChevronDown, ChevronRight, Clock3, Dna, FileText, FlaskConical, GraduationCap, Home, LayoutGrid, Leaf, Menu, Moon, Orbit, Maximize2, Minimize2, Play, Search, Send, Settings, Sparkles, Sun, Target, Bookmark, ListChecks, X, UserRound, Trash2 } from 'lucide-react'
 type Subject='Biology'|'Chemistry'|'Physics'|'Mental Ability Test'
 type Chapter={id:string;title:string;topics:string[];tag:string}
 const subjectIcons:Record<Subject,any>={'Biology':Dna,'Chemistry':Atom,'Physics':Orbit,'Mental Ability Test':BrainCircuit}
