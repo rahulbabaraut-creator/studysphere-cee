@@ -3130,3 +3130,15 @@ html:has(.study-app.light),body:has(.study-app.light),#root:has(.study-app.light
 .study-app.light .ss-video-controls button:hover{background:#dce8f2;color:#15263a}
 .study-app.light .reading-video-open{background:#e8f7f5!important;color:#176b69!important;border-color:#acd9d4!important}
 @media(max-width:600px){.ss-topic-video-player{right:12px;bottom:78px;width:min(330px,calc(100vw - 24px))}.ss-topic-video-player.is-expanded{width:calc(100vw - 20px)}.ss-video-head-copy small{max-width:155px}.ss-video-controls button{width:26px;height:28px}}
+
+
+/* Topic-specific YouTube links live inside the lesson header and open directly on YouTube. */
+.reading-topic-video{display:flex;flex-direction:column;gap:7px;margin:12px 0 4px;max-width:520px}
+.reading-topic-video-label{font-size:9px;font-weight:800;letter-spacing:1.15px;color:var(--muted,#8292a4)}
+.reading-topic-video-link{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line,#d5dee8);border-radius:12px;background:var(--surface-2,#f5f8fb);color:var(--text,#203247);text-decoration:none;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.reading-topic-video-link:hover{border-color:var(--accent,#4b9b9b);background:var(--surface,#fff);transform:translateY(-1px)}
+.reading-topic-video-link>svg:first-child{flex:0 0 auto;color:#d93636}
+.reading-topic-video-link>svg:last-child{margin-left:auto;flex:0 0 auto;color:var(--muted,#8292a4)}
+.reading-topic-video-link span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.reading-topic-video-link b{font-size:12px;line-height:1.35}
+.reading-topic-video-link small{font-size:10px;color:var(--muted,#8292a4)}
