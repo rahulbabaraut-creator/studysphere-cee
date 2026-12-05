@@ -8,7 +8,7 @@ import { syllabusSubjects } from './syllabus'
 import { lessonContent } from './lessonContent'
 import { topicLessons, teacherLessons } from './topicLessons'
 import TopicCommonsDiagrams from './TopicCommonsDiagrams'
-import { MessageCircle, Activity, ArrowLeft, ArrowUpRight, Atom, BookOpen, BookOpenCheck, Brain, BrainCircuit, Check, ChevronDown, ChevronRight, Clock3, Dna, FileText, FlaskConical, GraduationCap, Home, LayoutGrid, Leaf, Menu, Moon, Orbit, Play, Maximize2, Minimize2, Search, Send, Settings, Sparkles, Sun, Target, Bookmark, ListChecks, X, UserRound, Trash2 } from 'lucide-react'
+import { MessageCircle, Activity, ArrowLeft, ArrowUpRight, Atom, BookOpen, BookOpenCheck, Brain, BrainCircuit, Check, ChevronDown, ChevronRight, Clock3, Dna, FileText, FlaskConical, GraduationCap, Home, LayoutGrid, Leaf, Menu, Moon, Orbit, Search, Send, Settings, Sparkles, Sun, Target, Bookmark, ListChecks, X, UserRound, Trash2 } from 'lucide-react'
 type Subject='Biology'|'Chemistry'|'Physics'|'Mental Ability Test'
 type Chapter={id:string;title:string;topics:string[];tag:string}
 const subjectIcons:Record<Subject,any>={'Biology':Dna,'Chemistry':Atom,'Physics':Orbit,'Mental Ability Test':BrainCircuit}
@@ -18,15 +18,15 @@ const subjectImages:Record<Subject,string>={
  'Physics':'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85',
  'Mental Ability Test':'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=85'
 }
-const topicVideoLibrary:Record<string,{id:string;title:string;source:string}>={
- 'Prokaryotic and eukaryotic cells':{id:'xTnNv7YplSo',title:'Prokaryotic and eukaryotic cells',source:'Khan Academy'},
- 'Cell theory':{id:'zk3vlhz1b6k',title:'Cell theory',source:'Khan Academy'},
- 'DNA replication':{id:'to6fXp6PTxo',title:'DNA replication',source:'Khan Academy Medicine'},
- 'Calvin–Benson (C3) cycle':{id:'slm6D2VEXYs',title:'Photosynthesis: Calvin Cycle',source:'Khan Academy'},
- 'Ohm’s law and Joule’s law':{id:'FuIn1L3qeqI',title:'Ohm’s law',source:'Khan Academy'},
- 'Limiting reactant and percentage yield':{id:'5l4JEoPhnuQ',title:'Stoichiometry: mole-to-mole and percent yield',source:'Khan Academy'},
- 'Linear motion and projectile motion; graphs':{id:'txJP95lBv98',title:'Projectile motion',source:'Khan Academy'},
- 'Glycolysis, oxidative decarboxylation and Krebs cycle':{id:'9zoS5WGsmpc',title:'Overview of cellular respiration',source:'Khan Academy'}
+const topicVideoLibrary:Record<string,{id:string;title:string;source:string;startAt?:number}>={
+ 'Prokaryotic and eukaryotic cells':{id:'Pxujitlv8wc',title:'Prokaryotic vs. Eukaryotic Cells',source:'Amoeba Sisters'},
+ 'Cell theory':{id:'8IlzKri08kk',title:'Introduction to Cells: The Grand Cell Tour',source:'Amoeba Sisters',startAt:70},
+ 'DNA replication':{id:'TNKWgcFPHqw',title:'DNA replication animation',source:'YourGenome'},
+ 'Calvin–Benson (C3) cycle':{id:'CMiPYHNNg28',title:'Photosynthesis (Calvin Cycle section)',source:'Amoeba Sisters',startAt:276},
+ 'Ohm’s law and Joule’s law':{id:'_rSHqvjDksg',title:'Ohm’s Law',source:'The Organic Chemistry Tutor'},
+ 'Limiting reactant and percentage yield':{id:'0ggypz4OFI0',title:'Limiting Reactant & Percent Yield Explained',source:'Chemistry with Dr. Memari'},
+ 'Linear motion and projectile motion; graphs':{id:'0na1JdPE_JY',title:'Projectile Motion Equations and Theory',source:'The Organic Chemistry Tutor'},
+ 'Glycolysis, oxidative decarboxylation and Krebs cycle':{id:'X-ZZETT6F-s',title:'Cellular Respiration Overview Animation',source:'Dagger Biology'}
 }
 const studySphereLogo='/studysphere-icon.svg'
 const slugifyRouteId=(value:string)=>value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
@@ -130,10 +130,6 @@ const [profileName,setProfileName]=useState<string>(()=>read('ss-profile-name','
 const [profileGoal,setProfileGoal]=useState<string>(()=>read('ss-profile-goal','Prepare for Nepal CEE'))
 const [ceeExamDate,setCeeExamDate]=useState<string>(()=>read('ss-cee-exam-date','2027-07-24'))
 const [countdownNow,setCountdownNow]=useState<number>(()=>Date.now())
-const [videoVisible,setVideoVisible]=useState(true),[videoMinimized,setVideoMinimized]=useState(false),[videoExpanded,setVideoExpanded]=useState(false)
-const [videoPosition,setVideoPosition]=useState<{left:number;top:number}|null>(null)
-const videoPlayerRef=useRef<HTMLDivElement|null>(null)
-const videoDragRef=useRef<{pointerId:number;startX:number;startY:number;left:number;top:number}|null>(null)
 const [isOnline,setIsOnline]=useState<boolean>(()=>navigator.onLine)
 useEffect(()=>{const online=()=>setIsOnline(true),offline=()=>setIsOnline(false);window.addEventListener('online',online);window.addEventListener('offline',offline);return()=>{window.removeEventListener('online',online);window.removeEventListener('offline',offline)}},[])
  const skipHistoryPush=useRef(true)
@@ -314,9 +310,6 @@ const originLifeQuestions=[
 const practiceQuestions=[...(lessonContent[chapter.title]?.mcqs??[]),...chapter.topics.flatMap(topicName=>{const lesson=topicLessons[topicName];return lesson?[{q:lesson.check,options:lesson.options,answer:lesson.answer,why:lesson.why}]:[]})]
 const pct=Math.round(completed/total*100)
 const activeTopicVideo=topicVideoLibrary[topic]
-const startVideoDrag=(e:React.PointerEvent<HTMLDivElement>)=>{const rect=videoPlayerRef.current?.getBoundingClientRect();if(!rect)return;videoDragRef.current={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,left:rect.left,top:rect.top};e.currentTarget.setPointerCapture(e.pointerId)}
-const moveVideoDrag=(e:React.PointerEvent<HTMLDivElement>)=>{const drag=videoDragRef.current;if(!drag||drag.pointerId!==e.pointerId)return;const rect=videoPlayerRef.current?.getBoundingClientRect(),width=rect?.width??350,height=rect?.height??250;setVideoPosition({left:Math.max(8,Math.min(window.innerWidth-width-8,drag.left+e.clientX-drag.startX)),top:Math.max(8,Math.min(window.innerHeight-height-8,drag.top+e.clientY-drag.startY))})}
-const stopVideoDrag=(e:React.PointerEvent<HTMLDivElement>)=>{if(videoDragRef.current?.pointerId===e.pointerId)videoDragRef.current=null}
 
 const ceeTargetMs=Date.parse(ceeExamDate+'T00:00:00+05:45')
 const ceeRemaining=Math.max(0,ceeTargetMs-countdownNow)
@@ -391,10 +384,11 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
     <div className="lesson-breadcrumb"><span>{subject}</span><ChevronRight size={14}/><span>{chapter.title}</span></div>
     <h1>{topic}</h1>
     <p className="reading-intro">{topicLessons[topic]?.hook??'Work through this syllabus point, make your own notes, and test your understanding as you go.'}</p>
+     {activeTopicVideo&&<div className="reading-topic-video"><span className="reading-topic-video-label">RELATED VIDEO</span><a className="reading-topic-video-link" href={'https://www.youtube.com/watch?v='+activeTopicVideo.id+(activeTopicVideo.startAt?'&t='+activeTopicVideo.startAt+'s':'')} target="_blank" rel="noopener noreferrer" aria-label={'Open '+activeTopicVideo.title+' on YouTube'}><Play size={15} fill="currentColor"/><span><b>{activeTopicVideo.title}</b><small>{activeTopicVideo.source} · Open on YouTube</small></span><ArrowUpRight size={15}/></a></div>}
     <div className="reading-meta">
       <span><Clock3 size={14}/>{readingMinutes} min read</span>
       <span><BookOpen size={14}/>{chapter.topics.length} topics in chapter</span>
-      <span><Check size={14}/>{chapterRevised}/{chapter.topics.length} revised</span>{activeTopicVideo&&<button type="button" className="reading-video-open" onClick={()=>{setVideoVisible(true);setVideoMinimized(false)}}><Play size={13} fill="currentColor"/> Watch lesson video</button>}
+      <span><Check size={14}/>{chapterRevised}/{chapter.topics.length} revised</span>
     </div>
   </div>
   <div className="reading-actions">
@@ -404,13 +398,7 @@ return <div className={'study-app '+(dark?'dark':'light')+' '+(page==='dashboard
     <button className={'lesson-save reading-complete '+(checked.includes(topicKey)?'is-complete':'')} onClick={()=>toggle(topicKey)}>{checked.includes(topicKey)?<Check size={17}/>:<Bookmark size={17}/>}<span>{checked.includes(topicKey)?'Mark revised':'Mark revised'}</span></button>
   </div>
 </div><div className="reading-topic-selector"><div className="reading-topic-selector-label"><ListChecks size={17}/><span><b>Topics in this chapter</b><small>{chapter.topics.indexOf(topic)+1} of {chapter.topics.length} lessons</small></span></div><select aria-label="Select lesson topic" value={topic} onChange={e=>{setTopic(e.target.value);setWordFinderOpen(false);setWordQuery('')}}>{chapter.topics.map((item,index)=><option key={item} value={item}>{String(index+1).padStart(2,'0')} · {item}</option>)}</select></div>{wordFinderOpen&&<div className="word-finder-panel"><Search size={17}/><input autoFocus value={wordQuery} onChange={e=>setWordQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&wordMatchCount)setWordMatchIndex(i=>(i+1)%wordMatchCount);if(e.key==="Escape")setWordFinderOpen(false)}} placeholder="Find a term in this lesson..."/><span className="word-finder-count">{wordQuery.trim()?wordMatchCount?`${Math.min(wordMatchIndex+1,wordMatchCount)} / ${wordMatchCount}`:"No matches":"Type to search"}</span><button disabled={!wordMatchCount} onClick={()=>setWordMatchIndex(i=>(i-1+wordMatchCount)%wordMatchCount)} aria-label="Previous match">↑</button><button disabled={!wordMatchCount} onClick={()=>setWordMatchIndex(i=>(i+1)%wordMatchCount)} aria-label="Next match">↓</button><button onClick={()=>{setWordQuery("");setWordFinderOpen(false)}} aria-label="Close word finder"><X size={16}/></button></div>}<div className={'lesson-notes-content reading-page-content '+(revisionMode?'reading-revision-mode':'')}>
-{activeTopicVideo&&videoVisible&&<div ref={videoPlayerRef} className={'ss-topic-video-player '+(videoExpanded?'is-expanded ':'')+(videoMinimized?'is-minimized':'')} style={videoPosition?{left:videoPosition.left,top:videoPosition.top,right:'auto',bottom:'auto'}:undefined}>
- <div className="ss-topic-video-head">
-  <div className="ss-video-drag-handle" onPointerDown={startVideoDrag} onPointerMove={moveVideoDrag} onPointerUp={stopVideoDrag} onPointerCancel={stopVideoDrag} title="Drag to move the video"><span className="ss-video-grip">⠿</span><span className="ss-video-head-copy"><b>Topic video</b><small>{activeTopicVideo.source} · {activeTopicVideo.title}</small></span></div>
-  <a className="ss-video-youtube-link" href={'https://www.youtube.com/watch?v='+activeTopicVideo.id} target="_blank" rel="noopener noreferrer" onPointerDown={e=>e.stopPropagation()}>Open on YouTube</a><div className="ss-video-controls"><button type="button" onClick={()=>setVideoMinimized(v=>!v)} title={videoMinimized?'Restore video':'Minimize video'} aria-label={videoMinimized?'Restore video':'Minimize video'}>{videoMinimized?<Play size={15}/>:<Minimize2 size={15}/>}</button><button type="button" onClick={()=>setVideoExpanded(v=>!v)} title={videoExpanded?'Shrink video':'Expand video'} aria-label={videoExpanded?'Shrink video':'Expand video'}>{videoExpanded?<Minimize2 size={15}/>:<Maximize2 size={15}/>}</button><button type="button" onClick={()=>setVideoVisible(false)} title="Close video" aria-label="Close video"><X size={15}/></button></div>
- </div>
- {!videoMinimized&&<div className="ss-topic-video-frame"><iframe src={'https://www.youtube.com/embed/'+activeTopicVideo.id+'?rel=0&origin='+encodeURIComponent(window.location.origin)} title={activeTopicVideo.title+' — '+topic} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="origin" allowFullScreen/></div>}
-</div>}<div className="reading-progress-card">
+<div className="reading-progress-card">
   <div className="reading-progress-top"><div><span className="reading-eyebrow">YOUR CHAPTER PROGRESS</span><b>{chapterRevised} of {chapter.topics.length} topics revised</b></div><strong>{chapterProgress}%</strong></div>
   <div className="reading-progress-track"><i style={{width:chapterProgress+'%'}}/></div>
   <div className="reading-progress-bottom"><span>Keep moving one concept at a time.</span><span>{Math.max(0,chapter.topics.length-chapterRevised)} left to revise</span></div>
